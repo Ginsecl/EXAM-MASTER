@@ -7,7 +7,7 @@
     {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
     <label>用户名<input name="username" value="{{ request.form.get('username','') }}" required autocomplete="username" placeholder="输入用户名"></label><label>密码<input name="password" type="password" required {% if register %}minlength="6"{% endif %} autocomplete="{{ 'new-password' if register else 'current-password' }}" placeholder="{{ '至少 6 位' if register else '输入密码' }}"></label>
     {% if register %}<label>确认密码<input name="confirm_password" type="password" required minlength="6" autocomplete="new-password" placeholder="再次输入密码"></label>{% endif %}
-    <button class="button primary full-width">{{ '创建账号' if register else '登录工作台' }}{{ icon('arrow') }}</button><p class="login-demo small">{{ '已经有账号？' if register else '还没有账号？' }}<a class="subtle-link" href="{{ url_for('login' if register else 'register') }}">{{ '返回登录' if register else '创建账号' }} →</a></p>
+    <button class="button primary full-width">{{ '创建账号' if register else '登录工作台' }}{{ icon('arrow') }}</button>{% if allow_registration %}<p class="login-demo small">{{ '已经有账号？' if register else '还没有账号？' }}<a class="subtle-link" href="{{ url_for('login' if register else 'register') }}">{{ '返回登录' if register else '创建账号' }} →</a></p>{% endif %}
   </form></div>
 </section>
 {% endblock %}

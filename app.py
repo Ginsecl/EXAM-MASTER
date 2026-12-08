@@ -17,6 +17,7 @@ app.config.update(SECRET_KEY=os.environ.get('SECRET_KEY', 'exam-master-local'),
                   DATABASE=os.environ.get('EXAM_DATABASE', str(ROOT / 'database.db')),
                   SEED_CSV=os.environ.get('EXAM_SEED_CSV', str(ROOT / 'questions.csv')),
                   PERMANENT_SESSION_LIFETIME=timedelta(days=7))
+app.config['ALLOW_REGISTRATION'] = os.environ.get('ALLOW_REGISTRATION', '0') == '1'
 app.teardown_appcontext(close_db)
 with app.app_context():
     init_db()
@@ -33,13 +34,17 @@ def current_user():
 def shared_context():
     counts = {row['qtype']: row['n'] for row in query('SELECT qtype,COUNT(*) AS n FROM questions GROUP BY qtype')}
     return dict(types=TYPES, letters=LETTERS, today=datetime.now().strftime('%Y年%m月%d日'),
-                type_counts={key: counts[key] for key in TYPES if key in counts}, bank_total=sum(counts.values()))
+                type_counts={key: counts[key] for key in TYPES if key in counts}, bank_total=sum(counts.values()),
+                allow_registration=app.config['ALLOW_REGISTRATION'])
 
 
 @app.route('/login', methods=['GET', 'POST'], endpoint='login')
 @app.route('/register', methods=['GET', 'POST'], endpoint='register')
 def auth():
     register = request.endpoint == 'register'
+    if register and not app.config['ALLOW_REGISTRATION']:
+        flash('注册已关闭，请联系管理员开通账号。', 'error')
+        return redirect(url_for('login'))
     error = None
     if request.method == 'POST':
         name, password = request.form.get('username', '').strip(), request.form.get('password', '')
