@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
-{% from '_components.html' import icon, answers, feedback %}
+{% from '_components.html' import icon, answers, feedback, practice_setup %}
 {% block title %}专注练习{% endblock %}
 {% block body_class %}focus-screen{% endblock %}
 {% block mobile_tools %}{% if question %}<a href="{{ url_for('edit_question', qid=question.id) }}">{{ icon('pen') }}编辑这道题</a>{% if result %}<a href="{{ url_for('show_question', qid=question.id, mode=mode, **practice_filters) }}">{{ icon('history') }}再练一次</a>{% endif %}{% endif %}{% endblock %}
 {% block content %}
 <section class="page focus-page">
-  <div class="page-heading"><div><p class="eyebrow">FOCUS & UNDERSTAND</p><h1>{{ {'random':'随机练习','sequential':'顺序练习','wrong':'错题练习','favorites':'收藏练习'}.get(mode, '题目详情') }}</h1><p class="lede">先理解这一题，再向前一步。</p></div>{% if question %}<span class="mobile-only quiet focus-progress" aria-label="练习进度">{{ position }} / {{ total }} · 已练 {{ answered }}</span>{% endif %}<a class="button desktop-only" href="{{ url_for('modes') }}">切换模式</a></div>
+  <div class="page-heading"><div><p class="eyebrow">FOCUS & UNDERSTAND</p><h1>{{ {'random':'随机练习','sequential':'顺序练习','wrong':'错题练习','favorites':'收藏练习'}.get(mode, '题目详情') }}</h1><p class="lede">先理解这一题，再向前一步。</p></div>{% if question %}<span class="mobile-only quiet focus-progress" aria-label="练习进度">{% if mode == 'wrong' %}待巩固 {{ total }} 题{% else %}{{ position }} / {{ total }} · 已练 {{ answered }}{% endif %}</span>{% endif %}<a class="button desktop-only" href="{{ url_for('modes') }}">切换模式</a></div>
+  {% if mode in ('sequential', 'random') %}{{ practice_setup(mode, choices.category, practice_filters) }}{% endif %}
   {% if question %}
   <div class="session-layout">
     <section class="panel question-card">
@@ -17,12 +18,20 @@
         {{ answers(question, 'answer', result.user_answer if result else '', result is not none) }}
         {% if not result %}<div class="form-bottom answer-hint"><span class="muted small">{{ '多选题需选全所有正确选项' if question.qtype == '多选题' else '提交后查看答案与解析' }}</span><button class="button primary desktop-only">提交答案 {{ icon('arrow') }}</button></div>{% endif %}
       </form>
-      {% if result %}<div data-clear-draft="practice-{{ g.user.id }}-{{ question.id }}">{{ feedback(question, result) }}</div><div class="form-bottom desktop-only"><a class="subtle-link" href="{{ url_for('show_question', qid=question.id, mode=mode, **practice_filters) }}">再练一次</a><a class="button primary" href="{{ next_url }}">下一题 {{ icon('arrow') }}</a></div>{% endif %}
+      {% if result %}<div data-clear-draft="practice-{{ g.user.id }}-{{ question.id }}">{{ feedback(question, result) }}</div>
+        {% if review and review.streak <= 2 and review.last_attempt == result.id %}
+        <div class="notice" role="status">
+          {% if review.streak == 0 %}已收录到错题集，连续答对两次即可移出。
+          {% elif review.streak == 1 %}连续答对 1/2，再答对一次即可移出错题集。
+          {% elif review.streak == 2 %}连续答对 2/2，已移出错题集。{% endif %}
+        </div>
+        {% endif %}
+        <div class="form-bottom desktop-only"><a class="subtle-link" href="{{ url_for('show_question', qid=question.id, mode=mode, **practice_filters) }}">再练一次</a><a class="button primary" href="{{ next_url }}">{{ '完成复习' if mode == 'wrong' and not total else '下一题' }} {{ icon('arrow') }}</a></div>{% endif %}
       {% endif %}
     </section>
-    <aside class="panel padded answer-sheet desktop-only"><p class="eyebrow">YOUR PROGRESS</p><div class="big-number">{{ position }}<span>/ {{ total }}</span></div><p class="muted small">已练习 {{ answered }} 道题</p><progress value="{{ answered }}" max="{{ total or 1 }}">{{ answered }}/{{ total }}</progress><hr><form id="favorite-form" method="post" action="{{ url_for('unfavorite' if favorite else 'favorite', qid=question.id) }}"><input type="hidden" name="next" value="{{ request.full_path }}"><button class="button full-width">{{ icon('star') }}{{ '取消收藏' if favorite else '收藏这道题' }}</button></form><a class="subtle-link block-link" href="{{ url_for('edit_question', qid=question.id) }}">编辑题目</a><a class="subtle-link block-link" href="{{ url_for('questions') }}">返回题库</a></aside>
+    <aside class="panel padded answer-sheet desktop-only"><p class="eyebrow">YOUR PROGRESS</p>{% if mode == 'wrong' %}<div class="big-number">{{ total }}<span> 题待巩固</span></div><p class="muted small">优先复习最久没练的错题</p>{% else %}<div class="big-number">{{ position }}<span>/ {{ total }}</span></div><p class="muted small">已练习 {{ answered }} 道题</p><progress value="{{ answered }}" max="{{ total or 1 }}">{{ answered }}/{{ total }}</progress>{% endif %}<hr><form id="favorite-form" method="post" action="{{ url_for('unfavorite' if favorite else 'favorite', qid=question.id) }}"><input type="hidden" name="next" value="{{ request.full_path }}"><button class="button full-width">{{ icon('star') }}{{ '取消收藏' if favorite else '收藏这道题' }}</button></form><a class="subtle-link block-link" href="{{ url_for('edit_question', qid=question.id) }}">编辑题目</a><a class="subtle-link block-link" href="{{ url_for('questions') }}">返回题库</a></aside>
   </div>
   {% else %}<section class="panel empty-state">{{ icon('check') }}<h2>这一轮，先到这里</h2><p>当前模式下没有可练习的题目。你可以切换题库、添加题目，或从头顺序练习。</p><div class="actions"><a class="button" href="{{ url_for('questions') }}">查看题库</a><a class="button primary" href="{{ url_for('practice', mode='sequential') }}">顺序练习</a></div></section>{% endif %}
 </section>
 {% endblock %}
-{% block mobile_nav %}{% if question %}<nav class="mobile-dock focus-dock" aria-label="练习操作"><button type="button" class="dock-tool" data-menu aria-label="更多功能" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}<span>更多</span></button><button class="dock-tool {{ 'saved' if favorite }}" form="favorite-form" aria-label="{{ '取消收藏' if favorite else '收藏这道题' }}">{{ icon('star') }}<span>{{ '已收藏' if favorite else '收藏' }}</span></button>{% if question.issue %}<a class="button primary" href="{{ url_for('edit_question', qid=question.id) }}">补全题目</a>{% elif result %}<a class="button primary" href="{{ next_url }}">下一题 {{ icon('arrow') }}</a>{% else %}<button class="button primary" form="answer-form">提交答案 {{ icon('arrow') }}</button>{% endif %}</nav>{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block mobile_nav %}{% if question %}<nav class="mobile-dock focus-dock" aria-label="练习操作"><button type="button" class="dock-tool" data-menu aria-label="更多功能" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}<span>更多</span></button><button class="dock-tool {{ 'saved' if favorite }}" form="favorite-form" aria-label="{{ '取消收藏' if favorite else '收藏这道题' }}">{{ icon('star') }}<span>{{ '已收藏' if favorite else '收藏' }}</span></button>{% if question.issue %}<a class="button primary" href="{{ url_for('edit_question', qid=question.id) }}">补全题目</a>{% elif result %}<a class="button primary" href="{{ next_url }}">{{ '完成复习' if mode == 'wrong' and not total else '下一题' }} {{ icon('arrow') }}</a>{% else %}<button class="button primary" form="answer-form">提交答案 {{ icon('arrow') }}</button>{% endif %}</nav>{% else %}{{ super() }}{% endif %}{% endblock %}

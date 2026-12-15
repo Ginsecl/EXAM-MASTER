@@ -1,5 +1,17 @@
 {% macro icon(name) -%}<svg aria-hidden="true"><use href="#i-{{ name }}"/></svg>{%- endmacro %}
 
+{% macro practice_setup(mode, categories, filters) %}
+<form class="practice-setup panel" method="get" action="{{ url_for('practice', mode=mode or 'sequential') }}">
+  <label>练习分类<select name="category">
+    <option value="">全部分类</option>
+    {% for category in categories %}<option {% if filters.category == category %}selected{% endif %}>{{ category }}</option>{% endfor %}
+  </select></label>
+  {% if mode != 'random' %}<label>分类内起始序号<input type="number" inputmode="numeric" name="start" min="1" placeholder="留空续练"></label>{% endif %}
+  <button class="button primary">{{ '顺序练习' if not mode else '开始练习' }}</button>
+  {% if not mode %}<button class="button" formaction="{{ url_for('practice', mode='random') }}" formnovalidate>随机练习</button>{% endif %}
+</form>
+{% endmacro %}
+
 {% macro pagination(page, pages, total, filters={}) %}
 <footer class="pagination"><span>{{ total }} 条 · 每页 20 条</span><div class="actions">{% if page > 1 %}<a class="icon-button" href="{{ url_for(request.endpoint, page=page-1, **filters) }}" aria-label="上一页">‹</a>{% endif %}<span class="page-number">{{ page }} / {{ pages }}</span>{% if page < pages %}<a class="icon-button" href="{{ url_for(request.endpoint, page=page+1, **filters) }}" aria-label="下一页">›</a>{% endif %}</div></footer>
 {% endmacro %}

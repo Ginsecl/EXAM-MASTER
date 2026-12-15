@@ -88,10 +88,11 @@ def filters(scope='all'):
         if values[key] and values[key] != 'all':
             clauses.append(f'q.{column}=?')
             params.append(values[key])
-    if scope in ('favorites', 'wrong'):
-        table = 'favorites' if scope == 'favorites' else 'history'
-        clauses.append(f'EXISTS (SELECT 1 FROM {table} h WHERE h.question_id=q.id AND h.user_id=?'
-                       + (' AND h.correct=0)' if scope == 'wrong' else ')'))
+    if scope == 'wrong':
+        clauses.append('q.id IN (SELECT question_id FROM review_status WHERE user_id=? AND streak<2)')
+        params.append(g.user['id'])
+    elif scope == 'favorites':
+        clauses.append('EXISTS (SELECT 1 FROM favorites h WHERE h.question_id=q.id AND h.user_id=?)')
         params.append(g.user['id'])
     return values, (' WHERE ' + ' AND '.join(clauses) if clauses else ''), params
 
@@ -206,17 +207,20 @@ def index():
                              'JOIN questions q ON q.id=h.question_id WHERE h.user_id=?', (uid,), one=True)['n']
     stats['accuracy'] = round(100 * stats['correct'] / stats['attempts']) if stats['attempts'] else 0
     stats['progress'] = round(100 * stats['answered'] / stats['total']) if stats['total'] else 0
-    stats['wrong'] = query('SELECT COUNT(DISTINCT h.question_id) AS n FROM history h JOIN questions q '
-                          'ON q.id=h.question_id WHERE h.user_id=? AND h.correct=0', (uid,), one=True)['n']
+    stats['wrong'] = query('SELECT COUNT(*) AS n FROM review_status h JOIN questions q '
+                          'ON q.id=h.question_id WHERE h.user_id=? AND h.streak<2', (uid,), one=True)['n']
     groups = {}
     for field in ('category', 'difficulty'):
         groups[field] = query(f'SELECT COALESCE(NULLIF(q.{field},""),"未分类") AS name, '
                                'COUNT(*) AS n, ROUND(AVG(h.correct)*100) AS accuracy FROM history h '
                                f'JOIN questions q ON h.question_id=q.id WHERE h.user_id=? GROUP BY q.{field}', (uid,))
     recent = query('SELECT * FROM exam_sessions WHERE user_id=? AND completed=1 ORDER BY id DESC LIMIT 5', (uid,))
-    worst = query('SELECT q.id,q.stem,COUNT(*) AS n FROM history h JOIN questions q ON q.id=h.question_id '
-                  'WHERE h.user_id=? AND h.correct=0 GROUP BY q.id ORDER BY n DESC LIMIT 5', (uid,))
-    return render_template('dashboard.html', stats=stats, groups=groups, recent=recent, worst=worst)
+    worst = query('SELECT q.id,q.stem,h.mistakes AS n FROM review_status h JOIN questions q ON q.id=h.question_id '
+                  'WHERE h.user_id=? AND h.streak<2 ORDER BY n DESC LIMIT 5', (uid,))
+    last = query('SELECT scope FROM sequential_progress WHERE user_id=? ORDER BY rowid DESC LIMIT 1',
+                 (uid,), one=True)
+    return render_template('dashboard.html', stats=stats, groups=groups, recent=recent, worst=worst,
+                           resume_filters=json.loads(last['scope']) if last else {})
 
 
 @app.get('/history')
@@ -234,15 +238,33 @@ def history():
 def reset_history():
     with get_db() as conn:
         conn.execute('DELETE FROM history WHERE user_id=?', (g.user['id'],))
+        conn.execute('DELETE FROM sequential_progress WHERE user_id=?', (g.user['id'],))
         conn.execute('UPDATE users SET current_seq_qid=NULL WHERE id=?', (g.user['id'],))
     flash('答题历史与顺序进度已重置。', 'success')
     return redirect(url_for('index'))
 
 
 def practice_ids(mode):
-    _, where, params = filters(mode if mode in ('wrong', 'favorites') else 'all')
+    if mode == 'wrong':
+        _, where, params = filters()
+        rows = query('SELECT q.* FROM questions q JOIN review_status r ON r.question_id=q.id '
+                     'AND r.user_id=? AND r.streak<2' + where + ' ORDER BY r.last_attempt', [g.user['id'], *params])
+        return [row['id'] for row in rows if not unpack(row)['issue']]
+    _, where, params = filters(mode)
     return [row['id'] for row in query('SELECT q.* FROM questions q' + where +
                                       ' ORDER BY CAST(q.id AS INTEGER),q.id', params) if not unpack(row)['issue']]
+
+
+def active_filters():
+    values, _, _ = filters()
+    return {key: value for key, value in values.items() if value}
+
+
+def save_progress(conn, uid, scope, qid):
+    if qid is not None:
+        conn.execute('INSERT OR REPLACE INTO sequential_progress (user_id,scope,question_id) VALUES (?,?,?)',
+                     (uid, json.dumps(scope, sort_keys=True), qid))
+        conn.execute('UPDATE users SET current_seq_qid=? WHERE id=?', (qid, uid))
 
 
 @app.get('/practice/<mode>')
@@ -250,16 +272,31 @@ def practice(mode):
     if mode not in ('random', 'sequential', 'wrong', 'favorites'):
         abort(404)
     ids = practice_ids(mode)
-    answered = {row['question_id'] for row in query('SELECT DISTINCT question_id FROM history WHERE user_id=?', (g.user['id'],))}
-    remaining = [qid for qid in ids if qid not in answered] if mode in ('random', 'sequential') else ids
-    if mode == 'sequential':
-        saved = g.user['current_seq_qid']
-        qid = saved if saved in ids else next(iter(remaining or ids), None)
+    scope = active_filters()
+    uid = g.user['id']
+    if not ids:
+        return render_template('question.html', question=None, mode=mode, choices=choices(), practice_filters=scope)
+    if mode == 'sequential' and request.args.get('start'):
+        start = request.args.get('start', type=int)
+        if not start or not 1 <= start <= len(ids):
+            flash(f'起始序号无效，请输入 1 到 {len(ids)} 之间的整数。', 'error')
+            return redirect(url_for('practice', mode=mode, **scope))
+        qid = ids[start - 1]
+    elif mode == 'sequential':
+        saved = query('SELECT question_id FROM sequential_progress WHERE user_id=? AND scope=?',
+                      (uid, json.dumps(scope, sort_keys=True)), one=True)
+        qid = saved['question_id'] if saved else None
+        if not scope and not saved and not query('SELECT 1 FROM sequential_progress WHERE user_id=?', (uid,), one=True):
+            qid = g.user['current_seq_qid']  # 升级前的全库进度
+        if qid not in ids:
+            qid = ids[0]
+    elif mode == 'random':
+        answered = {row['question_id'] for row in query('SELECT DISTINCT question_id FROM history WHERE user_id=?', (uid,))}
+        remaining = [item for item in ids if item not in answered]
+        qid = random.choice(remaining or [item for item in ids if item != request.args.get('previous')] or ids)
     else:
-        qid = random.choice(remaining) if remaining else None
-    if not qid:
-        return render_template('question.html', question=None, mode=mode)
-    return redirect(url_for('show_question', qid=qid, **(dict(request.args) | {'mode': mode})))
+        qid = ids[0] if mode == 'wrong' else random.choice(ids)
+    return redirect(url_for('show_question', qid=qid, mode=mode, **scope))
 
 
 @app.route('/question/<path:qid>', methods=['GET', 'POST'])
@@ -270,14 +307,12 @@ def show_question(qid, mode=None):
         abort(404)
     uid = g.user['id']
     ids = practice_ids(mode)
-    values, _, _ = filters()
-    practice_filters = {key: value for key, value in values.items() if value}
+    practice_filters = active_filters()
     answered = {item['question_id'] for item in query('SELECT DISTINCT question_id FROM history WHERE user_id=?', (uid,))}
     result = query('SELECT * FROM history WHERE id=? AND user_id=? AND question_id=?',
                    (request.args.get('attempt'), uid, qid), one=True)
     start = ids.index(qid) + 1 if qid in ids else 0
-    following = ids[start:] + ids[:start]
-    next_id = next((item for item in following if item not in answered | {qid}), next(iter(following), None))
+    next_id = ids[start % len(ids)] if start else None
     if request.method == 'POST':
         if row['issue']:
             flash('请先在题库管理中补全这道题。', 'error')
@@ -290,16 +325,24 @@ def show_question(qid, mode=None):
             attempt = conn.execute('INSERT INTO history (user_id,question_id,user_answer,correct) VALUES (?,?,?,?)',
                                    (uid, qid, answer, correct)).lastrowid
             if mode == 'sequential':
-                conn.execute('UPDATE users SET current_seq_qid=? WHERE id=?', (next_id, uid))
+                save_progress(conn, uid, practice_filters, next_id)
         return redirect(url_for('show_question', qid=qid, mode=mode, attempt=attempt, **practice_filters))
     if mode == 'sequential' and not result:
         with get_db() as conn:
-            conn.execute('UPDATE users SET current_seq_qid=? WHERE id=?', (qid, uid))
+            if start:
+                save_progress(conn, uid, practice_filters, qid)
     favorite = query('SELECT * FROM favorites WHERE user_id=? AND question_id=?', (uid, qid), one=True)
-    next_url = url_for('show_question', qid=next_id, mode=mode, **practice_filters) if mode == 'sequential' and next_id else url_for('practice', mode=mode if mode != 'single' else 'random', **practice_filters)
+    if mode == 'sequential' and next_id:
+        next_url = url_for('show_question', qid=next_id, mode=mode, **practice_filters)
+    else:
+        next_url = url_for('practice', mode=mode if mode != 'single' else 'random', previous=qid, **practice_filters)
+    review = query('SELECT * FROM review_status WHERE user_id=? AND question_id=?', (uid, qid), one=True)
+    if mode == 'wrong' and not ids:
+        next_url = url_for('wrong', **practice_filters)
     return render_template('question.html', question=row, mode=mode, result=result, favorite=favorite,
-                           next_url=next_url, position=ids.index(qid) + 1 if qid in ids else 1,
-                           total=len(ids), answered=len(set(ids) & answered), practice_filters=practice_filters)
+                           next_url=next_url, position=start or 1, review=review,
+                           total=len(ids), answered=len(set(ids) & answered), practice_filters=practice_filters,
+                           choices=choices() if mode in ('sequential', 'random') else {})
 
 
 @app.route('/sequential/<path:qid>', methods=['GET', 'POST'])

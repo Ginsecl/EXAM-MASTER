@@ -8,7 +8,7 @@ import sqlite3
 from flask import current_app, g
 
 TYPES = ('单选题', '多选题', '判断题', '填空题')
-LETTERS = 'ABCDE'
+LETTERS = 'ABCDEFG'
 FIELDS = ('id', 'stem', 'answer', 'difficulty', 'qtype', 'category', 'options', 'explanation')
 CSV_FIELDS = ['题号', '题干', *LETTERS, '答案', '难度', '题型', '类别', '解析']
 UPSERT = f'''INSERT INTO questions ({','.join(FIELDS)}) VALUES ({','.join('?' for _ in FIELDS)})
@@ -40,12 +40,24 @@ def init_db():
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL,
             password_hash TEXT NOT NULL, current_seq_qid TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS sequential_progress (
+            user_id INTEGER NOT NULL, scope TEXT NOT NULL, question_id TEXT NOT NULL,
+            PRIMARY KEY (user_id, scope));
         CREATE TABLE IF NOT EXISTS questions (
             id TEXT PRIMARY KEY, stem TEXT NOT NULL, answer TEXT NOT NULL, difficulty TEXT,
             qtype TEXT, category TEXT, options TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
         CREATE TABLE IF NOT EXISTS history (
             id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, question_id TEXT NOT NULL,
             user_answer TEXT NOT NULL, correct INTEGER NOT NULL, timestamp TEXT DEFAULT CURRENT_TIMESTAMP);
+        CREATE INDEX IF NOT EXISTS history_by_question ON history(user_id, question_id, id);
+        CREATE VIEW IF NOT EXISTS review_status AS
+            SELECT w.*,
+                   (SELECT COUNT(*) FROM history h WHERE h.user_id=w.user_id
+                    AND h.question_id=w.question_id AND h.id > w.last_error) AS streak,
+                   (SELECT MAX(id) FROM history h WHERE h.user_id=w.user_id
+                    AND h.question_id=w.question_id) AS last_attempt
+            FROM (SELECT user_id, question_id, COUNT(*) AS mistakes, MAX(id) AS last_error
+                  FROM history WHERE correct=0 GROUP BY user_id, question_id) w;
         CREATE TABLE IF NOT EXISTS favorites (
             id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, question_id TEXT NOT NULL,
             tag TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id, question_id));

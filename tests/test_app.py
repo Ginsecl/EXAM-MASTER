@@ -24,7 +24,7 @@ class WebTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         os.chdir(self.temp.name)
         self.database = str(Path(self.temp.name) / 'database.db')
-        web.app.config.update(TESTING=True, DATABASE=self.database, SEED_CSV=None)
+        web.app.config.update(TESTING=True, DATABASE=self.database, SEED_CSV=None, ALLOW_REGISTRATION=True)
         with web.app.app_context():
             web.init_db()
         self.client = web.app.test_client()
@@ -116,11 +116,50 @@ class WebTest(unittest.TestCase):
         self.client.post('/question/3', data={'answer': '京北'})
         self.assertEqual(self.rows('SELECT user_answer,correct FROM history'), [{'user_answer': '京北', 'correct': 0}])
 
+    def test_sequential_jump_follows_position_even_when_already_answered(self):
+        self.client.post('/question/2', data={'answer': ['A', 'B']})
+        self.client.post('/sequential/3', data={'answer': '北京'})
+        start = self.client.get('/practice/sequential?start=1')
+        self.assertIn('/question/1?', start.location)
+        self.client.post(start.location, data={'answer': 'A'})
+        self.assertIn('/question/2?', self.client.get('/practice/sequential').location)
+        self.assertIn('/question/4?', self.client.get('/practice/sequential?category=地理&start=2').location)
+        for start in ('0', '3', 'abc'):
+            page = self.client.get('/practice/sequential?category=地理&start=' + start, follow_redirects=True)
+            self.assertIn('请输入 1 到 2', page.get_data(as_text=True))
+
+    def test_category_controls_and_resume(self):
+        for mode in ('random', 'sequential'):
+            page = self.client.get('/practice/' + mode + '?category=地理', follow_redirects=True)
+            self.assertIn('name="category"', page.get_data(as_text=True))
+            self.assertIn(page.request.path, ['/question/3', '/question/4'])
+        self.client.post('/question/3?mode=sequential&category=地理', data={'answer': '北京'})
+        self.client.get('/practice/sequential?category=基础', follow_redirects=True)
+        self.assertIn('/question/4?', self.client.get('/practice/sequential?category=地理').location)
+
     def test_sequential_resume_is_not_changed_by_random_browsing(self):
         self.client.post('/sequential/1', data={'answer': 'A'})
         self.client.get('/question/4')
         response = self.client.get('/sequential_start')
         self.assertIn('/2', response.location)
+
+    def test_review_rotation_mastery_and_relapse(self):
+        def answer(value):
+            return self.client.post('/question/1?mode=wrong', data={'answer': value}, follow_redirects=True)
+
+        self.client.post('/question/1', data={'answer': 'B'})
+        self.client.post('/question/3', data={'answer': '上海'})
+        self.assertIn('连续答对 1/2', answer('A').get_data(as_text=True))
+        self.assertIn('/question/3?', self.client.get('/practice/wrong').location)
+        answer('B')
+        answer('A')
+        self.assertIn('单选示例', self.client.get('/wrong').get_data(as_text=True))
+        self.assertIn('已移出错题集', answer('A').get_data(as_text=True))
+        for path in ('/wrong', '/'):
+            self.assertNotIn('单选示例', self.client.get(path).get_data(as_text=True))
+        self.assertEqual(len(self.rows('SELECT id FROM history')), 6)
+        self.client.post('/question/1', data={'answer': 'B'})
+        self.assertIn('单选示例', self.client.get('/wrong').get_data(as_text=True))
 
     def test_favorites_tags_and_wrong_questions(self):
         self.client.post('/favorite/1')
@@ -175,12 +214,21 @@ class WebTest(unittest.TestCase):
         self.assertEqual({row['id'] for row in paper}, {'2', '3', '4'})
 
     def test_original_bank_round_trip_keeps_incomplete_questions(self):
-        response = self.csv_upload((ROOT / 'questions.csv').read_text(encoding='utf-8-sig'))
+        content = (ROOT / 'questions.csv').read_text(encoding='utf-8-sig')
+        expected = {row['题号'].strip(): row['题干'].strip() for row in csv.DictReader(io.StringIO(content))}
+        with closing(sqlite3.connect(self.database)) as conn, conn:
+            conn.execute('DELETE FROM questions')
+        response = self.csv_upload(content)
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.csv_upload('题号,题干,答案,题型,类别\nlegacy-empty,,,填空题,缺题干测试').status_code, 200)
+        expected['legacy-empty'] = ''
         exported = self.client.get('/questions/export')
+        with closing(sqlite3.connect(self.database)) as conn, conn:
+            conn.execute('DELETE FROM questions')
         self.assertEqual(self.csv_upload(exported.data.decode('utf-8-sig')).status_code, 200)
-        self.assertEqual(len(self.rows('SELECT id FROM questions')), 881)
-        self.assertEqual(len(self.rows('SELECT id FROM questions WHERE stem=""')), 18)
+        self.assertEqual({row['id']: row['stem'] for row in self.rows('SELECT id,stem FROM questions')}, expected)
+        page = self.client.get('/practice/sequential?category=缺题干测试&start=1')
+        self.assertIn('没有可练习的题目', page.get_data(as_text=True))
 
     def test_filtered_sequential_practice_keeps_the_filter_after_answering(self):
         self.client.get('/practice/sequential?category=地理', follow_redirects=True)
