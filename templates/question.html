@@ -18,6 +18,7 @@
         {{ answers(question, 'answer', result.user_answer if result else '', result is not none) }}
         {% if not result %}<div class="form-bottom answer-hint"><span class="muted small">{{ '多选题需选全所有正确选项' if question.qtype == '多选题' else '提交后查看答案与解析' }}</span><button class="button primary desktop-only">提交答案 {{ icon('arrow') }}</button></div>{% endif %}
       </form>
+      <div id="answer-result">
       {% if result %}<div data-clear-draft="practice-{{ g.user.id }}-{{ question.id }}">{{ feedback(question, result) }}</div>
         {% if review and review.streak <= 2 and review.last_attempt == result.id %}
         <div class="notice" role="status">
@@ -27,6 +28,7 @@
         </div>
         {% endif %}
         <div class="form-bottom desktop-only"><a class="subtle-link" href="{{ url_for('show_question', qid=question.id, mode=mode, **practice_filters) }}">再练一次</a><a class="button primary" href="{{ next_url }}">{{ '完成复习' if mode == 'wrong' and not total else '下一题' }} {{ icon('arrow') }}</a></div>{% endif %}
+      </div>
       {% endif %}
     </section>
     <aside class="panel padded answer-sheet desktop-only"><p class="eyebrow">YOUR PROGRESS</p>{% if mode == 'wrong' %}<div class="big-number">{{ total }}<span> 题待巩固</span></div><p class="muted small">优先复习最久没练的错题</p>{% else %}<div class="big-number">{{ position }}<span>/ {{ total }}</span></div><p class="muted small">已练习 {{ answered }} 道题</p><progress value="{{ answered }}" max="{{ total or 1 }}">{{ answered }}/{{ total }}</progress>{% endif %}<hr><form id="favorite-form" method="post" action="{{ url_for('unfavorite' if favorite else 'favorite', qid=question.id) }}"><input type="hidden" name="next" value="{{ request.full_path }}"><button class="button full-width">{{ icon('star') }}{{ '取消收藏' if favorite else '收藏这道题' }}</button></form><a class="subtle-link block-link" href="{{ url_for('edit_question', qid=question.id) }}">编辑题目</a><a class="subtle-link block-link" href="{{ url_for('questions') }}">返回题库</a></aside>

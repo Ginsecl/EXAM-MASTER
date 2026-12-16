@@ -68,9 +68,13 @@
     }
   }
 
-  document.querySelectorAll('.question-stem, .option-content, .explanation p').forEach(node => {
-    if (node.textContent.includes('`')) render(node, node.textContent);
-  });
+  function renderQuestions(root) {
+    root.querySelectorAll('.question-stem, .option-content, .explanation p').forEach(node => {
+      if (node.textContent.includes('`')) render(node, node.textContent);
+    });
+  }
+  renderQuestions(document);
+  document.addEventListener('practice-result', event => renderQuestions(event.target));
   document.querySelectorAll('.question-title, .route-row > span:first-child').forEach(node => {
     if (!node.textContent.includes('`')) return;
     node.textContent = parseQuestionCode(node.textContent).map(part =>

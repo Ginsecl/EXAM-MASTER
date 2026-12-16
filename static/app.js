@@ -67,6 +67,78 @@ if (draftForm) {
     try { localStorage.setItem(key, JSON.stringify(answers)); } catch { /* Answer submission still works. */ }
   });
 }
+// Keep the current question (including scrollable code blocks) in place. The
+// server's normal POST → result page remains the sole source of grading state.
+const answerForm = document.querySelector('#answer-form[data-draft]');
+if (answerForm && window.fetch) {
+  const result = document.querySelector('#answer-result');
+  const controls = [...answerForm.elements].filter(el => el.name === 'answer' || el.type === 'submit');
+  let pending = false;
+
+  function reveal(node) {
+    const bottom = innerHeight - document.querySelector('.focus-dock').offsetHeight - 12;
+    const rect = node.getBoundingClientRect();
+    const distance = Math.min(rect.top - 12, rect.bottom - bottom);
+    if (distance > 0) {
+      scrollBy({top: distance, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    }
+  }
+
+  function showError(message) {
+    const notice = document.createElement('div');
+    notice.className = 'notice error';
+    notice.setAttribute('role', 'alert');
+    notice.textContent = message;
+    result.replaceChildren(notice);
+    reveal(notice);
+  }
+
+  answerForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (pending || !answerForm.hasAttribute('data-draft')) return;
+    const body = new FormData(answerForm);
+    if (!body.getAll('answer').some(value => value.trim())) {
+      showError('请先填写或选择答案。');
+      return;
+    }
+    pending = true;
+    controls.forEach(el => { el.disabled = true; });
+    try {
+      const response = await fetch(answerForm.action, {method: 'POST', body});
+      if (!response.ok) throw new Error();
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const graded = page.querySelector('#answer-result');
+      if (!graded?.querySelector('.feedback')) {
+        if (!page.querySelector('#answer-form') && response.redirected) {
+          location.assign(response.url);
+          return;
+        }
+        showError(page.querySelector('#main > .notice')?.textContent || '未收到判分结果，请查看学习记录。');
+        return;
+      }
+      history.replaceState(history.state, '', response.url);
+      try { localStorage.removeItem(answerForm.dataset.draft); } catch { /* Storage unavailable. */ }
+      answerForm.removeAttribute('data-draft');
+      const options = page.querySelectorAll('#answer-form .answer-option');
+      answerForm.querySelectorAll('.answer-option').forEach((label, i) => {
+        label.className = options[i].className;
+      });
+      answerForm.querySelector('.answer-hint').remove();
+      for (const selector of ['.focus-progress', '.answer-sheet', '.mobile-tools', '.focus-dock .primary']) {
+        document.querySelector(selector).replaceWith(page.querySelector(selector));
+      }
+      result.replaceChildren(...graded.childNodes);
+      result.dispatchEvent(new Event('practice-result', {bubbles: true}));
+      reveal(result);
+    } catch {
+      if (!answerForm.hasAttribute('data-draft')) location.replace(location.href);
+      else showError('未能确认提交结果，请检查网络和学习记录后再试。');
+    } finally {
+      pending = false;
+      if (answerForm.hasAttribute('data-draft')) controls.forEach(el => { el.disabled = false; });
+    }
+  });
+}
 const exam = document.querySelector('form[data-exam]');
 if (exam) {
   const cards = [...exam.querySelectorAll('.question-card')];
