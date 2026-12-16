@@ -137,6 +137,49 @@ class WebTest(unittest.TestCase):
         self.client.get('/practice/sequential?category=基础', follow_redirects=True)
         self.assertIn('/question/4?', self.client.get('/practice/sequential?category=地理').location)
 
+    def test_shrinking_wrong_scope(self):
+        for qid in ('1', '2', '4'):
+            self.client.post('/question/' + qid, data={'answer': 'B'})
+        page = self.client.post('/question/2?mode=sequential&source=wrong&status=0',
+                                data={'answer': ['A', 'B']}, follow_redirects=True)
+        self.assertIn('data-next href="/question/4?', page.get_data(as_text=True))
+        self.assertIn('name="source" value="wrong"', page.get_data(as_text=True))
+
+    def test_exam_review_only_this_paper(self):
+        self.client.post('/question/1', data={'answer': 'B'})
+        exam = self.client.post('/start_exam', data={'category': '地理', 'question_count': 2})
+        self.client.post(exam.location, data={'answer_3': '北京'})
+        self.assertIn('/question/4?', self.client.get('/practice/wrong?exam_id=1').location)
+        self.assertEqual(self.client.get('/practice/wrong?exam_id=999').status_code, 404)
+
+    def test_last_and_skipped(self):
+        page = self.client.post('/question/4?mode=sequential&category=地理', data={'answer': '正确'}, follow_redirects=True)
+        self.assertIn('已到达最后一题', page.get_data(as_text=True))
+        self.assertIn('练习未答题', page.get_data(as_text=True))
+        self.assertIn('/question/3?', self.client.get('/practice/sequential?category=地理&unanswered=1').location)
+
+    def test_favorite_round_and_async_star(self):
+        for qid in ('1', '2'):
+            result = self.client.post('/favorite/' + qid, headers={'Accept': 'application/json'})
+            self.assertTrue(result.json['favorite'])
+        self.client.post('/question/1?mode=favorites&since=0', data={'answer': 'A'})
+        next_page = self.client.get('/practice/favorites?since=0')
+        self.assertIn('/question/2?', next_page.location)
+        page = self.client.post(next_page.location, data={'answer': ['A', 'B']}, follow_redirects=True)
+        self.assertIn('本轮复习完成', page.get_data(as_text=True))
+        self.assertIn('本轮 2 / 2', page.get_data(as_text=True))
+
+    def test_random_skip_last_unanswered(self):
+        self.client.post('/question/1', data={'answer': 'A'})
+        page = self.client.get('/practice/random?category=基础&previous=2')
+        self.assertIn('/question/1?', page.location)
+
+    def test_map_and_skip(self):
+        page = self.client.get('/question/3?mode=sequential&category=地理')
+        self.assertIn('题目导航', page.get_data(as_text=True))
+        self.client.get('/question/4?mode=sequential&category=地理')
+        self.assertEqual(self.rows('SELECT * FROM history'), [])
+
     def test_sequential_resume_is_not_changed_by_random_browsing(self):
         self.client.post('/sequential/1', data={'answer': 'A'})
         self.client.get('/question/4')

@@ -2,14 +2,164 @@
 {% from '_components.html' import icon %}
 {% block title %}{{ '学习统计' if request.endpoint == 'statistics' else '概览' }}{% endblock %}
 {% block content %}
-<section class="page">
-  <div class="page-heading"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>给今天，留一点进步</h1><p class="lede">{{ g.user.username }}，从一道题开始，找到自己的学习节奏。</p></div><a class="button primary" href="{{ url_for('practice',mode='sequential', **resume_filters) }}">{{ '继续顺序练习' if g.user.current_seq_qid else '开始练习' }} {{ icon('arrow') }}</a></div>
-  <div class="stats-grid">{% for label, value, unit, caption in [('题库总量',stats.total,'题','随时开始，按自己的节奏'),('已练习',stats.answered,'题','完成题库的 ' ~ stats.progress ~ '%'),('答题正确率',stats.accuracy,'%','累计 ' ~ stats.attempts ~ ' 次作答'),('待巩固错题',stats.wrong,'题','回顾薄弱处，让理解更扎实')] %}<section class="panel stat"><span class="label">{{ label }}</span><div class="big-number">{{ value }}<span>{{ unit }}</span></div><p class="quiet small">{{ caption }}</p></section>{% endfor %}</div>
-  <div class="two-column">
-    <section class="panel padded"><p class="eyebrow">NEXT SMALL STEP</p><h2>把练过的，变成会的。</h2><p class="muted roomy">随机练习发现盲区，错题复习巩固理解。<br>不必赶进度，先把这一题弄明白。</p><div>{% for mode,label,description in [('random','随机练习','优先随机抽取未答题目'),('sequential','顺序练习','接着上一次的进度继续'),('wrong','回顾错题','重新理解曾经出错的题目'),('favorites','收藏练习','重温你标记的重点')] %}<a class="route-row" href="{{ url_for('practice',mode=mode, **resume_filters) if mode == 'sequential' else url_for('practice',mode=mode) }}"><span><strong>{{ label }}</strong><small>{{ description }}</small></span>{{ icon('arrow') }}</a>{% endfor %}</div></section>
-    <section class="panel padded"><div class="section-heading"><h2>最近考试</h2><a class="subtle-link" href="{{ url_for('modes') }}">开始考试 →</a></div>{% for exam in recent %}<a class="route-row" href="{{ url_for('exam',exam_id=exam.id) }}"><span><strong>{{ '限时考试' if exam.mode == 'timed' else '模拟考试' }}</strong><small>{{ exam.start_time|replace('T',' ') }}</small></span><strong class="score-text">{{ '%g'|format(exam.score or 0) }}<small> 分</small></strong></a>{% else %}<div class="empty-state">{{ icon('clock') }}<h3>还没有考试记录</h3><p>完成一场模拟考试，了解自己的掌握程度。</p></div>{% endfor %}</section>
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+{% set is_stats = request.endpoint == 'statistics' %}
+{% set summary = summary|default({'total':0,'answered':0,'progress':0,'accuracy':0,'attempts':0,'wrong':0}) %}
+{% set difficulty_stats = difficulty_stats|default([]) %}
+{% set today_stats = today_stats|default({'count':0,'correct':0,'accuracy':0}) %}
+{% set week = week|default([]) %}
+{% set week_total = week_total|default({'count':0,'correct':0,'accuracy':0}) %}
+{% set trend = trend|default({'bars':[],'dots':[],'points':'','grid':[],'peak':0,'width':740,'height':170}) %}
+{% set categories = categories|default([]) %}
+{% set resume = resume|default({'scope':{},'labels':[],'position':0,'total':0,'has_progress':false}) %}
+{% set high_freq_wrong = high_freq_wrong|default([]) %}
+{% set in_progress = in_progress|default([]) %}
+{% set exam_stats = exam_stats|default({'count':0,'avg':0,'best':0,'recent':[]}) %}
+{% if is_stats %}
+<section class="page dash-page dash-stats">
+  <div class="page-heading">
+    <div><p class="eyebrow">LEARNING INSIGHTS</p><h1>学习统计</h1><p class="lede">{{ g.user.username }}，看看最近七天的节奏，以及每个分类的掌握情况。</p></div>
+    <a class="button primary" href="{{ url_for('practice', mode='sequential', **resume.scope) }}">{{ '继续顺序练习' if resume.has_progress else '开始练习' }} {{ icon('arrow') }}</a>
   </div>
-  <div class="two-column section-gap">{% for field,label in [('category','按分类回顾'),('difficulty','按难度回顾')] %}<section class="panel padded"><h2>{{ label }}</h2>{% for row in groups[field] %}<div class="stat-row"><div><strong>{{ row.name }}</strong><span class="quiet small">{{ row.n }} 次作答 · 正确率 {{ row.accuracy|int }}%</span></div><progress value="{{ row.accuracy }}" max="100">{{ row.accuracy }}%</progress></div>{% else %}<p class="muted roomy">练习之后，这里会显示你的掌握情况。</p>{% endfor %}</section>{% endfor %}</div>
-  {% if worst %}<section class="panel padded section-gap"><div class="section-heading"><h2>值得再看一眼</h2><a class="subtle-link" href="{{ url_for('wrong') }}">全部错题 →</a></div>{% for q in worst %}<a class="route-row" href="{{ url_for('show_question',qid=q.id,mode='wrong') }}"><span>{{ q.stem }}</span><span class="pill">答错 {{ q.n }} 次</span></a>{% endfor %}</section>{% endif %}
+  <div class="stats-grid">{% for label, value, unit, caption in [('题库总量',summary.total,'题','随时开始，按自己的节奏'),('已练习',summary.answered,'题','完成题库的 ' ~ summary.progress ~ '%'),('答题正确率',summary.accuracy,'%','累计 ' ~ summary.attempts ~ ' 次作答'),('待巩固错题',summary.wrong,'题','回顾薄弱处，让理解更扎实')] %}<section class="panel stat"><span class="label">{{ label }}</span><div class="big-number">{{ value }}<span>{{ unit }}</span></div><p class="quiet small">{{ caption }}</p></section>{% endfor %}</div>
+
+  <section class="panel padded dash-trend">
+    <div class="section-heading">
+      <div><p class="eyebrow">LAST 7 DAYS</p><h2>最近七天</h2></div>
+      <span class="quiet">共 {{ week_total.count }} 题 · 正确率 {{ week_total.accuracy }}%</span>
+    </div>
+    {% if week_total.count and week %}
+    <div class="dash-legend"><span><i class="dash-legend-bar"></i>每日刷题数</span><span><i class="dash-legend-line"></i>当日正确率</span></div>
+    <div class="dash-chart">
+      <svg viewBox="0 0 {{ trend.width }} {{ trend.height }}" role="img" aria-label="最近七天刷题数量和正确率趋势">
+        {% for line in trend.grid %}<line x1="0" y1="{{ line.y }}" x2="{{ trend.width }}" y2="{{ line.y }}" class="dash-grid-line"/><text x="34" y="{{ line.y + 3.5 }}" text-anchor="end" class="dash-axis-text">{{ line.label }}</text>{% endfor %}
+        {% for bar in trend.bars %}{% if bar.count %}<rect x="{{ bar.x }}" y="{{ bar.y }}" width="{{ bar.w }}" height="{{ bar.h }}" rx="4" class="dash-bar{{ ' is-today' if bar.is_today }}"><title>{{ bar.md }} {{ bar.weekday }} · {{ bar.count }} 题</title></rect>{% endif %}{% endfor %}
+        {% if trend.points %}<polyline points="{{ trend.points }}" class="dash-line"/>{% endif %}
+        {% for dot in trend.dots %}<circle cx="{{ dot.cx }}" cy="{{ dot.y }}" r="4.5" class="dash-dot"><title>{{ dot.md }} 正确率 {{ dot.accuracy }}%</title></circle>{% endfor %}
+      </svg>
+      <div class="dash-days">{% for day in week %}<div class="dash-day{{ ' is-today' if day.is_today }}"><strong>{{ day.weekday }}</strong><span>{{ day.md }}</span><small>{{ day.count }} 题</small>{% if day.accuracy is not none %}<small>{{ day.accuracy }}%</small>{% endif %}</div>{% endfor %}</div>
+    </div>
+    {% else %}
+    <div class="empty-state">{{ icon('history') }}<h3>最近七天还没有练习记录</h3><p>做几道题后，这里会显示每天的刷题数量和正确率变化。</p></div>
+    {% endif %}
+  </section>
+
+  <div class="two-column section-gap">
+    <section class="panel padded">
+      <div class="section-heading"><h2>分类统计</h2><a class="subtle-link" href="{{ url_for('questions') }}">题库 →</a></div>
+      {% for c in categories %}
+      <div class="stat-row"><div><strong>{{ c.name }}</strong><span class="quiet small">{{ c.attempts }} 次作答 · 正确率 {{ c.accuracy }}% · 已练 {{ c.answered }}/{{ c.total }} 题</span></div><progress value="{{ c.accuracy }}" max="100">{{ c.accuracy }}%</progress></div>
+      {% else %}<p class="muted roomy">练习之后，这里会显示你的掌握情况。</p>{% endfor %}
+    </section>
+    <section class="panel padded">
+      <h2>按难度回顾</h2>
+      {% for row in difficulty_stats %}
+      <div class="stat-row"><div><strong>{{ row.name }}</strong><span class="quiet small">{{ row.n }} 次作答 · 正确率 {{ row.accuracy|int }}%</span></div><progress value="{{ row.accuracy }}" max="100">{{ row.accuracy }}%</progress></div>
+      {% else %}<p class="muted roomy">练习之后，这里会显示你的掌握情况。</p>{% endfor %}
+    </section>
+  </div>
+
+  <section class="panel padded section-gap">
+    <div class="section-heading"><div><p class="eyebrow">HIGH FREQUENCY</p><h2>高频错题</h2></div><a class="subtle-link" href="{{ url_for('wrong') }}">全部错题 →</a></div>
+    {% for q in high_freq_wrong %}
+    <a class="route-row" href="{{ url_for('show_question', qid=q.id, mode='wrong') }}"><span class="dash-stem"><strong>{{ q.stem or '（题干缺失）' }}</strong><small>累计作答 {{ q.attempts }} 次{% if q.last_time %} · 最近答错 {{ q.last_time }}{% endif %}</small></span><span class="pill error">答错 {{ q.mistakes }} 次</span></a>
+    {% else %}<p class="muted roomy">还没有错题。练习中答错的题会按出错次数排在这里。</p>{% endfor %}
+  </section>
+
+  <section class="panel padded section-gap">
+    <div class="section-heading"><div><p class="eyebrow">EXAM RESULTS</p><h2>考试成绩</h2></div><a class="subtle-link" href="{{ url_for('modes') }}">开始考试 →</a></div>
+    {% if exam_stats.count %}
+    <div class="dash-exam-summary">
+      <div><span class="quiet small">已完成考试</span><strong>{{ exam_stats.count }}<small> 场</small></strong></div>
+      <div><span class="quiet small">平均分</span><strong>{{ '%g'|format(exam_stats.avg) }}<small> 分</small></strong></div>
+      <div><span class="quiet small">最高分</span><strong>{{ '%g'|format(exam_stats.best) }}<small> 分</small></strong></div>
+    </div>
+    {% for exam in exam_stats.recent %}
+    <a class="route-row" href="{{ url_for('exam', exam_id=exam.id) }}"><span><strong>{{ exam.mode_label }}</strong><small>{{ exam.total }} 题 · {{ exam.started }}</small></span><strong class="score-text">{{ '%g'|format(exam.score or 0) }}<small> 分</small></strong></a>
+    {% endfor %}
+    {% else %}
+    <div class="empty-state">{{ icon('clock') }}<h3>还没有考试记录</h3><p>完成一场模拟考试，了解自己的掌握程度。</p></div>
+    {% endif %}
+  </section>
 </section>
+{% else %}
+<section class="page dash-page dash-home">
+  <div class="page-heading">
+    <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>给今天，留一点进步</h1><p class="lede">{{ g.user.username }}，从一道题开始，找到自己的学习节奏。</p></div>
+    <a class="button primary" href="{{ url_for('practice', mode='sequential', **resume.scope) }}">{{ '继续顺序练习' if resume.has_progress else '开始练习' }} {{ icon('arrow') }}</a>
+  </div>
+
+  <div class="dash-hero">
+    <section class="panel padded dash-continue">
+      <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+      <h2>接着上次的位置继续</h2>
+      {% if resume.labels %}<div class="dash-scope">{% for item in resume.labels %}<span class="dash-chip"><span>{{ item.label }}</span><strong>{{ item.value }}</strong></span>{% endfor %}</div>{% endif %}
+      {% if resume.total %}
+      <div class="dash-position">
+        <div class="dash-position-main"><span class="quiet small">{{ '上次练到' if resume.has_progress else '将从这里开始' }}</span><strong class="dash-position-number">第 {{ resume.position or 1 }}<span> / {{ resume.total }} 题</span></strong></div>
+        <progress value="{{ resume.position or 1 }}" max="{{ resume.total }}">{{ resume.position or 1 }}/{{ resume.total }}</progress>
+        <p class="quiet small">{{ '已完成的题目会保留，接着当前位置继续即可。' if resume.has_progress else '按题库顺序，从这一组的第一题开始。' }}</p>
+      </div>
+      {% else %}
+      <p class="muted roomy">{{ '当前筛选条件下没有可练习的题目，换个分类试试。' if resume.labels else '还没有可练习的题目，先从题库添加或导入题目。' }}</p>
+      {% endif %}
+      <div class="dash-actions">
+        {% if resume.total %}<a class="button primary" href="{{ url_for('practice', mode='sequential', **resume.scope) }}">{{ '继续练习' if resume.has_progress else '开始顺序练习' }} {{ icon('arrow') }}</a>{% endif %}
+        <a class="button" href="{{ url_for('practice', mode='random') }}">{{ icon('shuffle') }}随机练一题</a>
+      </div>
+    </section>
+
+    <section class="panel padded dash-today">
+      <div class="section-heading"><div><p class="eyebrow">TODAY</p><h2>今日刷题</h2></div><a class="subtle-link" href="{{ url_for('statistics') }}">查看统计 →</a></div>
+      <div class="dash-today-number"><strong>{{ today_stats.count }}</strong><span>题</span></div>
+      <p class="quiet small">{% if today_stats.count %}答对 {{ today_stats.correct }} 题 · 正确率 {{ today_stats.accuracy }}%{% else %}今天还没有作答，随手做一题开始吧。{% endif %}</p>
+      {% if week %}
+      <div class="dash-mini" aria-hidden="true">{% for day in week %}<span class="dash-mini-bar{{ ' is-today' if day.is_today }}{{ ' has-data' if day.count }}" title="{{ day.md }} {{ day.weekday }} · {{ day.count }} 题"><i style="height: {{ day.bar_pct }}%"></i></span>{% endfor %}</div>
+      <p class="quiet small dash-mini-caption">最近七天共 {{ week_total.count }} 题 · 题库 {{ summary.total }} 题 · 已练 {{ summary.answered }} 题</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel padded section-gap">
+    <div class="section-heading"><div><p class="eyebrow">BY CATEGORY</p><h2>按分类继续</h2></div><a class="subtle-link" href="{{ url_for('statistics') }}">分类统计 →</a></div>
+    {% if categories %}
+    <div class="dash-cats">
+      {% for c in categories %}
+      {% set tag = 'a' if c.startable else 'div' %}
+      <{{ tag }} class="dash-cat{{ '' if c.startable else ' is-static' }}"{% if c.startable %} href="{{ url_for('practice', mode='sequential', category=c.name) }}"{% endif %}>
+        <div class="dash-cat-top"><strong>{{ c.name }}</strong><span class="dash-cat-count">{{ c.answered }} / {{ c.total }} 题</span></div>
+        <progress value="{{ c.progress }}" max="100">{{ c.progress }}%</progress>
+        <div class="dash-cat-meta"><span class="quiet small">已练 {{ c.progress }}% · 正确率 {{ c.accuracy }}%</span>{% if c.resume %}<span class="pill">上次第 {{ c.resume.position }} / {{ c.resume.total }} 题</span>{% elif c.remaining == 0 and c.total %}<span class="pill">已全部练过</span>{% else %}<span class="pill">未开始</span>{% endif %}</div>
+      </{{ tag }}>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted roomy">题库里还没有分类，先到题库添加或导入题目。</p>{% endif %}
+  </section>
+
+  <div class="two-column section-gap">
+    <section class="panel padded">
+      <div class="section-heading"><div><p class="eyebrow">REVIEW</p><h2>待巩固错题</h2></div><a class="subtle-link" href="{{ url_for('wrong') }}">错题集 →</a></div>
+      <div class="dash-wrong-head"><div><strong class="dash-wrong-number">{{ summary.wrong }}</strong><span class="quiet"> 题待巩固</span></div><a class="button" href="{{ url_for('practice', mode='wrong') }}">回顾错题 {{ icon('arrow') }}</a></div>
+      {% for q in high_freq_wrong[:4] %}
+      <a class="route-row" href="{{ url_for('show_question', qid=q.id, mode='wrong') }}"><span class="dash-stem">{{ q.stem or '（题干缺失）' }}</span><span class="pill">答错 {{ q.mistakes }} 次</span></a>
+      {% else %}<p class="muted roomy">还没有错题。练习中答错的题会自动收进来，连续答对两次后移出。</p>{% endfor %}
+    </section>
+
+    <div class="dash-side">
+      <section class="panel padded dash-random">
+        <div><p class="eyebrow">RANDOM</p><h2>随机练习</h2><p class="muted small">优先随机抽取未答题目，发现盲区。</p></div>
+        <a class="button primary" href="{{ url_for('practice', mode='random') }}">{{ icon('shuffle') }}随机练一题</a>
+      </section>
+      <section class="panel padded">
+        <div class="section-heading"><h2>未完成考试</h2><a class="subtle-link" href="{{ url_for('modes') }}">开始考试 →</a></div>
+        {% for exam in in_progress %}
+        <a class="route-row" href="{{ url_for('exam', exam_id=exam.id) }}"><span><strong>{{ exam.mode_label }}</strong><small>{{ exam.total }} 题 · 开始于 {{ exam.started }}{% if exam.expired %} · 已超时{% endif %}</small></span><span class="pill">继续作答</span></a>
+        {% else %}
+        <div class="empty-state">{{ icon('clock') }}<h3>没有未完成的考试</h3><p>开始一场模拟考试，随时检验掌握程度。</p></div>
+        {% endfor %}
+      </section>
+    </div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}
