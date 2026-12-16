@@ -1,0 +1,37 @@
+.inline-code, .code-body, .editor-panel textarea {
+  font-family: Consolas, 'SFMono-Regular', 'Liberation Mono', monospace;
+  tab-size: 4;
+}
+.inline-code { padding: .12em .32em; border-radius: 4px; background: #eaeef3; color: #25344a; font-size: .92em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.question-card, .answer-option, .option-content, .code-tools, .code-preview { min-width: 0; }
+.answer-options, .option-fields { grid-template-columns: minmax(0, 1fr); }
+.option-content { flex: 1; }
+.code-block {
+  display: block; margin: 12px 0; border: 1px solid var(--border); border-radius: 9px;
+  overflow: hidden; font: 400 14px/1.65 var(--font-body); letter-spacing: normal;
+  white-space: normal; background: #f6f8fa; color: #24292f; text-align: left;
+}
+.code-block:only-child { margin: 0; }
+.code-bar, .code-tools:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.code-bar { padding: 0 8px 0 12px; border-bottom: 1px solid var(--border); font-size: 12px; }
+.code-language { margin-right: auto; color: #59636e; overflow-wrap: anywhere; }
+.code-bar button, .code-tools button { color: #425269; padding: 6px 8px; min-height: 36px; border: none; border-radius: 5px; background: transparent; }
+.code-bar button:hover, .code-bar [aria-pressed=true], .code-tools button:hover, .code-tools [aria-expanded=true] { color: #075bbb; background: #e4edfa; }
+.code-tools button:disabled { opacity: .5; cursor: default; }
+.code-block .code-body {
+  display: block; padding: 12px; overflow-x: auto; white-space: pre; overflow-wrap: normal;
+  word-break: normal; background: transparent; cursor: text; user-select: text;
+}
+.code-block .wrapped { white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-tools { font-size: 13px; padding: 6px; background: var(--soft); border-radius: 8px; }
+.editor-panel > .code-tools { margin: -12px 0 20px; }
+.code-tools select { width: auto; max-width: 100%; padding-block: 5px; min-height: 36px; }
+.code-preview { flex: 1 0 100%; white-space: pre-line; overflow-wrap: anywhere; padding: 12px; font-size: 15px; background: var(--surface); border-radius: 6px; }
+.option-fields .code-preview span { width: auto; font-size: inherit; }
+.editor-panel .option-fields textarea { min-height: 48px; resize: vertical; }
+@media (max-width: 600px) {
+  .editor-panel textarea, .code-tools select { font-size: 16px; }
+  .code-block .code-body { padding: 10px; font-size: 13px; }
+  .code-bar button, .code-tools button { min-height: 44px; }
+  .answer-option:has(.code-block) { gap: 7px; padding: 10px; }
+}

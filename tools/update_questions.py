@@ -1,225 +1,271 @@
 #!/usr/bin/env python3
-"""按 questions.csv 更新题库，并把用户记录里的题号重映射到新题号。
+"""整库同步：先 --dry-run，核对后再去掉它。正式更新时暂停服务写入。
 
-题号发生变化（插入/删除/重排）时，直接 import_csv 会让 history /
-favorites / exam_sessions 里的旧题号指向错误的题目。本脚本先建立
-「旧题号 → 新题号」映射，改写这些记录，再重建题库。
+python tools/update_questions.py --dry-run
+python tools/update_questions.py --map 12=15 --map 17=17 --dry-run
+python tools/update_questions.py --prune --drop 23 --dry-run
 
-匹配策略（依次尝试）：
-  1. 题干完全相同 → 同一道题，按新题号重映射
-  2. 题干不完全相同 → 用相似度找最接近的题（容忍改题干、改题号同时发生）
-  3. 找不到足够相似的 → 视为该题已删除，其记录在 --prune 时清理
-
-用法（服务器上，先激活虚拟环境）：
-    cd ~/EXAM-MASTER
-    source .venv/bin/activate
-    python tools/update_questions.py            # 只更新题库 + 重映射题号
-    python tools/update_questions.py --prune    # 额外清理已删除题目的记录
+--map 明确指定同一道题；--drop 明确放弃旧题身份。--prune 允许清理
+删除题目及孤儿关联。已交卷快照不改动；影响未交卷试题的变更会被拒绝。
 """
-import csv
+import argparse
 import json
 import os
 import re
-import shutil
+import sqlite3
 import sys
-from datetime import datetime
+import tempfile
+from collections import defaultdict
+from contextlib import closing
+from dataclasses import dataclass
 from difflib import SequenceMatcher
+from pathlib import Path
+from uuid import uuid4
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-import app as application  # noqa: E402
-from db import get_db, import_csv, query  # noqa: E402
+# 不导入 app：仅导入它也会初始化数据库，破坏只读预览。
+from db import FIELDS, UPSERT, parse_csv  # noqa: E402
 
-SIMILARITY = 0.6  # 题干相似度阈值，低于此值认为不是同一道题
+LINKS = (('history', 'question_id'), ('favorites', 'question_id'),
+         ('sequential_progress', 'question_id'), ('users', 'current_seq_qid'))
+FENCE = re.compile(r'^ {0,3}```[ \t]*[\w+#.-]*[ \t]*\n(.*?)^ {0,3}```[ \t]*$', re.M | re.S)
+INLINE = re.compile(r'(?<!`)`([^`\n]+)`(?!`)')
+# 保留字符串字面量、标识符边界及操作符，不能把 "a b" 与 "ab" 合并。
+TOKEN = re.compile(r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[a-zA-Z0-9_$]+|\+\+|--|==|!=|<=|>=|&&|\|\||//|/\*|\*/|\S''')
 
 
 def norm(text):
-    return re.sub(r"\s+", "", text or "")
+    text = (text or '').replace('\r\n', '\n').replace('\r', '\n')
+    parts = []
+    offset = 0
+    for match in FENCE.finditer(text):
+        parts.extend((INLINE.sub(r'\1', text[offset:match.start()]), match[1]))
+        offset = match.end()
+    parts.append(INLINE.sub(r'\1', text[offset:]))
+    return tuple(TOKEN.findall(''.join(parts)))
 
 
-def similar(a, b):
-    return SequenceMatcher(None, a, b).ratio()
+def identity(row):
+    options = json.loads(row['options'] or '{}')
+    return (norm(row['stem']), row['qtype'], row['answer'],
+            tuple(sorted((key, norm(value)) for key, value in options.items())))
 
 
-def build_mapping(old_rows, new_rows):
-    """返回 (mapping, edited, deleted)。
+def load_bank(conn):
+    return {row['id']: dict(row) for row in conn.execute('SELECT * FROM questions')}
 
-    mapping: 旧题号 -> 新题号（题号变了但题目还在）
-    edited:  题干改了、题号没变（记录保留原题号）
-    deleted: 在新 CSV 中已找不到的旧题号
-    """
-    new_by_stem = {}
-    for r in new_rows:
-        new_by_stem.setdefault(norm(r["题干"]), str(r["题号"]))
-    new_by_id = {str(r["题号"]): norm(r["题干"]) for r in new_rows}
 
-    mapping, edited, deleted = {}, [], []
-    claimed = set()          # 已被认领的新题号
-    pending = []             # 题干精确匹配失败的旧题
+@dataclass
+class Plan:
+    moves: dict
+    deleted: set
+    added: set
+    changed: set
+    formatted: set
+    orphans: set
+    errors: list
 
-    for row in old_rows:
-        old_id = str(row["id"])
-        nid = new_by_stem.get(norm(row["stem"]))
-        if nid is not None and nid not in claimed:
-            claimed.add(nid)
-            if nid != old_id:
-                mapping[old_id] = nid
-            continue
-        pending.append(row)
 
-    # 相似度兜底：容忍「改题干」「改题干+改题号」两种情况
-    unclaimed = [rid for rid in new_by_id if rid not in claimed]
-    for row in pending:
-        old_id = str(row["id"])
-        old_stem = norm(row["stem"])
-        # 优先与同题号比较（改题干但题号未变）
-        candidates = []
-        if old_id in new_by_id and old_id not in claimed:
-            candidates.append(old_id)
-        candidates += [rid for rid in unclaimed if rid != old_id]
+def build_plan(old, new, args):
+    pairs = {}
+    errors = []
+    dropped = set(args.drop)
+    if not dropped <= old.keys() or (dropped and not args.prune):
+        raise ValueError('--drop 只接受存在的旧题号，并且必须配合 --prune')
+    if any(i in new and identity(old[i]) == identity(new[i]) for i in dropped):
+        raise ValueError('--drop 指向未变化的题目，已阻止重复清理')
+    for entry in args.map:
+        src, sep, dst = entry.partition('=')
+        if not sep or src not in old or dst not in new or src in dropped:
+            raise ValueError(f'无效映射：{entry}，请使用 --map 旧题号=新题号')
+        if src in pairs or dst in pairs.values():
+            raise ValueError(f'映射必须一一对应：{entry}')
+        pairs[src] = dst
 
-        best_id, best_score = None, 0.0
-        for rid in candidates:
-            score = similar(old_stem, new_by_id[rid])
-            if score > best_score:
-                best_id, best_score = rid, score
-        if best_id and best_score >= SIMILARITY:
-            claimed.add(best_id)
-            if best_id != old_id:
-                mapping[old_id] = best_id
-            else:
-                edited.append(old_id)
+    # 优先锁定原位不变题；剩余内容指纹必须在两边均唯一。
+    source = {i: identity(row) for i, row in old.items()}
+    target = {i: identity(row) for i, row in new.items()}
+    used = set(pairs.values())
+    for i in (source.keys() & target.keys()) - used - dropped - pairs.keys():
+        if source[i] == target[i]:
+            pairs[i] = i
+            used.add(i)
+    left, right = defaultdict(list), defaultdict(list)
+    for i in source.keys() - pairs.keys() - dropped:
+        left[source[i]].append(i)
+    for i in target.keys() - used:
+        right[target[i]].append(i)
+    for key in left.keys() & right.keys():
+        if len(left[key]) == len(right[key]) == 1:
+            pairs[left[key][0]] = right[key][0]
         else:
-            deleted.append(old_id)
-    return mapping, edited, deleted
+            errors.append(f'重复内容：旧题 {sorted(left[key])}，新题 {sorted(right[key])}，请用 --map 明确对应关系')
+
+    deleted = old.keys() - pairs.keys()
+    added = new.keys() - set(pairs.values())
+    # 相似度仅用来推荐候选，永远不写入映射。即使 --prune 也不自动处理歧义。
+    for src in sorted(deleted - dropped):
+        candidates = []
+        for dst in added:
+            if src == dst or source[src][0] == target[dst][0]:
+                candidates.append(dst)
+            elif old[src]['qtype'] == new[dst]['qtype']:
+                matcher = SequenceMatcher(None, old[src]['stem'], new[dst]['stem'])
+                if matcher.quick_ratio() >= .6 and matcher.ratio() >= .6:
+                    candidates.append(dst)
+        if candidates:
+            errors.append(f'旧题 {src} 待确认，候选 {sorted(candidates)[:8]}：请 --map 或 --prune --drop {src}')
+    if deleted and not args.prune:
+        errors.append('存在删除，请核对后使用 --prune；默认不删除题目或用户记录')
+
+    moves = {src: dst for src, dst in pairs.items() if src != dst}
+    changed, formatted = set(), set()
+    for src, dst in pairs.items():
+        a, b = old[src], new[dst]
+        if any(a[k] != b[k] for k in FIELDS[1:]):
+            if (source[src] == target[dst] and norm(a['explanation']) == norm(b['explanation'])
+                    and a['category'] == b['category'] and a['difficulty'] == b['difficulty']):
+                formatted.add(dst)
+            else:
+                changed.add(dst)
+    return Plan(moves, deleted, added, changed, formatted, set(), errors)
 
 
-def remap_question_ids(conn, mapping):
-    """按行改写各表里的 question_id（不能按 WHERE question_id=旧值 逐条改，
-    新旧题号区间重叠时会级联误改）。"""
-    if not mapping:
-        return
-    for row in conn.execute("SELECT id, question_id FROM history").fetchall():
-        new_id = mapping.get(str(row["question_id"]))
-        if new_id:
-            conn.execute("UPDATE history SET question_id=? WHERE id=?", (new_id, row["id"]))
-
-    seen = set()
-    for row in conn.execute("SELECT id, user_id, question_id FROM favorites ORDER BY id").fetchall():
-        new_id = mapping.get(str(row["question_id"]), str(row["question_id"]))
-        key = (row["user_id"], new_id)
-        if key in seen:
-            conn.execute("DELETE FROM favorites WHERE id=?", (row["id"],))
-            continue
-        seen.add(key)
-        if new_id != str(row["question_id"]):
-            conn.execute("UPDATE favorites SET question_id=? WHERE id=?", (new_id, row["id"]))
-
-    for row in conn.execute("SELECT rowid, question_id FROM sequential_progress").fetchall():
-        new_id = mapping.get(str(row["question_id"]))
-        if new_id:
-            conn.execute("UPDATE sequential_progress SET question_id=? WHERE rowid=?", (new_id, row["rowid"]))
-
-    for row in conn.execute("SELECT id, current_seq_qid FROM users WHERE current_seq_qid IS NOT NULL").fetchall():
-        new_id = mapping.get(str(row["current_seq_qid"]))
-        if new_id:
-            conn.execute("UPDATE users SET current_seq_qid=? WHERE id=?", (new_id, row["id"]))
-
-    for sess in conn.execute("SELECT id, question_ids, paper FROM exam_sessions").fetchall():
-        ids = json.loads(sess["question_ids"] or "[]")
-        new_ids = [mapping.get(str(i), str(i)) for i in ids]
-        paper = json.loads(sess["paper"] or "[]")
-        for item in paper:
-            key = str(item.get("id"))
-            if key in mapping:
-                item["id"] = mapping[key]
-        conn.execute("UPDATE exam_sessions SET question_ids=?, paper=? WHERE id=?",
-                     (json.dumps(new_ids), json.dumps(paper, ensure_ascii=False), sess["id"]))
+def check_links(conn, plan, old, new, prune):
+    for table, column in LINKS:
+        rows = conn.execute(f'SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL '
+                            f'AND {column} NOT IN (SELECT id FROM questions)')
+        plan.orphans.update(row[0] for row in rows)
+    if not prune and plan.orphans & new.keys():
+        plan.errors.append('新题号与历史孤儿记录冲突，请先核对 --prune 预览')
+    # 解析、分类、难度不参与判分，不应因这些变更中断考试。
+    affected = plan.deleted | plan.moves.keys() | plan.added | set(plan.moves.values())
+    affected.update(i for i in plan.changed if i in old and identity(old[i]) != identity(new[i]))
+    for row in conn.execute('SELECT id,question_ids,paper FROM exam_sessions WHERE completed=0'):
+        ids = set(map(str, json.loads(row['question_ids'])))
+        ids.update(str(q['id']) for q in json.loads(row['paper'] or '[]'))
+        if ids & affected:
+            plan.errors.append(f'未交卷考试 {row["id"]} 涉及变更题号，请先结束考试')
+    return plan.deleted | plan.orphans if prune else set()
 
 
-def prune_records(conn, deleted, edited):
-    """清理已删除题目的记录。
-
-    必须在重建 questions 表之前调用：被删题目的题号可能被别的题占用，
-    重建后就查不出「已删除」了。
-    """
-    valid = set()
-    if deleted:
-        marks = ",".join("?" * len(deleted))
-        counts = {}
-        for table in ("history", "favorites", "sequential_progress"):
-            counts[table] = conn.execute(
-                f"DELETE FROM {table} WHERE question_id IN ({marks})", deleted).rowcount
-        conn.execute(f"UPDATE users SET current_seq_qid=NULL WHERE current_seq_qid IN ({marks})", deleted)
-        return counts
-    return {"history": 0, "favorites": 0, "sequential_progress": 0}
-
-
-def prune_legacy_orphans(conn, keep):
-    """清理指向不存在题目的历史遗留记录（不受 keep 白名单保护）。"""
-    valid = {str(row["id"]) for row in conn.execute("SELECT id FROM questions")} | set(keep)
-    counts = {}
-    for table in ("history", "favorites", "sequential_progress"):
-        deleted = 0
-        for row in conn.execute(f"SELECT rowid AS rid, question_id FROM {table}").fetchall():
-            if str(row["question_id"]) not in valid:
-                conn.execute(f"DELETE FROM {table} WHERE rowid=?", (row["rid"],))
-                deleted += 1
-        counts[table] = deleted
-    return counts
+def show_plan(conn, plan, remove, total):
+    unchanged = total - len(plan.added | plan.changed | plan.formatted | set(plan.moves.values()))
+    risk = '已拦截' if plan.errors else '涉及删除' if remove else '需核对' if plan.moves or plan.changed else '低'
+    print(f'原题库 {total - len(plan.added) + len(plan.deleted)} 题，风险：{risk}，无变化 {unchanged} 题')
+    print(f'目标 {total} 题；新增 {len(plan.added)}，仅格式 {len(plan.formatted)}，'
+          f'内容或属性更新 {len(plan.changed)}，重编号 {len(plan.moves)}，删除 {len(plan.deleted)}')
+    for label, items in [('重编号', [f'{a}→{b}' for a, b in plan.moves.items()]), ('内容或属性更新', plan.changed),
+                         ('删除题号', plan.deleted), ('孤儿题号', plan.orphans)]:
+        if items:
+            values = sorted(items)
+            if items is plan.changed and len(values) > 20:
+                values = values[:20] + [f'…共 {len(items)} 题']
+            print(label + '：' + '，'.join(values))
+    if remove:
+        for table, column in LINKS:
+            count = sum(n for qid, n in conn.execute(f'SELECT {column},COUNT(*) FROM {table} GROUP BY {column}')
+                        if qid in remove)
+            print(f'将清理 {table}：{count} 条')
+    if plan.errors:
+        raise ValueError('\n'.join(plan.errors))
 
 
-def main():
-    prune = "--prune" in sys.argv
-    db_path = application.app.config["DATABASE"]
-    backup = f"{db_path}.bak.{datetime.now():%Y%m%d%H%M%S}"
-    shutil.copy2(db_path, backup)
-    print("已备份数据库 ->", backup)
-
-    with application.app.app_context():
-        old = query("SELECT id, stem FROM questions")
-        new_rows = list(csv.DictReader(open(os.path.join(ROOT, "questions.csv"),
-                                            encoding="utf-8-sig", newline="")))
-        mapping, edited, deleted = build_mapping(old, new_rows)
-
-        print(f"旧题 {len(old)} 道；题号重映射 {len(mapping)} 道；"
-              f"承接改题干 {len(edited)} 道；判定删除 {len(deleted)} 道")
-        if mapping:
-            print("  重映射示例:", ", ".join(f"{k}→{v}" for k, v in list(mapping.items())[:5]))
-        if edited:
-            print("  改题干（题号不变）:", ", ".join(edited[:10]))
-        if deleted:
-            print("  已删除:", ", ".join(deleted[:20]))
-
-        conn = get_db()
-        if prune and deleted:
-            counts = prune_records(conn, deleted, edited)
-            print(f"已清理已删除题目的记录：history {counts['history']} 条，"
-                  f"favorites {counts['favorites']} 条，sequential_progress {counts['sequential_progress']} 条")
-
-        remap_question_ids(conn, mapping)
-        conn.commit()
-
-        conn.execute("DELETE FROM questions")
-        conn.commit()
-        added, updated = import_csv(open(os.path.join(ROOT, "questions.csv"),
-                                         encoding="utf-8-sig").read())
-        total = query("SELECT COUNT(*) AS n FROM questions", one=True)["n"]
-        print(f"题库已更新：新增 {added} 题，更新 {updated} 题，当前共 {total} 题")
-
-        if prune:
-            legacy = prune_legacy_orphans(conn, keep=edited)
-            conn.commit()
-            if any(legacy.values()):
-                print(f"另清理历史遗留孤儿记录：{legacy}")
-        elif deleted:
-            print("提示：如需清除已删除题目的历史/收藏记录，重跑并加 --prune")
-
-        for row in query("SELECT category, COUNT(*) AS n FROM questions GROUP BY category"):
-            print(f"  {row['category']}: {row['n']} 题")
-        print("完成。记得重启服务：sudo systemctl restart exam")
+def apply_plan(conn, plan, new, remove):
+    # 先删除旧所有者，再经临时 ID 交换；保留原记录主键、收藏标签、进度 rowid 和创建时间。
+    conn.executemany('DELETE FROM questions WHERE id=?', [(i,) for i in plan.deleted])
+    for table, column in LINKS:
+        action = 'UPDATE users SET current_seq_qid=NULL' if table == 'users' else f'DELETE FROM {table}'
+        conn.executemany(f'{action} WHERE {column}=?', [(i,) for i in remove])
+    if plan.moves:
+        prefix = uuid4().hex + ':'
+        for table, column in (*LINKS, ('questions', 'id')):
+            sql = f'UPDATE {table} SET {column}=? WHERE {column}=?'
+            conn.executemany(sql, [(prefix + dst, src) for src, dst in plan.moves.items()])
+            conn.executemany(sql, [(dst, prefix + dst) for dst in plan.moves.values()])
+    writes = plan.added | plan.changed | plan.formatted
+    conn.executemany(UPSERT, [tuple(row[key] for key in FIELDS) for i, row in new.items() if i in writes])
+    actual = load_bank(conn)
+    if actual.keys() != new.keys() or any(actual[i][k] != row[k] for i, row in new.items() for k in FIELDS):
+        raise ValueError('更新后题库与 CSV 不一致')
+    for table, column in LINKS:
+        dangling = {r[0] for r in conn.execute(f'SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL '
+                                               f'AND {column} NOT IN (SELECT id FROM questions)')}
+        if dangling - (plan.orphans - remove):
+            raise ValueError(f'{table} 关联校验失败')
+    if conn.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+        raise ValueError('数据库完整性检查失败')
 
 
-if __name__ == "__main__":
-    main()
+def backup_database(path):
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + '.bak.', delete=False) as file:
+        backup = Path(file.name)
+    try:
+        # 主连接已持有写锁，另用只读连接做一致性快照（包括 WAL）。
+        with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as src, \
+                closing(sqlite3.connect(backup)) as dest:
+            src.backup(dest)
+            if dest.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+                raise ValueError('备份校验未通过')
+    except BaseException:
+        backup.unlink(missing_ok=True)
+        raise
+    return backup
+
+
+def run(args):
+    path = args.database.resolve(strict=True)
+    with args.csv.open(encoding='utf-8-sig', newline='') as file:
+        new = {row['id']: row for row in parse_csv(file.read(), strict=True)}
+    mode = 'ro' if args.dry_run else 'rw'
+    with closing(sqlite3.connect(path.as_uri() + '?mode=' + mode, uri=True)) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.execute('BEGIN' if args.dry_run else 'BEGIN IMMEDIATE')
+        old = load_bank(conn)
+        plan = build_plan(old, new, args)
+        remove = check_links(conn, plan, old, new, args.prune)
+        show_plan(conn, plan, remove, len(new))
+        if args.dry_run:
+            print('仅预览，未写入数据库。')
+            return
+        if not (plan.moves or plan.added or plan.changed or plan.formatted or remove):
+            print('无需更新。')
+            return
+        backup = backup_database(path)
+        try:
+            with conn:
+                apply_plan(conn, plan, new, remove)
+        except BaseException:
+            print('更新失败，保留备份：', backup, file=sys.stderr)
+            raise
+        print('更新完成，已校验并提交。')
+        if args.keep_backup:
+            print('保留备份：', backup)
+        else:
+            try:
+                backup.unlink()
+            except OSError:
+                print('临时备份未能删除：', backup, file=sys.stderr)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--database', type=Path, default=Path(os.environ.get('EXAM_DATABASE', ROOT / 'database.db')))
+    parser.add_argument('--csv', type=Path, default=ROOT / 'questions.csv')
+    parser.add_argument('--dry-run', action='store_true', help='只读预览，不创建备份')
+    parser.add_argument('--prune', action='store_true', help='允许删除旧题及清理无效关联')
+    parser.add_argument('--map', action='append', default=[], metavar='OLD=NEW', help='确认同一道题，可重复指定')
+    parser.add_argument('--drop', action='append', default=[], metavar='OLD', help='确认删除旧题身份，需 --prune')
+    parser.add_argument('--keep-backup', action='store_true', help='成功后保留备份')
+    try:
+        run(parser.parse_args(argv))
+    except (OSError, sqlite3.Error, ValueError, KeyError, TypeError) as exc:
+        print('未完成更新：', exc, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

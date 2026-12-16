@@ -133,11 +133,15 @@ def parse_question(data, complete=True):
     return row
 
 
-def import_csv(content):
+def parse_csv(content, *, strict=False):
+    """Parse without writing. Full-bank updates require complete questions."""
     reader = csv.DictReader(io.StringIO(content.lstrip('\ufeff'), newline=''), strict=True)
     try:
-        if not {'题号', '题干', '答案', '题型'} <= set(reader.fieldnames or []):
+        headers = reader.fieldnames or []
+        if not {'题号', '题干', '答案', '题型'} <= set(headers):
             raise ValueError('CSV 必须包含：题号、题干、答案、题型。')
+        if strict and (len(set(headers)) != len(headers) or set(headers) != set(CSV_FIELDS)):
+            raise ValueError('整库更新需要完整且不重复的表头：' + ','.join(CSV_FIELDS))
         sources = list(reader)
     except csv.Error as error:
         raise ValueError(f'第 {reader.line_num} 行 CSV 格式错误：{error}') from error
@@ -150,7 +154,7 @@ def import_csv(content):
         try:
             row = parse_question(dict(zip(FIELDS, [source.get(key, '') for key in
                 ('题号', '题干', '答案', '难度', '题型', '类别', 'options', '解析')])) | {
-                key: source.get(key, '') or '' for key in LETTERS}, complete=False)
+                key: source.get(key, '') or '' for key in LETTERS}, complete=strict)
             if row['id'] in seen:
                 raise ValueError(f'题号 {row["id"]} 在文件中重复。')
         except ValueError as error:
@@ -159,6 +163,12 @@ def import_csv(content):
         rows.append(row)
     if not rows:
         raise ValueError('文件中没有题目。')
+    return rows
+
+
+def import_csv(content):
+    rows = parse_csv(content)
+    seen = {row['id'] for row in rows}
     existing = {row['id'] for row in query('SELECT id FROM questions')}
     updated = len(seen & existing)
     with get_db() as conn:

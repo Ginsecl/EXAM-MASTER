@@ -6,6 +6,15 @@
   <meta name="theme-color" content="#fafbfc">
   <title>{% block title %}学习工作台{% endblock %} · EXAM-MASTER</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% if g.user %}
+  <script src="{{ url_for('static', filename='code-format.js') }}" defer></script>
+  {% if question is defined or exam is defined %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/highlight/styles/github.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='code.css') }}">
+  <script src="{{ url_for('static', filename='vendor/highlight/highlight.min.js') }}" defer></script>
+  {% endif %}
+  <script src="{{ url_for('static', filename='code-ui.js') }}" defer></script>
+  {% endif %}
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
