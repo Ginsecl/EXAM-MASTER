@@ -135,6 +135,17 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(self.update('--map', '1=4'), 0)
         self.assertEqual(self.data('SELECT question_id FROM history ORDER BY id'), [('4',), ('2',)])
 
+    def test_backup_timestamp_and_collision(self):
+        from unittest.mock import patch
+
+        path = self.root.resolve() / 'snapshot.db'
+        with closing(sqlite3.connect(path)) as conn:
+            conn.execute('CREATE TABLE sample (id INTEGER)')
+        with patch('time.time', return_value=1700000000):
+            backups = [updater.backup_database(path) for _ in range(3)]
+        self.assertRegex(backups[0].name, r'^snapshot\.db\.bak\.\d{8}_\d{6}$')
+        self.assertEqual([b.name for b in backups], [backups[0].name + s for s in ('', '_1', '_2')])
+
     def test_wal_snapshot_and_idempotence(self):
         self.conn.execute('PRAGMA journal_mode=WAL')
         self.conn.execute("UPDATE favorites SET tag='recent' WHERE question_id='2'")

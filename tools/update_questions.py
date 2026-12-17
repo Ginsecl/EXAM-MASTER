@@ -14,7 +14,7 @@ import os
 import re
 import sqlite3
 import sys
-import tempfile
+import time
 from collections import defaultdict
 from contextlib import closing
 from dataclasses import dataclass
@@ -200,8 +200,17 @@ def apply_plan(conn, plan, new, remove):
 
 
 def backup_database(path):
-    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + '.bak.', delete=False) as file:
-        backup = Path(file.name)
+    stamp = time.strftime('%Y%m%d_%H%M%S', time.localtime(time.time()))
+    base = f'{path.name}.bak.{stamp}'
+    backup = path.with_name(base)
+    index = 0
+    while True:
+        try:
+            backup.touch(mode=0o600, exist_ok=False)
+            break
+        except FileExistsError:
+            index += 1
+            backup = path.with_name(f'{base}_{index}')
     try:
         # 主连接已持有写锁，另用只读连接做一致性快照（包括 WAL）。
         with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as src, \
