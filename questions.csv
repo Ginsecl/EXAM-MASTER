@@ -1683,3 +1683,279 @@ public class MultiCatch
 714,经济体制改革的核心是正确认识和处理计划与市场的关系。,,,,,,,,正确,无,判断题,新中国史,
 715,实施可持续发展战略的实质是实现经济社会和人口、资源、环境协调发展。,,,,,,,,正确,无,判断题,新中国史,
 716,建设和谐文化的根本是社会主义核心价值观。,,,,,,,,错误,无,判断题,新中国史,
+717,在HTML表格中，用于定义表尾区域的容器标签是下列哪一项？,<tr>,<tfoot>,<thead>,<tbody>,,,,B,无,单选题,JavaWeb,HTML表格的<tfoot>标签用于包裹表格的表尾区域，通常放置汇总信息；<thead>为表头区域，<tbody>为主体区域，<tr>为表格行标签。
+718,下列HTML基本标签中，用于定义页面中最大标题的标签是？,<h3>,<h0>,<h1>,<h6>,,,,C,无,单选题,JavaWeb,HTML的标题标签从<h1>到<h6>，其中<h1>定义最大的标题，<h6>定义最小的标题；不存在<h0>这种合法的标题标签。
+719,在HTML中，用于定义水平线的空标签是下列哪一项？,<p>,<br>,<hr>,<div>,,,,C,无,单选题,JavaWeb,HTML中的<hr>标签是水平线标签，属于空标签，用于在页面中创建水平分隔线，区分不同内容区域；<br>为换行标签，<p>为段落标签，<div>为块级容器标签。
+720,HTML表单中，用于创建单选按钮的input标签type属性值是下列哪一项？,file,radio,button,checkbox,,,,B,无,单选题,JavaWeb,HTML表单的input标签中，type属性为radio时用于创建单选按钮，同一组单选按钮需设置相同的name属性；checkbox用于创建复选框，button为普通按钮，file为文件上传框。
+721,在HTML中，用于定义段落的基本标签是下列哪一项？,<span>,<p>,<div>,<h1>,,,,B,无,单选题,JavaWeb,在HTML的基本标签中，<p>标签是专门用于定义段落的标签；<div>是块级容器标签，<span>是行内容器标签，<h1>是一级标题标签。
+722,在HTML中，用于定义换行的空标签是下列哪一项？,<div>,<p>,<hr>,<br>,,,,D,无,单选题,JavaWeb,HTML中的<br>标签是换行标签，属于空标签（没有闭合标签），用于实现文本的强制换行；<hr>用于定义水平分隔线，<p>为段落标签，<div>为块级容器标签。
+723,HTML表单中，用于创建密码输入框的input标签type属性值是下列哪一项？,password,text,submit,reset,,,,A,无,单选题,JavaWeb,HTML表单的input标签中，type属性为password时，输入的内容会以掩码形式显示，用于创建密码输入框；text为单行文本框，submit为提交按钮，reset为重置按钮。
+724,在HTML表格布局中，用于合并单元格的属性是下列哪一项？,border,cellpadding,cellspacing,rowspan/colspan,,,,D,无,单选题,JavaWeb,HTML表格中，rowspan属性用于合并垂直方向的单元格（跨行），colspan属性用于合并水平方向的单元格（跨列），二者都是合并单元格的常用属性；border用于设置表格边框，cellpadding为单元格内边距，cellspacing为单元格间距。
+725,HTML表单中，用于创建单行文本输入框的input标签type属性值是下列哪一项？,text,radio,checkbox,password,,,,A,无,单选题,JavaWeb,HTML表单的input标签中，type属性为text时用于创建单行文本输入框；password用于创建密码输入框，radio用于创建单选按钮，checkbox用于创建复选框。
+726,HTML表单中，用于创建提交按钮的input标签type属性值是下列哪一项？,button,reset,submit,image,,,,C,无,单选题,JavaWeb,HTML表单的input标签中，type属性为submit时，会生成提交按钮，点击后可将表单数据提交到服务器；reset为重置按钮，button为自定义普通按钮，image为图片形式的提交按钮。
+727,在HTML表格中，用于定义表格行的标签是下列哪一项？,<tr>,<td>,<th>,<table>,,,,A,无,单选题,JavaWeb,HTML表格结构中，<table>是定义整个表格的标签，<tr>用于定义表格中的一行，<td>用于定义行内的普通单元格，<th>用于定义行内的表头单元格。
+728,在HTML表格中，用于定义表头单元格的标签是下列哪一项？,<thead>,<tbody>,<td>,<th>,,,,D,无,单选题,JavaWeb,HTML表格中，<thead>是定义表格表头区域的容器标签，<th>用于定义表头单元格，<td>用于定义普通数据单元格，<tbody>是定义表格主体区域的容器标签。
+729,HTML表单中，用于创建文件上传框的input标签type属性值是下列哪一项？,text,file,password,hidden,,,,B,无,单选题,JavaWeb,HTML表单的input标签中，type属性为file时，会生成文件上传控件，用于实现文件的上传功能；text为单行文本框，password为密码框，hidden为隐藏域。
+730,在HTML表格布局中，用于设置单元格之间间距的属性是下列哪一项？,border,align,cellspacing,cellpadding,,,,C,无,单选题,JavaWeb,HTML表格的cellspacing属性用于设置相邻单元格之间的空白间距；cellpadding为单元格内边距，border为表格边框，align用于设置内容的对齐方式。
+731,HTML表单中，用于创建复选框的input标签type属性值是下列哪一项？,reset,submit,radio,checkbox,,,,D,无,单选题,JavaWeb,HTML表单的input标签中，type属性为checkbox时，会生成复选框，允许用户选择多个选项；radio为单选按钮，submit为提交按钮，reset为重置按钮。
+732,下列HTML标签中，用于定义表格主体区域的容器标签是？,<tbody>,<tr>,<thead>,<tfoot>,,,,A,无,单选题,JavaWeb,HTML表格的结构分为表头（<thead>）、主体（<tbody>）、表尾（<tfoot>）三个区域，其中<tbody>标签用于包裹表格的主体数据行；<tr>是定义表格行的标签，不属于区域容器标签。
+733,下列HTML基本标签中，属于块级元素的是？,<span>,<p>,<a>,<strong>,,,,B,无,单选题,JavaWeb,HTML中，块级元素会独占一行，常见的块级元素有<p>、<div>、<h1>等；<span>、<a>、<strong>都属于行内元素，不会独占一行。
+734,在HTML表格中，设置单元格内边距（内容与边框的距离）的属性是下列哪一项？,cellspacing,cellpadding,border,width,,,,B,无,单选题,JavaWeb,HTML表格的cellpadding属性用于设置单元格内容与单元格边框之间的内边距；cellspacing用于设置单元格之间的间距，border用于设置表格边框宽度，width用于设置表格或单元格的宽度。
+735,在HTML中，用于定义强调文本（语义上的强调）的标签是下列哪一项？,<strong>,<u>,<b>,<i>,,,,A,无,单选题,JavaWeb,HTML中，<strong>标签用于表示内容的重要性，语义上是强调；<b>仅用于视觉上的加粗，无强调语义；<i>用于斜体，<u>用于下划线，二者都不代表语义强调。
+736,下列HTML标签中，属于行内元素的基本标签是？,<table>,<div>,<span>,<p>,,,,C,无,单选题,JavaWeb,HTML元素分为块级元素和行内元素，<div>、<p>、<table>都属于块级元素，<span>是典型的行内元素，用于对行内文本进行组合或标记。
+737,在HTML表格布局中，以下属于<table>标签的合法子元素的有哪些？,<td>,<div>,<form>,<tr>,,,,AD,无,多选题,JavaWeb,HTML表格的结构中，<tr>代表表格行，<td>代表表格单元格，二者是<table>的合法子元素；<div>和<form>属于通用块级或表单元素，不能直接作为<table>的子元素。
+738,在HTML中，关于行内基本标签的描述，正确的有哪些？,<h1>属于行内基本标签,行内元素可以直接包含块级元素,行内元素不会独占一行,<span>是典型的行内基本标签,,,,CD,无,多选题,JavaWeb,行内元素的特点是不会独占一行，多个行内元素可在同一行排列，<span>是常见的行内基本标签；行内元素不能直接包含块级元素，<h1>属于块级标题标签。
+739,以下属于HTML表单<input>标签的type属性合法取值的有哪些？,text,file,div,password,,,,ABD,无,多选题,JavaWeb,<input>标签的type属性用于指定输入控件的类型，常见合法取值包括text（文本框）、password（密码框）、file（文件选择框）等；div是HTML标签，不是type属性的取值。
+740,在HTML中，以下属于块级基本标签的有哪些？,<span>,<div>,<p>,<a>,,,,BC,无,多选题,JavaWeb,HTML的块级元素会独占一行，常见的块级基本标签有<div>、<p>等；<span>和<a>属于行内元素，不会独占一行。
+741,以下属于HTML表单<form>标签的合法属性的有哪些？,target,src,method,action,,,,ACD,无,多选题,JavaWeb,<form>标签的核心属性包括action（指定表单提交的地址）、method（指定表单提交的HTTP方法）、target（指定表单提交后响应的打开方式）；src是<img>等标签的属性，不属于<form>标签的合法属性。
+742,HTML中用于插入换行的空元素标签是____。,,,,,,,,<br>,无,填空题,JavaWeb,HTML中的<br>标签是换行标签，属于空元素，没有闭合标签，作用是强制文本或元素在此处换行，是基础的排版标签。
+743,HTML表单中，用于定义密码输入框的input标签的type属性值是____。,,,,,,,,password,无,填空题,JavaWeb,在HTML表单的input元素中，当type属性值为password时，输入的内容会以黑点或星号的形式隐藏，用于输入密码等敏感信息，是表单的常用输入类型。
+744,HTML中用于定义标题的六级标签，其中最大字号的一级标题标签是____。,,,,,,,,<h1>,无,填空题,JavaWeb,HTML的标题标签共有h1到h6六个等级，h1标签对应最高级别的标题，字号最大，是页面中重要的标题结构标签。
+745,在HTML表格中，用于定义表格行的标签是____。,,,,,,,,<tr>,无,填空题,JavaWeb,HTML表格的结构由多个部分组成，其中<tr>标签是table row的缩写，专门用于定义表格中的一行，是表格布局的核心基础标签之一。
+746,HTML表单中，用于创建复选框的input标签的type属性值是____。,,,,,,,,checkbox,无,填空题,JavaWeb,在HTML表单的input元素中，当type属性值为checkbox时，会生成一个复选框控件，允许用户选择多个选项，是表单常用的选择类输入类型。
+747,HTML表单中，用于定义单行文本输入框的input标签的type属性值是____。,,,,,,,,text,无,填空题,JavaWeb,在HTML表单的input元素中，type属性用于指定输入框的类型，当type属性值为text时，会生成一个单行的文本输入框，是表单中最常用的输入类型之一。
+748,HTML中用于定义段落的基本标签是____。,,,,,,,,<p>,无,填空题,JavaWeb,在HTML中，<p>标签是专门用来定义段落的基本标签，用于对文本进行分段处理，是HTML最基础的文本排版标签之一。
+749,在HTML表格中，用于定义单元格数据的标签是____。,,,,,,,,<td>,无,填空题,JavaWeb,HTML表格中，<td>标签是table data cell的缩写，专门用于定义表格中的普通数据单元格，用于存放表格的具体内容。
+750,在HTML表格中，用于定义表头单元格的标签是____。,,,,,,,,<th>,无,填空题,JavaWeb,HTML表格中，<th>标签是table header cell的缩写，专门用于定义表头单元格，默认会居中加粗显示，用于标识表格列或行的标题。
+751,HTML中用于定义水平线的空元素标签是____。,,,,,,,,<hr>,无,填空题,JavaWeb,HTML中的<hr>标签是水平线标签，属于空元素，用于在页面中插入一条水平的分隔线，用于区分不同的内容区域，是基础的排版标签。
+752,HTML表单中，`<select>`标签用于创建下拉列表，其选项需嵌套在`<option>`标签内。,,,,,,,,正确,无,判断题,JavaWeb,`<select>`是HTML表单中的下拉选择控件，下拉选项由内部的`<option>`标签定义，属于表单控件的基础知识点，难度为易。
+753,在HTML中，`<a>`标签的target属性为'_blank'时，点击链接会在新窗口或新标签页打开目标页面。,,,,,,,,正确,无,判断题,JavaWeb,`<a>`标签的target属性控制链接的打开方式，'_blank'值的作用是新窗口打开，是HTML超链接的基础知识点，难度为易。
+754,HTML表单中的`<input>`标签，type属性为'password'时，输入内容会以圆点或星号形式隐藏显示。,,,,,,,,正确,无,判断题,JavaWeb,`<input type='password'>`是HTML表单中用于输入密码的控件，其特性为输入内容掩码显示，是表单输入控件的基础知识点，难度为易。
+755,HTML表单`<form>`标签的action属性作用是指定表单提交数据的目标地址。,,,,,,,,正确,无,判断题,JavaWeb,`<form>`标签的action属性用于规定提交表单时向何处发送表单数据，是表单的核心属性之一，属于HTML表单的基础知识点，难度为易。
+756,在HTML中，`<h1>`到`<h6>`标签是段落标签，用于定义文本的段落格式。,,,,,,,,错误,无,判断题,JavaWeb,`<h1>`-`<h6>`是HTML的标题标签，用于定义各级标题，段落标签为`<p>`，该表述混淆了标题与段落标签，属于HTML基础概念题，难度为易。
+757,在HTML中，`<div>`标签是专门用于创建表格的标签，可实现表格布局。,,,,,,,,错误,无,判断题,JavaWeb,`<div>`标签是通用块级容器，主要用于页面布局的通用划分，创建表格需使用`<table>`相关标签，该表述混淆了`<div>`与表格标签的功能，属于HTML基础概念题，难度为易。
+758,在HTML中，`<table>`标签是用于创建表格的核心标签，所有表格内容都需嵌套在该标签内部。,,,,,,,,正确,无,判断题,JavaWeb,HTML中`<table>`标签是定义表格的基础容器，表格的行、单元格等元素都要包含在`<table>`标签内，属于HTML表格的基础知识点，难度为易。
+759,HTML表格的`<th>`标签用于定义表头单元格，默认会以加粗居中的样式显示内容。,,,,,,,,正确,无,判断题,JavaWeb,`<th>`是表格表头单元格标签，浏览器默认样式为加粗且水平居中，是表格基础样式的知识点，难度为易。
+760,HTML表格中，`<tr>`标签用于定义表格的单元格，`<td>`标签用于定义表格的行。,,,,,,,,错误,无,判断题,JavaWeb,HTML表格中，`<tr>`是行标签，`<td>`是单元格标签，该表述将两者功能混淆，属于表格基础结构题，难度为易。
+761,HTML表单的method属性常用值为'get'和'post'，其中'get'方法会将表单数据拼接在URL后提交。,,,,,,,,正确,无,判断题,JavaWeb,表单method属性的两种常用提交方式中，'get'方式的特点是数据附加在URL后，适合非敏感数据提交，是表单提交方式的基础知识点，难度为易。
+762,解决请求过程中的中文乱码问题，应该使用request对象的（ ）方法。,getContentType(),getCharacterEncoding(),setCharacterEncoding(),setContentType(),,,,C,无,单选题,JavaWeb,
+763,jsp:include动作元素与include指令的最根本的区别是（ ）,语法格式不同,包含的时间不同,包含的内容不同,包含的方式不同,,,,B,无,单选题,JavaWeb,
+764,在JSP的内置对象中，用于向客户端输出内容的对象是下列哪一个？,out,response,session,request,,,,A,无,单选题,JavaWeb,out是JSP的输出内置对象，主要功能是向客户端的响应输出流中写入内容；request是请求对象，用于获取客户端的请求信息，session是会话对象，用于存储用户会话数据，response是响应对象，用于设置响应信息，因此正确答案为A。
+765,include指令的file属性的作用是（ ）。,标签库路径,插入文件的资源,错误页面,页面编码,,,,B,无,单选题,JavaWeb,
+766,out对象的（ ）方法用于输出各种类型数据并换行。,println(),print(),newLine(),close(),,,,A,无,单选题,JavaWeb,
+767,在JSP中，用于页面输出的内置对象是（ ）。,response,request,session,out,,,,D,无,单选题,JavaWeb,
+768,有关JSP文件的后缀名正确的是（ ）。,.java,.jsp,.servlet,.html,,,,B,无,单选题,JavaWeb,
+769,有关JSP预编译描述正确的是（ ）。,只在服务器启动时编译,不需要编译,用户第一次访问时编译，之后直接执行编译好的代码,每次访问都重新编译,,,,C,无,单选题,JavaWeb,
+770,关于JSP动作元素的基本结构书写正确的是（ ）。,"<jsp:action_name attribute="""">","<jsp action_name attribute=""""></jsp>","<jsp action_name attribute=""""/>","<jsp:action_name attribute=""""></jsp:action_name>",,,,D,无,单选题,JavaWeb,
+771,在page指令中，（ ）属性可以声明多次。,pageEncoding,language,import,contentType,,,,C,无,单选题,JavaWeb,
+772,关于JSP动作元素jsp:forward的作用描述正确的是（ ）。,包含参数不同,重定向到其他页面,转发请求到其他资源,包含其他文件,,,,C,无,单选题,JavaWeb,
+773,关于JSP的全称正确的是（ ）。,JavaScript Pages,Java System Program,Java Service Provider,Java Server Pages,,,,D,无,单选题,JavaWeb,
+774,在JSP技术中，用于定义页面的全局属性、脚本语言及错误页面等信息的指令元素是下列哪一项？,page指令,taglib指令,forward指令,include指令,,,,A,无,单选题,JavaWeb,page指令是JSP的核心指令之一，主要用于定义整个JSP页面的全局属性，如脚本语言、字符编码、错误页面等；include指令用于静态包含文件，taglib指令用于引入自定义标签库，forward属于JSP动作元素，用于页面跳转，因此正确答案为A。
+775,request对象的（ ）方法用于获取单一表单控件的值。,getParameter(),getRemoteAddr(),getServerName(),getParameterValues(),,,,A,无,单选题,JavaWeb,
+776,JSP动作元素中，用于将请求从一个JSP页面转发到另一个资源（可以是JSP、HTML或Servlet）的动作是？,jsp:forward,jsp:setProperty,jsp:useBean,jsp:include,,,,A,无,单选题,JavaWeb,jsp:forward动作的作用是将当前请求转发到指定的资源，实现页面的跳转；jsp:include用于动态包含其他资源，jsp:useBean用于实例化JavaBean组件，jsp:setProperty用于设置JavaBean的属性值，因此正确答案为A。
+777,Tomcat默认的端口号是（ ）。,8080,80,21,3306,,,,A,无,单选题,JavaWeb,
+778,以下哪个不是JSP的特征?‌,跨平台,自动优化,预编译,业务代码相分离,,,,B,无,单选题,JavaWeb,
+779,在JSP的内置对象中，用于获取客户端发送的请求参数、请求头信息等数据的对象是？,pageContext,request,application,config,,,,B,无,单选题,JavaWeb,request是JSP的请求内置对象，能够获取客户端提交的请求参数、请求头、请求方法等信息；application是应用上下文对象，用于获取应用级的全局配置，pageContext是页面上下文对象，用于管理当前页面的各种对象，config是Servlet配置对象，用于获取Servlet的初始参数，因此正确答案为B。
+780,JSP指令的基本语法结构书写正确的是（ ）。,"<% directive attribute=""value"" %>","<%= directive attribute=""value"" %>","<%@ directive attribute=""value"" %>","<%! directive attribute=""value"" %>",,,,C,无,单选题,JavaWeb,
+781,以下（ ）不是JSP的脚本元素?‌,JSP表达式,JSP指令,JSP Scriptlet,JSP声明语句,,,,B,无,单选题,JavaWeb,
+782,下列属于JSP内置对象的有哪些？,session对象,jsp:forward动作标记,request对象,out对象,pageContext对象,,,ACDE,无,多选题,JavaWeb,JSP内置对象是Web容器为JSP页面提供的可直接使用的对象，常见的有out、request、response、session、application、pageContext、config、page、exception；jsp:forward属于JSP动作元素，不属于内置对象，因此本题正确选项为A、C、D、E。
+783,out内置对象的常用方法包括哪些？,println(),newLine(),close(),print(),flush(),,,ABCDE,无,多选题,JavaWeb,out内置对象用于向客户端输出内容，常用方法有print()、println()、flush()、close()、newLine()等，因此本题正确选项为A、B、C、D、E。
+784,下列关于JSP动作元素的描述，正确的有哪些？,jsp:scriptlet动作标记用于编写Java代码片段,jsp:useBean动作标记用于在JSP页面中创建JavaBean实例,jsp:forward动作标记用于将请求转发到另一个资源,jsp:setProperty动作标记用于设置JavaBean的属性值,jsp:include动作标记在请求处理时动态引入文件,,,BCDE,无,多选题,JavaWeb,jsp:useBean、jsp:forward、jsp:setProperty、jsp:include均为JSP动作元素且描述正确；jsp:scriptlet属于脚本元素而非动作元素，故A错误，本题正确选项为B、C、D、E。
+785,request内置对象可用于获取哪些信息？,请求的URL地址,session的属性值,客户端的IP地址,用户提交的表单数据,服务器的端口号,,,ACDE,无,多选题,JavaWeb,request内置对象代表客户端的请求，可获取表单数据、客户端IP、请求URL、请求方法等信息；服务器端口号属于application对象的范畴，session属性值需通过session对象获取，因此本题正确选项为A、C、D、E。
+786,JSP的指令元素主要包含哪些类型？,taglib指令,forward指令,page指令,useBean指令,include指令,,,ACE,无,多选题,JavaWeb,JSP指令元素用于设置整个JSP页面的相关属性，常用指令有page指令、include指令、taglib指令；forward和useBean属于JSP动作元素，不属于指令元素，因此本题正确选项为A、C、E。
+787,EL表达式中，用于获取请求参数的隐式对象是____。,,,,,,,,param,无,填空题,JavaWeb,EL表达式提供了多个隐式对象，其中param隐式对象专门用于获取HTTP请求中的单个参数值，而paramValues则用于获取多个同名参数的值。
+788,JSP指令元素中，用于声明要在页面中使用的标签库的指令是____指令。,,,,,,,,taglib,无,填空题,JavaWeb,taglib指令是JSP的指令元素之一，主要作用是引入自定义标签库或JSTL标签库，使得JSP页面可以使用这些标签来简化页面开发。
+789,在JSP技术中，用于定义页面相关属性（如编码、导入类等）的指令元素是____。,,,,,,,,page指令,无,填空题,JavaWeb,page指令是JSP中最常用的指令元素，主要用于定义整个JSP页面的相关属性，如页面编码、需要导入的Java类等，是JSP指令元素的核心组成部分。
+790,JSP技术中，将JSP页面翻译成Servlet的过程是由____自动完成的。,,,,,,,,Web容器（或Servlet容器）,无,填空题,JavaWeb,JSP页面在首次被访问时，会由Web容器（如Tomcat）自动将其翻译成Java Servlet源代码，然后编译成class文件运行，这是JSP技术的核心运行机制之一。
+791,JSP动作元素中，用于动态包含另一个文件的动作标签是____。,,,,,,,,jsp:include,无,填空题,JavaWeb,jsp:include动作元素属于JSP的标准动作，它可以在请求处理阶段动态地将另一个文件的内容包含到当前JSP页面中，与静态包含的include指令有本质区别。
+792,JSP动作元素中，用于创建JavaBean实例并将其存储到指定范围的动作标签是____。,,,,,,,,jsp:useBean,无,填空题,JavaWeb,jsp:useBean动作元素是JSP中用于操作JavaBean的核心动作，它会根据指定的类名创建JavaBean对象，并可以将对象存储到page、request、session或application等范围内。
+793,在JSP的request内置对象中，用于获取客户端请求参数值的方法是____。,,,,,,,,getParameter(),无,填空题,JavaWeb,request内置对象代表客户端的HTTP请求，getParameter()方法是其常用方法之一，用于根据参数名称获取客户端提交的请求参数值，是处理请求数据的核心方法。
+794,JSP技术的全称是Java Server Pages，它是基于____语言的动态网页技术。,,,,,,,,Java,无,填空题,JavaWeb,JSP是由Sun公司推出的动态网页技术，其语法结合了Java语言和HTML，能够快速开发动态Web应用，是Java Web技术栈的重要组成部分。
+795,request内置对象的____方法用于获取客户端的请求方式，如GET、POST等。,,,,,,,,getMethod(),无,填空题,JavaWeb,getMethod()是request对象的常用方法，用于获取HTTP请求的请求方式，常用的请求方式包括GET、POST、PUT、DELETE等，是处理请求时的重要信息。
+796,JSP的out内置对象的类型是____，用于向客户端输出字符数据。,,,,,,,,JspWriter,无,填空题,JavaWeb,out对象是JSP的内置对象之一，其类型为javax.servlet.jsp.JspWriter，专门用于将内容输出到客户端的响应流中，提供了多种输出数据的方法。
+797,JSP的第四章技术概述主要介绍JSTL标签库的具体使用方法，不涉及JSP指令的内容。,,,,,,,,错误,无,判断题,JavaWeb,题目中对章节的描述错误，JSTL标签库属于后续章节（第六章）的内容，第四章JSP技术概述的核心是介绍JSP的基本概念、运行原理等，JSP指令元素属于JSP基础语法的前置内容，与JSTL分属不同章节，因此该表述错误。
+798,JSP内置对象共有9个，其中session内置对象用于存储跨请求的会话数据，生命周期为用户的整个会话周期。,,,,,,,,正确,无,判断题,JavaWeb,JSP的隐式对象共包含9个，其中session对象是与用户会话相关的内置对象，其生命周期从用户访问Web应用创建会话开始，到会话超时或手动销毁结束，用于存储跨多个请求的用户会话数据，该表述符合JSP内置对象的特性。
+799,JSP技术是一种将Java代码嵌入HTML页面中，用于生成动态Web页面的服务器端技术。,,,,,,,,正确,无,判断题,JavaWeb,JSP（JavaServer Pages）的核心定义就是在传统HTML页面中嵌入Java代码，由服务器端解析执行后生成动态内容，属于服务器端动态网页技术范畴，该表述符合JSP技术的基本概念。
+800,JSP内置对象中的application对象是ServletContext的实例，其作用范围是整个Web应用生命周期，所有用户共享该对象的数据。,,,,,,,,正确,无,判断题,JavaWeb,application对象对应Servlet中的ServletContext对象，它在Web应用启动时创建，关闭时销毁，存储的数据对所有访问该Web应用的用户都可见，属于全局作用域对象，该表述符合application内置对象的特性。
+801,JSP指令元素中的page指令仅能设置页面的编码格式，无法导入Java类。,,,,,,,,错误,无,判断题,JavaWeb,"JSP的page指令具备多个常用属性，除了设置页面编码的pageEncoding、contentType属性外，还可通过import属性导入Java类，例如<%@ page import=""java.util.ArrayList"" %>是合法的page指令用法，因此该表述错误。"
+802,EL表达式（Expression Language）主要用于在JSP页面中简化访问JavaBean、集合等对象的属性，语法以$()作为标识。,,,,,,,,错误,无,判断题,JavaWeb,"EL表达式的标准语法是以 
+作
+为
+标
+识
+，
+而
+非
+()，例如访问JavaBean的username属性应使用${user.username}，因此该表述中对EL表达式标识的描述错误。"
+803,JSP中的out内置对象是java.io.Writer的实例，主要用于向客户端输出内容，其println()方法可输出字符串并换行。,,,,,,,,正确,无,判断题,JavaWeb,out对象是JSP的隐式对象之一，本质是java.io.Writer的子类实例，用于向客户端响应流中写入内容，println()方法继承自Writer类，能够输出指定内容并添加换行符，该表述符合out内置对象的特性。
+804,request内置对象用于封装客户端的请求信息，通过该对象的getParameter()方法可获取客户端提交的所有请求参数。,,,,,,,,正确,无,判断题,JavaWeb,request是JSP的核心隐式对象，负责封装HTTP请求的全部信息，客户端通过表单、URL传递的参数都可通过request.getParameter()方法获取，这是request对象最常用的功能之一，因此该表述正确。
+805,JSP动作元素中的<jsp:include>动作是在编译阶段将被包含的页面内容插入到当前JSP页面中，属于静态包含。,,,,,,,,错误,无,判断题,JavaWeb,"<jsp:include>动作是动态包含，它在请求处理阶段才会将被包含资源的内容插入到当前响应中，而静态包含是通过JSP指令中的include指令（<%@ include file=""xxx"" %>）实现的，二者的执行时机不同，因此该表述错误。"
+806,JSP动作元素中的<jsp:forward>动作用于将当前页面的请求转发到另一个Web资源，转发后浏览器地址栏不会发生变化。,,,,,,,,正确,无,判断题,JavaWeb,<jsp:forward>是JSP标准动作之一，其功能是在服务器端内部将当前请求转发至指定的Servlet、JSP页面或HTML页面，该转发操作是服务器内部行为，不会改变浏览器的URL地址，因此该表述正确。
+807,在JSP内置对象中，用于存储当前用户会话信息，且在整个会话期间有效、不同用户间数据相互隔离的对象是下列哪一项？,request对象,pageContext对象,session对象,application对象,,,,C,无,单选题,JavaWeb,session对象专门用于存储单个用户的会话信息，其生命周期从用户首次访问服务器开始，到会话超时或失效结束，不同用户的session数据相互隔离；request对象仅存储单次请求的信息，请求结束后数据失效；application对象存储的是整个应用的全局共享数据，所有用户共享；pageContext对象用于管理其他内置对象，仅在当前页面有效。
+808,JSP内置对象中，用于处理异常信息，仅在isErrorPage属性为true的页面中可使用的对象是？,error,exception,requestError,pageError,,,,B,无,单选题,JavaWeb,"exception对象是JSP专门用于处理异常的内置对象，只有在通过page指令设置isErrorPage=""true""的错误处理页面中才能使用该对象，用于获取异常详情；其余选项均非JSP内置的异常处理对象。"
+809,当用户关闭浏览器后，默认情况下session对象会在服务器端保持一段时间，该默认超时时间通常通过下列哪项配置设置？,web.xml中<session-config>标签的<session-timeout>参数,JSP页面的page指令中session属性,response对象的setHeader()方法,application对象的setTimeout()方法,,,,A,无,单选题,JavaWeb,session的默认超时时间可在web.xml中通过<session-config>下的<session-timeout>标签配置，单位为分钟；page指令的session属性仅用于控制是否启用session对象；application无setTimeout()方法；response的setHeader()无法设置session超时时间。
+810,JSP内置对象中，用于处理服务器端向客户端发送的HTTP响应，如设置响应头、重定向的对象是？,session,out,pageContext,response,,,,D,无,单选题,JavaWeb,response对象用于处理服务器对客户端的HTTP响应，可通过addHeader、sendRedirect等方法设置响应头、实现页面重定向等操作；session对象管理用户会话；pageContext对象管理页面上下文；out对象负责页面内容输出。
+811,在JSP页面中，若要在单次请求的多个页面间共享数据，应选择哪个内置对象存储数据？,pageContext,session,application,request,,,,D,无,单选题,JavaWeb,request对象的作用范围是单次请求，包括请求转发或包含的多个页面，适合在单次请求的不同页面间共享数据；application用于全局共享，session用于单个用户会话共享，pageContext仅在当前页面有效，均不符合单次请求跨页面共享的需求。
+812,JSP内置对象中，负责将处理结果输出到客户端浏览器的对象是？,pageContext,out,config,page,,,,B,无,单选题,JavaWeb,out对象是JSP中用于向客户端输出内容的内置对象，可通过print、println等方法将文本、HTML等内容输出到浏览器；page对象代表当前JSP页面对应的Servlet实例；config对象用于获取JSP页面的初始化配置信息；pageContext对象用于封装其他内置对象，管理页面范围的数据。
+813,若需要在JSP页面中获取Web应用的初始化参数（如web.xml中配置的全局参数），应使用哪个内置对象？,application,config,request,page,,,,A,无,单选题,JavaWeb,application对象（ServletContext）提供了getInitParameter(String name)方法，用于获取整个Web应用在web.xml中配置的全局初始化参数；config对象仅能获取当前JSP页面的初始化参数；page对象无此功能；request对象用于获取单次请求的参数。
+814,在JSP中，application内置对象的作用范围是？,整个Web应用的运行周期,当前JSP页面的单次请求过程,当前用户的整个会话周期,仅当前JSP页面的生命周期,,,,A,无,单选题,JavaWeb,application对象对应ServletContext，其作用范围是整个Web应用的运行周期，所有访问该应用的用户共享application中的数据；session对象的作用范围是单个用户的会话周期；request对象的作用范围是单次请求；pageContext对象的作用范围是当前JSP页面的生命周期。
+815,在JSP中，pageContext内置对象无法实现下列哪项功能？,管理属性的作用范围（页面、请求、会话、应用）,获取当前页面的Servlet配置信息,获取其他8个JSP内置对象,直接向客户端输出HTML内容,,,,D,无,单选题,JavaWeb,pageContext对象可以通过getOut()等方法获取其他内置对象，通过setAttribute、getAttribute管理四个作用范围的属性，也可获取当前页面的config等配置信息；但直接向客户端输出内容是out对象的功能，pageContext无此能力。
+816,若要在JSP页面中获取客户端提交的表单参数，应使用哪个内置对象的对应方法？,session.getParameter(),response.getParameter(),out.getParameter(),request.getParameter(),,,,D,无,单选题,JavaWeb,request对象的getParameter(String name)方法用于获取客户端通过GET或POST方式提交的表单参数值；response对象主要用于服务器向客户端的响应处理，无获取请求参数的方法；out对象用于页面输出，不处理参数获取；session对象用于存储会话信息，其getParameter()方法并非用于获取提交的表单参数。
+817,以下属于JSP内置对象的有哪些？,page对象,application对象,servlet对象,request对象,response对象,,,ABDE,无,多选题,JavaWeb,JSP内置对象是Web容器预先创建的可直接在JSP页面中使用的对象，共包含9种，分别为request、response、out、session、application、config、pageContext、page、exception，servlet对象不属于JSP内置对象，是Servlet规范中的核心对象之一。
+818,JSP中常见的内置对象作用域从小到大排列，正确的有哪些？,pageContext < session < request < application,session < pageContext < request < application,request < session < application < pageContext,request < session < application,pageContext < request < session < application,,,DE,无,多选题,JavaWeb,JSP内置对象的作用域从小到大依次为：pageContext（仅当前页面）< request（单次请求）< session（单次会话）< application（整个Web应用），因此选项D和E的描述符合从小到大的排列规则。
+819,下列关于JSP内置对象response的方法，属于重定向相关的有哪些？,addCookie(Cookie cookie),getWriter(),"setHeader(String name, String value)",sendRedirect(String location),setStatus(int sc),,,CDE,无,多选题,JavaWeb,response对象用于处理服务器对客户端的响应，sendRedirect()方法用于实现页面重定向，setHeader()可设置响应头实现重定向相关的状态码配置，setStatus()可设置响应的状态码（如302重定向状态码）；addCookie()用于添加Cookie，getWriter()用于获取输出流，均不属于重定向相关方法。
+820,关于JSP内置对象pageContext的作用，下列说法正确的有哪些？,其作用域范围大于session对象,可直接操作数据库连接,可实现页面转发和包含操作,可获取其他8个JSP内置对象的引用,可设置页面范围的属性,,,CDE,无,多选题,JavaWeb,pageContext是JSP的页面上下文对象，可获取其他内置对象的引用，可管理页面范围的属性，还可通过forward()、include()方法实现页面转发和包含；其作用域仅为当前页面，小于session对象；操作数据库连接是JDBC相关的功能，不属于pageContext的作用。
+821,下列关于JSP内置对象的应用场景，匹配正确的有哪些？,使用request对象存储单次请求的查询参数,使用exception对象存储用户的个人偏好设置,使用application对象存储网站的全局访问统计数据,使用pageContext对象存储跨页面的业务数据,使用session对象存储用户的登录状态信息,,,ACE,无,多选题,JavaWeb,request对象用于存储单次请求的参数，session对象用于存储单次会话的用户状态，application对象用于存储整个应用的全局数据；pageContext对象仅作用于当前页面，无法存储跨页面的数据；exception对象用于处理异常，无法存储用户偏好设置。
+822,JSP内置对象session的常用方法包括哪些？,invalidate(),getId(),getAttribute(String name),getServletContext(),"setAttribute(String name, Object value)",,,ABCE,无,多选题,JavaWeb,session对象用于保存用户会话信息，常用方法包括设置属性setAttribute、获取属性getAttribute、获取会话IDgetId、销毁会话invalidate等；getServletContext()是application对象的方法，不属于session对象的常用方法。
+823,JSP内置对象out的常用方法包括哪些？,flush(),print(),clear(),println(),newLine(),,,ABCD,无,多选题,JavaWeb,out对象是JSP的输出流对象，常用方法包括print()（输出内容不换行）、println()（输出内容并换行）、clear()（清除缓冲区内容）、flush()（刷新缓冲区）；newLine()不是out对象的标准方法，是Java中换行相关的方法。
+824,下列关于JSP内置对象application的描述，错误的有哪些？,application对象的属性可被所有用户共享,application对象的作用域为整个Web应用的生命周期,application对象的常用方法包括getInitParameter(),不同用户的application对象属性相互独立,application对象可用于统计在线用户数量,,,CD,无,多选题,JavaWeb,application对象是ServletContext在JSP中的对应对象，作用域为整个Web应用生命周期，属性可被所有用户共享，因此可用于统计在线用户数量；不同用户的application对象属性相互独立这一点表述错误（application属性为用户共享），getInitParameter()是application对象的方法但本题要求选错误描述，正确错误选项为C、D。
+825,JSP内置对象exception的使用需要满足哪些条件？,可用于存储业务数据,用于捕获页面抛出的异常信息,可在普通业务页面中直接使用,"需要在页面指令中设置isErrorPage=""true""",只能在错误处理页面中使用,,,BDE,无,多选题,JavaWeb,"exception对象是JSP的异常对象，仅能在错误处理页面中使用，使用时需在页面指令中设置isErrorPage=""true""，用于捕获和处理页面抛出的异常；普通业务页面无法直接使用exception对象，存储业务数据是其他内置对象的功能，与exception无关。"
+826,关于JSP内置对象request的作用域，下列说法正确的有哪些？,当请求响应结束后，request对象的属性会被销毁,通过超链接打开新页面时，原请求的request对象属性可自动传递,在同一个请求转发的多个页面中，request对象的属性可共享,request对象的作用域为单次请求期间,request对象的作用域范围大于application对象,,,ACD,无,多选题,JavaWeb,request对象的作用域是单次请求，仅在当前请求及该请求的转发页面中有效，请求响应结束后即销毁；超链接打开新页面属于新的请求，无法传递原request对象属性；application对象作用域为整个应用，范围远大于request对象。
+827,JSP内置对象的config对象用于存储Web应用的全局配置信息，可在JSP页面中直接读取web.xml的初始化参数。,,,,,,,,正确,无,判断题,JavaWeb,config对象是ServletConfig对象的包装，它代表当前JSP页面的配置信息，通过其getInitParameter()方法可以读取web.xml中对应Servlet的初始化参数，因此该描述正确。
+828,JSP内置对象的exception对象仅在错误页面（isErrorPage属性为true的页面）中可用，普通JSP页面无法直接使用。,,,,,,,,正确,无,判断题,JavaWeb,exception对象用于捕获JSP页面运行时的异常，它是由JSP容器自动创建的，只有在指定为错误页面的JSP中才能访问该对象，普通页面中不存在exception对象，因此该描述正确。
+829,JSP内置对象的out对象用于向客户端输出字符数据，其println()方法可直接输出HTML标签内容。,,,,,,,,正确,无,判断题,JavaWeb,out对象是JSP提供的输出流对象，println()方法支持输出任意合法字符内容，包括HTML标签，这些内容会被客户端浏览器解析为对应格式，因此该描述正确。
+830,session对象是JSP内置对象，当用户关闭浏览器后，session对象会立即销毁。,,,,,,,,错误,无,判断题,JavaWeb,session对象有默认的超时时间（通常为30分钟），即使关闭浏览器，session对象也会在超时后才会销毁；只有调用invalidate()方法才会立即销毁，因此题干描述错误。
+831,JSP内置对象中的application对象是代表Web应用程序上下文的对象，其作用域范围仅限于单个用户的会话期间。,,,,,,,,错误,无,判断题,JavaWeb,application对象的作用域是整个Web应用程序的生命周期，所有访问该应用的用户共享同一个application对象；而session对象的作用域才是单个用户的会话期间，因此题干描述错误。
+832,JSP内置对象中的pageContext对象可以获取其他所有JSP内置对象的引用，同时也能管理页面范围内的属性。,,,,,,,,正确,无,判断题,JavaWeb,pageContext对象是JSP的页面上下文对象，它封装了对其他内置对象的访问，能够获取application、session、request等对象的引用，同时负责管理page范围（当前页面）的属性，因此该描述正确。
+833,exception对象的getMessage()方法用于获取异常的详细描述信息，该方法是Throwable类的方法，所有异常对象都可调用。,,,,,,,,正确,无,判断题,JavaWeb,exception对象是Throwable类的子类实例，其继承了getMessage()方法，该方法用于返回异常的详细描述信息，因此该描述正确。
+834,application对象的setAttribute()方法设置的属性，在Web应用重启后仍会保留。,,,,,,,,错误,无,判断题,JavaWeb,application对象的属性存储在服务器内存中，当Web应用重启或服务器重启时，这些属性会被清空，无法保留，因此题干描述错误。
+835,session对象的getId()方法用于获取当前会话的唯一标识ID，该ID在用户的整个会话期间不会发生改变。,,,,,,,,正确,无,判断题,JavaWeb,session对象的ID是由JSP容器生成的唯一字符串，用于标识用户的会话，在会话未销毁的整个期间，该ID保持不变，因此该描述正确。
+836,JSP内置对象的out对象的clear()方法用于清除缓冲区中的数据，且会将数据输出到客户端。,,,,,,,,错误,无,判断题,JavaWeb,out对象的clear()方法是清除缓冲区中的数据且不输出到客户端；与之相对的clearBuffer()方法是清除缓冲区中的数据但会输出到客户端，因此题干描述错误。
+837,out对象的getBufferSize()方法返回当前缓冲区的大小，单位为字节，若未开启缓冲区则返回0。,,,,,,,,正确,无,判断题,JavaWeb,out对象的getBufferSize()方法用于获取JSP输出缓冲区的大小，单位为字节，如果JSP页面未开启缓冲区，则该方法返回0，因此该描述正确。
+838,request对象的getAttribute()方法用于获取HTTP请求参数的文本值，而getParameter()方法用于获取请求域中的属性对象。,,,,,,,,错误,无,判断题,JavaWeb,request对象的getParameter()方法用于获取HTTP请求的参数值（如表单提交的参数），getAttribute()方法用于获取请求域中存储的属性对象，题干将两个方法的作用混淆，因此错误。
+839,JSP内置对象中，pageContext对象的forward()方法可以将请求转发到其他资源，等价于request对象的getRequestDispatcher().forward()方法。,,,,,,,,错误,无,判断题,JavaWeb,pageContext对象没有forward()方法，请求转发需要通过request对象的getRequestDispatcher()方法实现，或使用pageContext的include()方法实现包含，因此题干描述错误。
+840,JSP内置对象的request对象只能获取HTTP请求的参数值，无法读取请求头的信息。,,,,,,,,错误,无,判断题,JavaWeb,request对象既可以通过getParameter()方法获取请求参数值，也可以通过getHeader()、getHeaders()等方法读取HTTP请求头的信息，因此题干描述错误。
+841,JSP内置对象的page对象是指当前JSP页面本身，它是java.lang.Object类的实例，可直接调用Servlet的方法。,,,,,,,,错误,无,判断题,JavaWeb,page对象本质是当前JSP编译后的Servlet实例，但JSP中通常不直接使用page对象调用Servlet方法，且其使用场景有限；题干中“可直接调用Servlet的方法”的描述不符合JSP内置对象的常规使用规范，因此错误。
+842,在JSP的request对象中，获取指定名称的请求参数值的常用方法是____(String name)，若参数不存在则返回null。,,,,,,,,getParameter,无,填空题,JavaWeb,request对象的getParameter()方法是获取客户端提交的单值请求参数的核心方法，例如获取表单中input标签的value值，而getParameterValues()用于获取多值参数。
+843,JSP中用于处理Web应用的配置信息，读取web.xml文件中初始化参数的内置对象是____。,,,,,,,,config,无,填空题,JavaWeb,config对象是ServletConfig的实例，它封装了Servlet或JSP页面的配置信息，可用于获取web.xml中为当前JSP配置的初始化参数，如数据库连接参数等。
+844,JSP内置对象application的作用是____存储应用范围的共享数据，该数据会在整个Web应用的生命周期内持续存在，所有用户均可访问。,,,,,,,,全局,无,填空题,JavaWeb,application对象对应ServletContext对象，其存储的数据具有全局作用域，一旦创建就会一直存在，直到Web应用停止或服务器关闭，常用于实现计数器、配置参数共享等功能。
+845,JSP内置对象page的作用是指代当前JSP页面本身，它对应____类的实例，等价于Java中的this关键字。,,,,,,,,javax.servlet.jsp.HttpJspPage,无,填空题,JavaWeb,page对象是当前JSP页面的对象引用，本质是HttpJspPage接口的实现类实例，用于代表当前页面，调用当前页面的方法，与Java中的this作用一致。
+846,JSP内置对象____的主要作用是存储当前会话期间的用户信息，实现用户状态的跟踪，其生命周期始于用户访问网站并创建会话，结束于会话超时或用户注销。,,,,,,,,session,无,填空题,JavaWeb,session对象是JSP中用于维护用户会话状态的内置对象，它会为每个用户创建独立的会话空间，存储用户在会话期间的相关数据，常用于实现购物车、用户登录状态保持等功能。
+847,"若要在JSP的session对象中存储一个名为""user""的用户对象，需调用session对象的____方法，将对象与指定名称绑定。",,,,,,,,setAttribute,无,填空题,JavaWeb,"session对象的setAttribute(String name, Object value)方法用于将对象以指定名称存储到会话范围内，后续可通过getAttribute(String name)方法获取该对象，常用于保存用户登录信息。"
+848,在JSP中，____对象可用于向客户端输出文本内容，是页面内容输出的核心工具，其常用的输出方法包括print()和println()。,,,,,,,,out,无,填空题,JavaWeb,out对象是JSP的内置对象，属于javax.servlet.jsp.JspWriter类的实例，主要负责将内容输出到客户端的响应流中，是生成页面可见内容的重要对象。
+849,在JSP中，用于封装服务器对客户端的响应信息，可设置响应类型、响应头、重定向等操作的内置对象是____。,,,,,,,,response,无,填空题,JavaWeb,response对象是HttpServletResponse的实例，它代表服务器对客户端的响应，可用于设置响应的内容类型（如text/html、application/json）、设置响应头、实现页面重定向（sendRedirect()方法）等功能。
+850,JSP中，用于获取当前Web应用的上下文路径，常用于动态生成项目内的资源路径（如CSS、JS文件路径）的内置对象是____。,,,,,,,,application,无,填空题,JavaWeb,"application对象对应ServletContext，其getContextPath()方法可获取Web应用的上下文根路径，例如项目部署在服务器的/testApp下，该方法返回""/testApp""，是动态生成资源路径的常用方式。"
+851,在JSP页面中，若要通过response对象实现页面重定向到另一个URL，需调用response对象的____方法，该方法会使客户端重新发送请求到目标地址。,,,,,,,,sendRedirect,无,填空题,JavaWeb,response对象的sendRedirect(String location)方法用于实现页面重定向，会向客户端返回302状态码和目标URL，引导浏览器访问新地址，与请求转发（request.getRequestDispatcher().forward()）的作用不同。
+852,在JSP技术中，用于处理客户端请求参数、获取请求头信息等的核心内置对象是____。,,,,,,,,request,无,填空题,JavaWeb,request对象是JSP中最常用的内置对象之一，主要封装了客户端的HTTP请求信息，包括请求参数、请求头、请求方法等，是处理客户端与服务器交互的基础对象。
+853,当JSP页面发生未捕获的异常时，若要在错误页面中获取异常信息，需使用内置对象____，该对象仅在错误页面中有效。,,,,,,,,exception,无,填空题,JavaWeb,"exception对象是java.lang.Throwable的实例，只有在page指令中设置isErrorPage=""true""的页面中才能使用，用于捕获并处理其他页面抛出的异常，获取异常的具体信息。"
+854,在JSP页面中，使用JavaBean时，若希望自动将HTTP请求中的所有参数赋值给对应名称的JavaBean属性，需结合的标签是？,使用<jsp:include>和<jsp:setProperty>,"<jsp:useBean>和<jsp:setProperty>，且property=""*""",使用<jsp:param>和<jsp:useBean>,仅使用<jsp:getProperty>,,,,B,无,单选题,JavaWeb,"<jsp:setProperty>的property=""*""属性表示将请求中所有名称与JavaBean属性名匹配的参数，自动赋值给对应属性，需配合<jsp:useBean>实例化Bean；<jsp:getProperty>用于获取属性，<jsp:include>用于页面包含，<jsp:param>用于传递参数，因此选B"
+855,在JavaBean技术中，若需要对属性进行复杂的业务逻辑校验，应将校验代码放在？,数据库层，插入数据前校验,JSP页面中，通过脚本片段实现,Servlet中，处理请求参数时校验,JavaBean的set方法中，在赋值前进行校验,,,,D,无,单选题,JavaWeb,JavaBean负责封装业务数据和相关业务逻辑，属性的校验属于业务逻辑，应放在对应的set方法中，确保属性赋值时就符合规则；JSP脚本会导致耦合，Servlet负责请求处理，数据库层校验不贴合JavaBean的职责，因此选D
+856,以下关于JavaBean与Servlet的区别，错误的是？,JavaBean主要封装业务数据和业务逻辑，不直接处理HTTP请求响应,JavaBean可被多个Servlet复用，降低代码耦合,Servlet用于处理HTTP请求，生成响应内容,JavaBean必须继承HttpServlet，Servlet必须实现JavaBean规范,,,,D,无,单选题,JavaWeb,Servlet继承HttpServlet，而JavaBean无需继承HttpServlet；JavaBean符合特定规范（无参构造、属性封装等），但不要求实现Servlet规范，因此D选项错误，符合题意。
+857,在JavaBean中，关于布尔类型属性的get方法，符合规范的写法是？,isValid(),valid(),setValid(),getIsValid(),,,,A,无,单选题,JavaWeb,JavaBean规范中，布尔类型属性的get方法可省略get前缀，使用is前缀，如属性valid对应的方法为isValid()；getIsValid()不符合规范，valid()不是标准的get方法，setValid()是设置方法，因此选A
+858,JavaBean的内省（Introspector）机制的主要作用是？,将JavaBean转换为JSON格式字符串,自动获取JavaBean的属性、方法等信息，简化属性操作,检查JavaBean是否存在语法错误,实现JavaBean的序列化功能,,,,B,无,单选题,JavaWeb,Java内省机制用于分析JavaBean的类结构，自动识别属性对应的get/set方法，方便框架（如Spring）进行属性注入等操作；序列化是Serializable接口的作用，语法检查是编译器的功能，JSON转换需额外工具，因此选B
+859,JavaBean实现序列化接口的主要目的是？,提高JavaBean的执行效率,允许JavaBean直接作为Servlet处理请求,简化属性的get/set方法编写,支持在不同作用域间传递，例如session跨服务器集群时的状态同步,,,,D,无,单选题,JavaWeb,JavaBean实现java.io.Serializable接口后，可被序列化，支持在网络传输、跨服务器集群的session状态同步等场景下传递；序列化不会提高执行效率，与Servlet处理请求无关，也不简化方法编写，因此选D
+860,以下哪种情况会导致JavaBean的session作用域实例无法被访问？,用户在同一会话内跳转页面,用户刷新当前页面,用户提交表单到该应用,用户关闭浏览器后重新打开访问同一Web应用,,,,D,无,单选题,JavaWeb,session作用域的生命周期与用户会话一致，当用户关闭浏览器后，会话会被销毁，对应的session作用域JavaBean实例也会失效；刷新页面、同一会话跳转、提交表单均属于同一会话内操作，可正常访问，因此选D
+861,在Web应用部署时，JavaBean类文件应存放的目录是？,WEB-INF/classes下的包结构目录中,Web根目录下,WEB-INF/lib下,META-INF目录下,,,,A,无,单选题,JavaWeb,Web应用中，编译后的Java类文件（包括JavaBean）需按包结构存放在WEB-INF/classes目录下；WEB-INF/lib用于存放第三方JAR包，Web根目录存放静态资源，META-INF用于配置文件，因此选A
+862,在Web编程技术的JavaBean技术中，JavaBean的核心特性不包括以下哪一项？,可序列化，支持跨网络传输,属性需通过public修饰的get/set方法封装,提供无参构造方法，便于实例化,必须继承HttpServlet类以处理请求,,,,D,无,单选题,JavaWeb,JavaBean是可复用的组件，核心特性包括可序列化、无参构造方法、属性封装，但继承HttpServlet是Servlet的要求，并非JavaBean的特性，因此选D
+863,在JavaBean技术中，关于属性描述正确的是？,属性的set方法可以是private修饰，只要提供get方法即可,JavaBean的属性必须与类的成员变量一一对应，名称完全相同,一个JavaBean只能包含一个属性,若类中存在getUsername()方法，则对应的属性名为username,,,,D,无,单选题,JavaWeb,JavaBean的属性名由get/set方法的方法名推导而来，如getUsername()对应属性username；属性不一定与成员变量同名，set/get方法必须为public修饰，一个JavaBean可包含多个属性，因此选D
+864,在Web应用中，将JavaBean存储到session作用域的作用是？,仅当前用户的本次请求可访问该Bean,仅当前用户的整个会话期间可访问该Bean,仅当前页面的后续请求可访问该Bean,所有用户的所有请求都可共享该Bean实例,,,,B,无,单选题,JavaWeb,session作用域的JavaBean绑定到当前用户的会话，在用户的整个会话有效期内可被该用户的所有请求访问；application作用域是所有用户共享，request是单次请求，page是当前页面，因此选B
+865,"在JSP中，若使用<jsp:useBean id=""user"" class=""com.example.UserBean"" scope=""request""/>，以下说法正确的是？",若request作用域中已存在id为user的Bean，则直接使用该实例，不会重新创建,该Bean实例会被存储到application作用域,无论是否存在实例，都会重新创建一个UserBean对象,若存在实例，会自动更新该实例的属性值,,,,A,无,单选题,JavaWeb,<jsp:useBean>标签的规则是：若指定scope作用域内已存在对应id的Bean，则复用该实例，仅当不存在时才会创建新实例；本题中scope为request，因此A选项正确，其他选项描述错误
+866,在JSP页面中，用于实例化JavaBean对象并将其存储到指定作用域的标准动作标签是？,<jsp:useBean>,<jsp:getProperty>,<jsp:setProperty>,<jsp:include>,,,,A,无,单选题,JavaWeb,<jsp:useBean>标签的作用是在JSP页面中实例化JavaBean对象，并可指定存储范围，符合题干要求；<jsp:setProperty>用于设置属性，<jsp:getProperty>用于获取属性，<jsp:include>用于页面包含，因此选A
+867,以下关于JavaBean在application作用域的描述，正确的是？,生命周期仅为当前请求处理期间,仅在当前服务器节点有效，集群环境下会失效,每个用户访问时都会创建一个新的Bean实例,所有用户共享同一个Bean实例，修改会影响所有用户,,,,D,无,单选题,JavaWeb,application作用域的JavaBean属于整个Web应用，所有用户共享同一个实例，修改操作会影响所有访问该Bean的用户；每个用户创建新实例是request或session作用域的特点，集群环境下序列化的Bean可跨节点，生命周期不是单次请求，因此选D
+868,在JSP中，<jsp:useBean>标签的class属性与type属性的区别是？,class指定JavaBean的具体实现类，type指定该Bean的引用类型，class必须与实际类一致,type用于指定Bean的作用域，class用于指定Bean的实例名,type指定JavaBean的具体实现类，class指定引用类型,class和type功能完全相同，无区别,,,,A,无,单选题,JavaWeb,<jsp:useBean>中，class属性指定JavaBean的具体实现类，用于实例化对象；type属性指定该Bean的引用类型，可与class一致或为其父类/接口，功能不同，因此A选项正确
+869,在JSP页面中，使用<jsp:getProperty>标签获取JavaBean属性时，若属性不存在会出现的情况是？,输出空字符串，无异常抛出,编译错误,运行时抛出NullPointerException,自动创建该属性的默认值并输出,,,,A,无,单选题,JavaWeb,<jsp:getProperty>标签若指定的属性不存在，JSP容器不会抛出异常，仅会输出空字符串；编译错误通常是语法问题，NullPointerException是对象未实例化的情况，不会自动创建不存在的属性，因此选A
+870,若要通过JSP的<jsp:setProperty>标签为JavaBean的属性赋值，且值来自HTTP请求参数，需指定的属性是？,value,param,property,name,,,,B,无,单选题,JavaWeb,<jsp:setProperty>标签中，param属性用于指定请求参数名，将对应参数值赋值给JavaBean属性；name指定Bean实例名，property指定Bean属性名，value用于直接指定常量值，因此选B
+871,JSP中使用JavaBean时，若id属性重复定义，会导致的问题是？,自动覆盖之前的Bean实例，无异常,JSP页面编译时出现语法错误,仅发出警告，不影响页面运行,运行时抛出ServletException，提示重复定义Bean实例,,,,D,无,单选题,JavaWeb,<jsp:useBean>标签中，id属性是Bean的唯一标识，若在同一个JSP页面中重复定义相同id的Bean，容器会在运行时抛出ServletException，提示重复定义；编译错误是语法问题，不会自动覆盖，也不是仅发出警告，因此选D
+872,在JavaBean的作用域属性中，仅在当前请求处理期间有效，请求结束后实例被销毁的作用域是？,page,request,session,application,,,,B,无,单选题,JavaWeb,request作用域的JavaBean仅在当前请求的处理过程中有效，请求完成后对象会被销毁；application作用域对应整个Web应用，session作用域对应用户会话全程，page作用域仅当前页面有效，因此选B
+873,若JavaBean的某个属性对应的set方法抛出异常，以下处理方式正确的是？,JSP容器会自动捕获并处理该异常，不影响后续页面执行,JavaBean会自动忽略该异常，属性保持原值,会直接抛出运行时异常，导致JSP页面运行失败,容器会自动调用默认值覆盖错误的属性值,,,,C,无,单选题,JavaWeb,JavaBean的set方法属于普通Java方法，若抛出异常（包括运行时异常），JSP容器不会自动处理，会直接导致页面运行出错；容器不会自动忽略或覆盖异常，因此选C
+874,JavaBean的属性必须通过public修饰的getter和setter方法来访问和修改。,,,,,,,,正确,无,判断题,JavaWeb,JavaBean的核心规范要求其属性通过公共的getter（获取属性值）和setter（设置属性值）方法进行操作，这是JavaBean被各类框架识别和使用的基础规则。
+875,在JavaBean技术中，只读属性指的是只有getter方法，没有setter方法的属性，无法被赋值。,,,,,,,,正确,无,判断题,JavaWeb,只读属性的定义就是仅提供获取值的getter方法，不提供修改值的setter方法，因此该属性无法被外部赋值，只能在JavaBean内部初始化，该说法符合JavaBean属性的分类规则。
+876,在JavaWeb项目中，JavaBean通常存放在src目录下的com.dao或com.service等包中，以实现业务逻辑封装。,,,,,,,,错误,无,判断题,JavaWeb,JavaWeb项目中，JavaBean若作为数据载体（实体类）通常存放于entity或bean包，若作为业务逻辑组件可存放于service包，dao包主要存放数据访问对象类，并非JavaBean的默认存放位置，故该说法错误。
+877,JavaBean的属性名称必须与其对应的getter、setter方法名称严格一致，如属性名为username，则方法名必须为getUsername()和setUsername()。,,,,,,,,错误,无,判断题,JavaWeb,JavaBean的属性命名遵循特定规则：若属性的第一个字符为小写，第二个字符为大写，如username，则对应的getter方法为getUsername()、setter方法为setUsername()；但并非属性名必须与方法名完全一致，核心是方法名遵循属性的驼峰转换规则，该说法表述绝对化，故错误。
+878,JavaBean的构造方法必须是无参构造方法，否则无法被<jsp:useBean>标签实例化。,,,,,,,,正确,无,判断题,JavaWeb,<jsp:useBean>标签实例化JavaBean时，默认调用无参构造方法，若JavaBean没有无参构造方法，该标签无法成功实例化，因此无参构造是JavaBean被JSP标签实例化的必要条件。
+879,在JSP页面中，使用<jsp:useBean>标签实例化JavaBean时，id属性用于指定JavaBean的类全限定名。,,,,,,,,错误,无,判断题,JavaWeb,<jsp:useBean>标签的class属性用于指定JavaBean的类全限定名，id属性仅用于在当前JSP页面中标识该JavaBean实例的名称，二者作用不同，故该说法错误。
+880,在JavaBean技术中，JavaBean必须实现java.io.Serializable接口才能被序列化传输。,,,,,,,,正确,无,判断题,JavaWeb,JavaBean若需要在网络中传输、持久化存储等场景下使用，通常需要实现java.io.Serializable接口以保证对象的序列化能力，该说法符合JavaBean的基本规范要求。
+881,JSP的<jsp:getProperty>标签可以直接调用JavaBean的私有属性，无需通过getter方法。,,,,,,,,错误,无,判断题,JavaWeb,<jsp:getProperty>标签本质是通过调用JavaBean的对应getter方法来获取属性值，无法直接访问私有属性，这是JavaBean的封装特性要求，故该说法错误。
+882,JavaBean的类必须被声明为public，否则无法被JSP的<jsp:useBean>标签访问。,,,,,,,,正确,无,判断题,JavaWeb,<jsp:useBean>标签需要能够加载并实例化JavaBean类，因此JavaBean类必须声明为public访问权限，否则容器无法访问该类，实例化会失败，该说法符合JavaWeb的类加载规则。
+883,在Servlet中，将JavaBean作为请求属性传递时，需要手动调用setAttribute方法，而非通过JSP标签自动完成。,,,,,,,,正确,无,判断题,JavaWeb,在Servlet中，若要将JavaBean对象传递给JSP页面，需要通过request.setAttribute()或session.setAttribute()等方法手动设置请求/会话属性，JSP标签<jsp:useBean>仅能在JSP页面内部实例化或查找已存在的JavaBean实例，无法在Servlet中完成传递操作，该说法正确。
+884,JavaBean技术仅能用于JSP和Servlet开发中，无法在普通的Java SE项目中使用。,,,,,,,,错误,无,判断题,JavaWeb,JavaBean是一种通用的Java组件规范，不仅可以在JavaWeb项目（JSP、Servlet）中使用，也可以在普通的Java SE项目中作为数据载体或业务组件使用，该说法表述过于局限，故错误。
+885,JavaBean的属性可以是复杂的引用类型，如List、Map等集合对象，并非只能是基本数据类型或String。,,,,,,,,正确,无,判断题,JavaWeb,JavaBean的属性类型没有限制，既可以是基本数据类型、String，也可以是集合类、自定义类等引用类型，该说法符合JavaBean的通用特性。
+886,使用<jsp:setProperty>标签为JavaBean属性赋值时，若属性为基本数据类型，容器会自动完成字符串到对应基本类型的转换。,,,,,,,,正确,无,判断题,JavaWeb,JSP容器在处理<jsp:setProperty>标签赋值时，会自动将请求参数中的字符串类型值转换为JavaBean属性对应的基本数据类型（如int、double等），无需开发者手动转换，该说法符合JSP的运行规则。
+887,在JavaBean中，若属性名为userID，则对应的getter方法应为getUserID()，而非getUserId()。,,,,,,,,正确,无,判断题,JavaWeb,JavaBean的属性命名规则中，若属性名的第二个字符为大写字母，则getter方法的名称为get+属性名（原大小写保留），因此userID对应的getter方法为getUserID()，该说法符合命名规范。
+888,使用<jsp:useBean>标签的scope属性时，若设置为page，则该JavaBean实例仅在当前JSP页面有效，页面跳转后实例会被销毁。,,,,,,,,正确,无,判断题,JavaWeb,<jsp:useBean>的scope属性指定JavaBean的作用范围，page范围表示该实例仅在当前请求的JSP页面内有效，当页面跳转或请求结束后，该实例会被销毁，该说法正确。
+889,在JSP页面中，用于获取JavaBean属性值的动作标签是____，该标签会调用对应属性的getter方法并输出结果。,,,,,,,,jsp:getProperty,无,填空题,JavaWeb,jsp:getProperty标签用于读取JavaBean的属性值并输出到页面，是JSP与JavaBean交互中获取数据的核心动作标签，与jsp:setProperty对应。
+890,在JavaBean的属性操作中，若要获取属性值，需调用对应属性的getter方法，其方法命名规则为在属性名前加____，并将首字母大写。,,,,,,,,get,无,填空题,JavaWeb,JavaBean的属性访问遵循标准命名约定，getter方法用于读取属性，setter方法用于修改属性，这是JavaBean属性封装的基础规则。
+891,JavaBean的____方法用于将JavaBean实例转换为可序列化的对象，使其能在网络中传输或存储到文件中，该方法实现了java.io.Serializable接口。,,,,,,,,序列化,无,填空题,JavaWeb,JavaBean支持序列化机制，通过实现Serializable接口可实现对象的序列化，便于数据的持久化和跨网络传输，属于JavaBean的进阶特性。
+892,JavaBean的属性按功能可分为简单属性、索引属性和____属性，其中绑定属性的变化可通过监听器进行监听。,,,,,,,,绑定,无,填空题,JavaWeb,JavaBean的属性分类包括简单属性、索引属性和绑定属性，绑定属性支持属性变化的监听机制，是JavaBean高级特性的知识点。
+893,在Web应用中，若希望JavaBean实例在用户的整个会话期间存活，需将其scope属性设置为____作用域，该作用域对应用户的一次浏览器会话。,,,,,,,,session,无,填空题,JavaWeb,session作用域的JavaBean生命周期与用户的HTTP会话一致，从用户打开浏览器访问应用开始，到关闭浏览器或会话超时结束，是JavaBean作用域的重要考点。
+894,在Web编程技术的JavaBean规范中，JavaBean类必须遵循的核心命名规则是：提供无参数的____方法，且类的属性需通过对应的get/set方法进行封装。,,,,,,,,构造,无,填空题,JavaWeb,JavaBean的核心规范要求类必须包含公有的无参构造方法，这是其能被容器实例化的基础条件，属于JavaBean技术的基础规范要点。
+895,在JSP页面中，用于实例化JavaBean并指定作用域的动作标签是____，该标签的scope属性可取值包括page、request、session和application。,,,,,,,,jsp:useBean,无,填空题,JavaWeb,jsp:useBean是JSP中操作JavaBean的核心动作标签，其scope属性用于定义JavaBean实例的生命周期范围，是JavaBean与JSP集成的关键知识点。
+896,JavaBean的四大作用域中，仅在当前请求范围内有效的是____作用域，该作用域的JavaBean实例会在请求处理完成后销毁。,,,,,,,,request,无,填空题,JavaWeb,JavaBean的scope属性对应四个作用域，其中request作用域的生命周期与当前HTTP请求绑定，请求结束后实例即被回收，属于作用域特性的核心考点。
+897,JavaBean的____属性用于指定JavaBean实例的唯一标识，在多个作用域中区分同名的JavaBean实例，通常配合jsp:useBean标签使用。,,,,,,,,id,无,填空题,JavaWeb,jsp:useBean标签的id属性是JavaBean实例在JSP页面中的唯一标识符，用于区分不同的JavaBean实例，是JavaBean实例管理的核心属性。
+898,JavaBean的____作用域对应整个Web应用的上下文，该作用域的JavaBean实例会被所有用户共享，适合存储全局配置类数据。,,,,,,,,application,无,填空题,JavaWeb,application作用域的JavaBean生命周期与Web应用一致，所有用户共享该实例，适合存储全局公共数据，是JavaBean四大作用域中应用场景较特殊的知识点。
+899,在Web编程中，若要让JavaBean的属性自动匹配HTTP请求参数的值，需在jsp:setProperty标签中使用____属性，该属性可简化参数赋值的操作。,,,,,,,,param,无,填空题,JavaWeb,jsp:setProperty的param属性可将HTTP请求参数与JavaBean的属性自动绑定，无需手动赋值，是JavaBean与表单数据交互的常用技巧。
+900,JSP中用于设置JavaBean属性值的动作标签是____，该标签可直接指定属性名和对应的值，也可通过参数映射设置。,,,,,,,,jsp:setProperty,无,填空题,JavaWeb,jsp:setProperty是JSP中设置JavaBean属性的专用动作标签，常与jsp:useBean配合使用，实现JavaBean属性的快速赋值，是JavaBean操作的核心动作标签。
+901,在Web项目中，若JSP页面同时使用EL表达式和JSTL标签库，需要在JSP页面顶部引入JSTL核心标签库的指令是?,"<%@ taglib uri=""http://java.sun.com/jsp/jstl/fmt"" prefix=""fmt"" %>","<%@ include file=""jstl-core.jsp"" %>","<%@ page import=""javax.servlet.jsp.jstl.core.*"" %>","<%@ taglib uri=""http://java.sun.com/jsp/jstl/core"" prefix=""c"" %>",,,,D,无,单选题,JavaWeb,引入JSTL核心标签库需要使用taglib指令，uri属性指定核心标签库的统一资源标识符（URI），prefix属性指定标签的前缀（通常为c）；选项A是引入JSTL格式化标签库的指令，选项C的import指令无法引入JSTL标签库，选项B的include指令用于包含其他页面，无法引入标签库，因此选项D正确。
+902,在EL表达式中，若要判断两个字符串是否相等，应使用哪个运算符?,is,equals,==,eq,,,,D,无,单选题,JavaWeb,EL表达式中，判断字符串相等的规范运算符为eq，同时也支持==运算符，不过eq是EL定义的专用运算符，更符合语法规范；选项C的==虽可使用，但在某些场景下可能存在类型转换的歧义，选项B的equals并非EL的运算符，选项A的is用于判断对象是否为同一实例，因此选项D是最佳答案。
+903,在Web项目中，若要在JSP页面中使用JSTL标签库，必须确保项目的lib目录下包含哪个JAR文件?,servlet-api.jar,jakarta.servlet.jsp.jstl-2.0.0.jar和jakarta.servlet.jsp.jstl-api-2.0.0.jar,jstl-impl.jar,jsp-api.jar,,,,B,无,单选题,JavaWeb,JSTL标签库的使用需要两个核心JAR文件：standard.jar和jstl.jar，standard.jar是JSTL的实现类，jstl.jar是JSTL的API类；选项C的jstl-impl.jar并非JSTL的标准依赖，选项A的servlet-api.jar和选项D的jsp-api.jar是Servlet和JSP的API包，并非JSTL的依赖，因此选项B正确。
+904,在JSTL核心标签库中， c:set标签用于设置属性时，若要将属性设置到session范围内，应使用哪个属性?,"scope=""request""","var=""session""","target=""session""","scope=""session""",,,,D,无,单选题,JavaWeb,"标签的scope属性用于指定属性的存储范围，可选值为page（默认）、request、session、application；若要设置到session范围，需指定scope=""session""；选项A的scope为request，选项B的var用于指定属性名，选项C的target用于指定要设置属性的目标对象，因此选项D正确。"
+905,"在JSTL格式化标签库中， fmt:formatDate标签用于格式化日期时，若要将日期格式化为""yyyy年MM月dd日 HH:mm:ss""的形式，应使用哪个pattern属性值?","""yyyy.MM.dd HH:mm:ss""","""yyyy-MM-dd HH:mm:ss""","""yyyy年MM月dd日 HH:mm:ss""","""yyyy/MM/dd HH:mm:ss""",,,,C,无,单选题,JavaWeb,"标签的pattern属性用于指定日期的格式化模式，其中yyyy表示四位年份，MM表示两位月份，dd表示两位日期，HH表示24小时制的小时，mm表示分钟，ss表示秒；要实现题目要求的中文格式，需在pattern中直接添加“年”“月”“日”等中文符号，因此正确的pattern为""yyyy年MM月dd日 HH:mm:ss""，选项A、B、D均为用点号、横线、斜线作分隔符的格式，不符合要求，选项C正确。"
+906,在Web编程技术的JSP页面中，EL表达式用于获取JavaBean属性时，若JavaBean存在名为userName的属性，且对应的getter方法为isUserName( )，以下关于EL表达式${user.userName}的取值情况，说法正确的是?,可以通过${user.isUserName}获取该属性值,需要在web.xml中配置 false 才能正确获取该属性值,可以正确获取userName属性的值，因为EL会自动识别is开头的getter方法,无法正确获取userName属性的值，因为EL默认调用的是getUserName( )方法而非isUserName( )方法,,,,D,无,单选题,JavaWeb,EL表达式在获取JavaBean属性时，默认遵循JavaBean规范，会将属性名首字母小写后拼接get前缀调用对应方法，对于is开头的方法，仅会将其用于boolean类型属性的判断（如${user.isAdmin}），而普通属性userName的getter方法应为getUserName( )，若仅存在isUserName( )，EL无法正确识别并获取该属性值，因此选项D正确。
+907,"在EL表达式中，若要判断请求参数param.gender的值是否等于字符串""male""，且同时排除参数为空的情况，以下写法正确的是?",${param.gender eq 'male' and not empty param.gender},${param.gender == 'male' && param.gender != ''},${param.gender equals 'male' and param.gender is not null},${param.gender == 'male' and param.gender ne ''},,,,A,无,单选题,JavaWeb,EL表达式中，判断相等使用eq运算符，判断非空使用empty运算符的取反（not empty），逻辑与使用and运算符；选项B使用==和&&，虽语法可行，但不符合EL的规范运算符写法，且param.gender为空字符串与为null的处理存在差异，选项D使用ne（不等于），但未处理参数为null的情况，选项C的equals并非EL的运算符，is not null也不是EL的正确判空写法，因此选项A符合规范且正确。
+908,在EL表达式中，若要获取pageContext对象的request对象的请求方法（如GET、POST），以下写法正确的是?,${pageContext.request.method},${pageContext.method},${pageContext.request.getMethod( )},${request.method},,,,A,无,单选题,JavaWeb,EL表达式中，访问对象属性时可直接使用点运算符，无需调用getter方法，pageContext对象包含了request、response等上下文对象，因此获取请求方法应通过 {request}并非EL的隐式对象，无法直接获取，选项B未指定request对象，无法获取请求方法，选项C调用了getMethod( )方法，不符合EL的属性访问写法，因此选项A正确。
+909,在JSTL迭代标签中， c:forEach标签的items属性用于指定要遍历的集合，以下哪个对象不能作为items属性的值?,java.util.List集合,Java数组,java.util.Map集合,java.io.File对象,,,,D,无,单选题,JavaWeb,标签的items属性支持遍历多种类型的对象，包括Java数组、java.util.Collection接口的实现类（如List、Set）、java.util.Map接口的实现类等；java.io.File对象表示文件或目录路径，无法被 直接遍历，因此选项D不能作为items属性的值。
+910,在EL表达式中，若要获取application范围内的属性user，应使用哪个隐式对象?,${application.user},${scope.user},${user},${applicationScope.user},,,,D,无,单选题,JavaWeb,"EL表达式中，不同范围的属性可通过对应的范围隐式对象获取，其中applicationScope对应ServletContext范围，用于获取application范围内的属性；
+
+{application.user}并非EL的正确写法，
+
+{applicationScope.user}，选项D正确。"
+911,在EL表达式中，若要判断集合list是否为空，以下写法正确的是?,${list.size( ) ==0},${empty list},${list == null},${!list.isEmpty( )},,,,B,无,单选题,JavaWeb,EL表达式中，empty运算符用于判断对象是否为空，包括集合是否为null或元素数量为0的情况，是判断集合为空的规范写法；选项C仅判断了集合是否为null，未考虑元素数量为0的情况，选项A调用了size( )方法，不符合EL的语法（无法直接在EL中调用Java方法），选项D的isEmpty( )方法同样无法在EL中直接调用，因此选项B正确。
+912,在EL表达式中，若要执行算术运算，如计算10加5的结果，以下写法正确的是?,${10 +5},"${sum(10,5)}",${10 add5},${105},,,,A,无,单选题,JavaWeb,EL表达式中，算术运算使用标准的算术运算符，加法使用+，减法使用-，乘法使用*，除法使用/或div，取模使用%或mod；选项C的add并非EL的算术运算符，选项D的写法不符合语法，选项B的sum( )并非EL提供的内置函数，因此选项A正确。
+913,在EL表达式中，若要获取请求头的指定值，如User-Agent请求头，应使用哪个隐式对象?,${headerValues},${cookie},${header},${initParam},,,,C,无,单选题,JavaWeb,"EL表达式中，
+
+{headerValues}用于获取请求头的所有值， {initParam}用于获取ServletContext初始化参数；因此获取User-Agent请求头应使用${header.User-Agent}，选项C正确。"
+914,下面关于 EL 表达式$(1==2) ? 3:4}的运算结果，正确的是(),3,4,false,true,,,,B,无,单选题,JavaWeb,
+915,"${empty """"}的结果是",null,false,true,not null,,,,C,无,单选题,JavaWeb,
+916,在JSTL核心标签库中， c:redirect标签的作用是?,设置请求的重定向参数,转发请求到另一个JSP页面或Servlet,重定向请求到另一个资源,在当前页面包含另一个资源,,,,C,无,单选题,JavaWeb,c:redirect标签用于实现请求的重定向，相当于调用HttpServletResponse的sendRedirect( )方法；选项A（设置重定向参数）、选项B（转发请求）、选项D（在当前页面包含资源）均不是重定向的正确描述，只有选项C（重定向请求到另一个资源）符合，因此选项C正确。
+917,在JSTL核心标签库中， c:forEach标签用于遍历集合时，若需要获取当前遍历元素的索引（从0开始），以下属性使用正确的是?,"使用varStatus属性，通过 <c:forEach items=""${list}"" var=""item"" varStatus=""i"">","使用index属性，写法为 <c:forEach items=""${list}"" var=""item"" index=""i"">","使用count属性，通过 <c:forEach items=""${list}"" var=""item"" count=""i"">","使用current属性，通过 <c:forEach items=""${list}"" var=""item"" current=""i"">",,,,A,无,单选题,JavaWeb,标签的varStatus属性用于指定一个变量，该变量封装了当前遍历的状态信息，其中index属性表示当前元素的索引（从0开始），count属性表示当前元素的计数（从1开始）；选项B的index并非 的属性，选项D的current用于获取当前遍历的元素本身，选项C的count是计数而非索引，因此正确用法为选项A。
+918,在JSTL条件标签中， c:choose标签的test属性需要指定一个什么类型的表达式?,字符串类型表达式,布尔类型表达式,对象类型表达式,整数类型表达式,,,,B,无,单选题,JavaWeb,JSTL的 标签用于实现条件判断，其test属性必须指定一个布尔类型的表达式，表达式的结果为true时执行标签体内容，为false时不执行；若test属性指定的表达式结果非布尔类型，EL会自动将其转换为布尔类型（非空对象、非零数值、非空字符串转换为true，否则为false），因此选项B正确。
+919,在EL表达式中，若需要对集合进行空值判断，判断集合list是否为空的EL表达式写法为____；若要实现字符串的拼接，可使用EL的____运算。,,,,,,,,${empty list},无,填空题,JavaWeb,EL提供empty运算符用于判断对象、集合或字符串是否为空，返回布尔值；EL支持+运算符实现字符串的拼接，这是EL的常用功能。
+920,JSTL核心标签库中用于实现条件判断的标签是____，其中实现多分支判断的标签为____。,,,,,,,,<c:if>,无,填空题,JavaWeb,JSTL核心标签库中， 用于简单的单条件判断，而 标签用于实现类似Java中switch-case的多分支条件判断，二者是条件逻辑实现的核心标签。
+921,在JSTL核心标签库中，用于实现条件判断的标签是____，该标签可通过test属性指定判断条件，根据条件值的真假执行对应逻辑,,,,,,,,<c:if>,无,填空题,JavaWeb,是JSTL核心标签库的条件判断标签，仅支持简单的条件判断，若需多分支条件判断则需使用 系列标签，其test属性用于指定布尔类型的判断条件。
+922,在EL表达式中，若要访问session范围内的属性user，对应的写法为____；若要访问pageContext对象的request的URI属性，对应的EL表达式为____。,,,,,,,,${sessionScope.user},无,填空题,JavaWeb,EL表达式通过scope对象（如sessionScope、pageScope）访问对应范围的属性；pageContext是EL的隐含对象，可获取JSP内置对象的属性，进而访问request的URI属性。
+923,在JSP页面中，EL表达式用于获取数据，其语法格式为____，其中若要访问JavaBean对象user的name属性，对应的EL表达式写法为____。,,,,,,,,${表达式},无,填空题,JavaWeb,EL表达式的基本语法为以${开头、以}包裹的表达式，访问JavaBean属性时可通过‘对象名.属性名’的格式实现，这是EL表达式的核心基础用法。
+924,在EL表达式中，若需要对数值型数据进行算术运算，比如计算10加5的结果，对应的EL表达式写法为____，若要判断某个请求参数是否存在，可使用EL的____隐含对象。,,,,,,,,${10+5},无,填空题,JavaWeb,EL表达式支持基本的算术运算，直接在${ }内书写运算式即可；param是EL的隐含对象，用于获取请求参数的值，也可用于判断参数是否存在。
+925,EL表达式中，获取对象属性的两种常用方式是“对象.属性名”和____，例如 ${user['name']} 都可获取user对象的name属性值。,,,,,,,,对象['属性名'],无,填空题,JavaWeb,EL表达式提供两种访问对象属性的语法，点运算符（.）适用于属性名符合标识符命名规则的场景，中括号运算符（['属性名']）适用于属性名包含特殊字符或动态指定属性名的场景。
+926,在Web编程技术的JSP页面中，EL表达式的全称是____，其主要作用是简化JSP页面中对数据的访问和处理操作。,,,,,,,,Expression Language,无,填空题,JavaWeb,EL是Expression Language的缩写，是JSP2.0规范中引入的表达式语言，用于替代JSP中的脚本元素，简化页面数据的获取与展示。
+927,JSTL的格式化标签库（http://java.sun.com/jsp/jstl/fmt）中，`c:fmt `标签只能格式化java.util.Date类型的对象，无法格式化时间戳（long类型的毫秒值）。,,,,,,,,错误,无,判断题,JavaWeb,` `标签的value属性可以接受long类型的时间戳，只要将其转换为对应的日期对象即可，实际使用中可以直接传入时间戳进行格式化，因此该说法错误。
+928,"JSTL的函数标签库（http://java.sun.com/jsp/jstl/functions）中，`fn:contains(string, substring)`函数在判断子字符串是否存在时，区分大小写，例如`fn:contains(""Hello"",""hello"")`返回false。",,,,,,,,正确,无,判断题,JavaWeb,函数标签库中的contains函数默认区分大小写，若需要不区分大小写的判断，需要自定义函数或转换字符串后再判断，因此该说法正确。
+929,JSTL的核心标签库（http://java.sun.com/jsp/jstl/core）中，`c:forEach `标签只能用于遍历数组和List集合，无法遍历Map集合。,,,,,,,,错误,无,判断题,JavaWeb,` `标签支持多种类型的遍历，包括数组、List、Set、Map等，当遍历Map时，默认会输出每个Entry的key和value，因此该说法错误。
+930,EL表达式中的逻辑运算符`&&`和`and`是等价的，`||`和`or`是等价的，`!`和`not`是等价的，例如`${true && false}`等价于`${true and false}`，结果都为false。,,,,,,,,正确,无,判断题,JavaWeb,EL表达式支持逻辑运算符的符号形式和关键字形式，二者功能完全等价，这是EL运算符的特性之一，因此说法正确。
+931,JSTL的`c:remove `标签用于删除域对象中的属性，例如` c:remove`可以删除session域中的user属性，若不指定scope属性，则默认删除application域中的user属性。,,,,,,,,错误,无,判断题,JavaWeb,` `标签不指定scope时，会按照page、request、session、application的顺序查找属性并删除，而非默认删除application域，因此该说法错误。
+932,JSTL的`c:url `标签用于生成URL地址，它会自动处理URL的重写（如会话跟踪），例如`c:url `生成的URL会包含sessionId（如果浏览器禁用了Cookie），而直接使用`<%=request.getContextPath( )%>/login.jsp`不会进行会话跟踪重写。,,,,,,,,正确,无,判断题,JavaWeb,` `标签的核心功能之一是自动处理URL的会话重写，当Cookie禁用时会自动添加sessionId，而手动拼接的URL需要通过`response.encodeURL( )`方法实现，因此该说法正确。
+933,"EL表达式的隐式对象`param`是一个Map对象，用于获取所有请求参数，`${param.username}`等价于`request.getParameter(""username"")`，当参数不存在时返回null。",,,,,,,,错误,无,判断题,JavaWeb,`param`隐式对象在参数不存在时返回空字符串，而非null，`paramValues`隐式对象在参数不存在时返回空数组，因此该说法错误。
+934,JSTL的`c:set `标签可以用于设置域对象的属性，也可以用于设置JavaBean对象的属性，例如`c:set `可以为user对象的name属性赋值。,,,,,,,,正确,无,判断题,JavaWeb,` `标签的target属性可以指定JavaBean对象，通过property属性指定要赋值的属性，value属性指定赋值内容，该用法符合JSTL的规范，因此说法正确。
+935,在Web应用中，EL表达式的隐式对象`pageContext`可以获取request对象、response对象、session对象等JSP内置对象的相关信息，例如`${pageContext.request.contextPath}`可获取当前应用的上下文路径。,,,,,,,,正确,无,判断题,JavaWeb,`pageContext`是EL的隐式对象，对应JSP的PageContext对象，通过它可以访问其他隐式对象，`${pageContext.request.contextPath}`是获取应用上下文路径的常用方式，因此该说法正确。
+936,在EL表达式中，`${empty param.username}`用于判断请求参数username是否为空，当参数为null、空字符串或仅包含空白字符时，表达式返回true。,,,,,,,,错误,无,判断题,JavaWeb,EL的empty运算符会判断对象是否为null，或字符串是否为空（长度为0），对于字符串还会处理仅含空白字符的情况，因此该表达式的判断逻辑正确。
+937,EL表达式中，`${sessionScope.user.sex}`的作用是从session域中获取user对象的sex属性，若session中不存在user对象，表达式会抛出NullPointerException异常。,,,,,,,,错误,无,判断题,JavaWeb,EL表达式具有空安全特性，当session中不存在user对象，或user对象的sex属性为null时，表达式会返回空字符串，而不会抛出NullPointerException，因此该说法错误。
+938,"JSTL的格式化标签库中，`fmt:setLocale `标签用于设置页面的地区环境，它会影响会影响 <fmt:formatNumber> 、 <fmt:formatDate>标签的格式化结果，例如设置为""zh_CN""时，货币格式会使用人民币符号。",,,,,,,,正确,无,判断题,JavaWeb,` `标签用于指定地区，格式化标签会根据指定的地区应用对应的格式，如中文地区使用人民币符号，英文地区使用美元符号，因此说法正确。
+939,"在EL表达式中，`${header[""User-Agent""]}` 与 `${header.User-Agent}`，二者的执行效果完全相同。",,,,,,,,错误,无,判断题,JavaWeb,"EL中通过点号访问属性时，属性名不能包含特殊字符（如减号），因此
+
+{header[""User-Agent""]}`，因此该说法错误。"
+940,JSTL的`c:forEach `标签的`items`属性用于指定要遍历的集合，`var`属性用于指定当前遍历元素的变量名，`varStatus`属性用于获取遍历的状态信息，例如当前索引、是否为第一个元素等。,,,,,,,,正确,无,判断题,JavaWeb,` `标签的三个核心属性的作用符合JSTL的定义，`varStatus`可获取遍历状态，如` {varStatus.first}`判断是否为第一个元素，因此说法正确。
+941,"在JSP页面中，若同时存在EL表达式和脚本片段（<% %>），EL表达式的优先级高于脚本中的变量，例如脚本中定义的变量`String name=""李四"";`，`${name}`可以直接获取该变量的值。",,,,,,,,错误,无,判断题,JavaWeb,EL表达式只能获取域对象（page、request、session、application）中的属性，无法直接获取脚本片段中定义的局部变量，因此该说法错误。
+942,"在EL表达式中，算术运算符`+`可以用于字符串的拼接，例如`${""12""+""34""}`的运算结果为字符串""1234""。",,,,,,,,错误,无,判断题,JavaWeb,"EL表达式中的`+`运算符仅用于数值类型的加法运算，若操作数为字符串，会尝试将其转换为数值，转换失败则抛出异常，`${""12""+""34""}`的结果是数值46，而非字符串拼接，因此该说法错误。"
+943,在JSP页面中，EL表达式`${user.name}`可以直接访问JavaBean的私有属性name，其底层是通过调用User类的getName( )方法实现的。,,,,,,,,正确,无,判断题,JavaWeb,EL表达式访问JavaBean属性时，遵循JavaBean的规范，会自动调用对应属性的getter方法，因此即使属性是私有的，只要存在对应的get方法，就可以通过EL表达式访问。
+944,在JSP页面中，使用EL表达式访问数组元素时，若数组名为`arr`，则`${arr[0]}`可以获取数组的第一个元素，若数组为空，表达式会返回null。,,,,,,,,错误,无,判断题,JavaWeb,EL表达式访问空数组时，会返回空字符串，而非null，同时数组下标越界时也不会抛出异常，返回空字符串，因此该说法错误。
+945,JSTL的条件标签`c:when `必须与`c:otherwise `标签配合使用才能实现多分支条件判断，单独使用` c:when`无法实现多分支逻辑。,,,,,,,,错误,无,判断题,JavaWeb,JSTL中没有` `标签，多分支条件判断需要使用` `、` `、` `标签组合实现，` `只能实现单一条件判断，因此该说法错误。
+946,"JSTL的函数标签库中，`fn:length(string/collection)`函数可以获取字符串的长度或集合的元素个数，例如`fn:length(""Hello"")`返回5，`fn:length([1,2,3])`返回3。",,,,,,,,正确,无,判断题,JavaWeb,`fn:length`函数的作用是获取字符串的字符数或集合的元素数量，符合JSTL函数的定义，因此说法正确。
+947,在 Servlet 的配置中，用于将 Servlet映射到指定 URL路径的配置元素是以下哪一项？,<servlet-class>,<url-pattern>,<servlet-name>,<init-param>,,,,B,无,单选题,JavaWeb,在 Web.xml配置文件中，<url-pattern>元素用于定义 Servlet对应的访问 URL路径；<servlet-class>用于指定 Servlet 的完整类名，<servlet-name>用于为 Servlet定义逻辑名称，<init-param>用于配置 Servlet 的初始化参数。
+948,若要在 Servlet中实现用户会话跟踪，通常会使用以下哪个对象？,HttpSession,ServletConfig,RequestDispatcher,ServletContext,,,,A,无,单选题,JavaWeb,HttpSession是 Servlet提供的用于会话跟踪的对象，可存储单个用户在多次请求间的共享数据；ServletContext用于全局数据共享，ServletConfig用于获取 Servlet配置，RequestDispatcher用于请求转发，均不用于会话跟踪。
+949,以下关于 Servlet初始化参数的描述，正确的是哪一项？,getInitParameter()方法可以获取 Servlet 的初始化参数,初始化参数是全局共享的，所有 Servlet都可以访问,Servlet 的初始化参数只能在 Web.xml中配置,初始化参数只能是字符串类型，无法存储数值,,,,A,无,单选题,JavaWeb,ServletConfig接口的 getInitParameter()方法可用于获取 Servlet 的初始化参数，是正确的操作；Servlet初始化参数除了可在 Web.xml中配置，还可通过注解 @WebInitParam配置；Servlet 的初始化参数是当前 Servlet专属的，不能被其他 Servlet直接访问；初始化参数虽以字符串形式存储，但可在代码中转换为数值等其他类型。
+950,若要在 Servlet中设置响应的字符编码，通常会调用以下哪个方法？,setLocale(),setCharacterEncoding(),setContentType(),setHeader(),,,,B,无,单选题,JavaWeb,HttpServletResponse接口的 setCharacterEncoding()方法用于设置响应的字符编码，如 UTF-8、GBK等，用于解决响应内容的乱码问题；setContentType()用于设置响应内容类型，setHeader()用于设置响应头，setLocale()用于设置响应的区域信息。
+951,在 Servlet中，用于实现请求包含的方法是以下哪一项？,include(),sendRedirect(),sendError(),forward(),,,,A,无,单选题,JavaWeb,RequestDispatcher接口的 include()方法用于将另一个资源的响应内容包含到当前响应中，实现请求包含；forward()用于请求转发，sendRedirect()用于客户端重定向，sendError()用于发送错误响应。
+952,若要在 Servlet中处理 HTTP POST 请求，通常需要重写以下哪个方法？,doPut(),doPost(),doDelete(),service(),,,,B,无,单选题,JavaWeb,HttpServlet类针对不同 HTTP 请求方法提供了对应的 doXxx()方法，其中 doPost()专门用于处理 HTTP POST 请求；doPut()、doDelete()分别对应 PUT、DELETE 请求，service()方法会根据请求类型自动调用对应的 doXxx()方法，无需直接重写。
+953,在 Servlet生命周期中，首次被客户端请求时会执行以下哪个方法？,doGet(),destroy(),service(),init(),,,,D,无,单选题,JavaWeb,Servlet生命周期的三个核心阶段中，init()方法仅在 Servlet首次被创建时执行一次，用于完成初始化操作；service()方法每次处理请求时都会执行，doGet()是 service()针对 GET 请求的具体实现，destroy()方法在 Servlet被销毁时执行。
+954,在 Servlet中，用于处理 HTTP PUT 请求的方法是以下哪一项？,doDelete(),doGet(),doPut(),doPost(),,,,C,无,单选题,JavaWeb,HttpServlet类针对不同 HTTP 请求方法提供了对应的 doXxx()方法，其中 doPut()专门用于处理 HTTP PUT 请求，用于更新资源；doGet()处理 GET 请求，doPost()处理 POST 请求，doDelete()处理 DELETE 请求。
+955,在 Servlet中，用于设置响应内容类型的方法是以下哪一项？,setContentLength(),setContentType(),setCharacterEncoding(),setHeader(),,,,B,无,单选题,JavaWeb,HttpServletResponse接口的 setContentType()方法用于设置响应的内容类型，如 text/html、application/json等；setCharacterEncoding()用于设置响应的字符编码，setHeader()用于设置响应头，setContentLength()用于设置响应内容的长度。
+956,在 Servlet技术中，用于接收客户端请求并生成响应的核心接口是以下哪一项？,ServletConfig,Servlet,ServletRequest,ServletContext,,,,B,无,单选题,JavaWeb,Servlet接口是 Servlet技术的核心接口，定义了 Servlet生命周期的核心方法，用于处理客户端请求并生成响应；ServletConfig用于获取 Servlet 的初始化配置，ServletContext用于获取 Web应用的全局配置，ServletRequest封装了客户端的请求信息，均不符合核心处理请求响应的要求。
+957,以下关于 ServletContext 的描述，正确的是哪一项？,ServletContext无法获取 Web应用的初始化参数,ServletContext不能存储全局共享数据,ServletContext 的生命周期与 Web应用一致,每个 Web应用对应多个 ServletContext 对象,,,,C,无,单选题,JavaWeb,ServletContext是 Web应用的全局对象，其生命周期与 Web应用一致，Web应用启动时创建，关闭时销毁；每个 Web应用仅对应一个 ServletContext 对象；ServletContext 的 getInitParameter()方法可获取 Web应用的全局初始化参数；ServletContext 的 setAttribute()方法可存储全局共享数据。
+958,在 Servlet中，用于将请求转发到另一个资源的方法是以下哪一项？,forward(),sendError(),sendRedirect(),include(),,,,A,无,单选题,JavaWeb,RequestDispatcher接口的 forward()方法用于将当前请求转发到服务器内部的另一个资源，转发过程中请求对象不会丢失；sendRedirect()用于客户端重定向，会生成新的请求；include()用于包含另一个资源的响应内容，sendError()用于发送错误响应。
+959,在 Servlet中，用于处理文件上传的核心接口是以下哪一项？,MultipartRequest,File,Part,FileItem,,,,C,无,单选题,JavaWeb,从 Servlet3.0开始，提供了 Part接口用于处理文件上传，是 Servlet规范内置的文件处理接口；File是 Java IO中的文件类，MultipartRequest是第三方工具（如 Apache Commons FileUpload）的类，FileItem是 Commons FileUpload 的核心类，均不符合 Servlet内置文件上传的要求。
+960,以下关于 ServletConfig接口的描述，正确的是哪一项？,ServletConfig 对象由 Web容器在 Servlet销毁时创建,ServletConfig 的方法中无法获取 Servlet 的名称,一个 Servlet只能对应一个 ServletConfig 对象,ServletConfig用于获取 Web应用的全局初始化参数,,,,C,无,单选题,JavaWeb,每个 Servlet实例都对应唯一的 ServletConfig 对象，用于存储当前 Servlet 的初始化配置；ServletContext用于获取 Web应用的全局初始化参数，而非 ServletConfig；ServletConfig 对象由 Web容器在 Servlet初始化时创建，销毁时随 Servlet一同销毁；ServletConfig 的 getServletName()方法可获取 Servlet 的逻辑名称。
+961,以下关于 Servlet线程安全的描述，正确的是哪一项？,Servlet 的单实例多线程模型会导致线程安全问题,Servlet 的 service()方法是线程安全的,Servlet类的成员变量是线程安全的,使用 ServletContext存储成员变量不会引发线程安全问题,,,,A,无,单选题,JavaWeb,Web容器采用单实例多线程模型处理 Servlet 请求，多个线程会并发访问同一个 Servlet实例，若操作成员变量会引发线程安全问题；Servlet类的成员变量被多个线程共享，是非线程安全的；ServletContext是全局共享对象，其存储的变量同样会被多个线程并发访问，存在线程安全问题；service()方法本身并非线程安全，需通过同步处理保证安全。
+962,以下关于 HttpSession 的描述，错误的是哪一项？,HttpSession会在客户端关闭浏览器后立即失效,HttpSession 的创建需要调用 request.getSession()方法,HttpSession可以存储用户的会话数据,HttpSession 的默认超时时间可以在 Web.xml中配置,,,,A,无,单选题,JavaWeb,HttpSession 的默认超时时间由 Web容器配置，通常为30分钟，客户端关闭浏览器后，Session不会立即失效，而是等待超时后销毁；request.getSession()方法用于获取或创建 HttpSession 对象，可存储用户的会话数据。
+963,以下关于请求转发和客户端重定向的区别，描述正确的是哪一项？,客户端重定向的状态码为200,请求转发的 URL地址会发生变化,客户端重定向是在服务器内部完成的跳转,请求转发的请求对象可以在转发的资源间共享,,,,D,无,单选题,JavaWeb,请求转发是服务器内部的跳转，转发前后使用同一个请求对象，因此请求对象可以共享，且 URL地址不会变化；客户端重定向是服务器返回3xx状态码，要求客户端重新发起新的请求，URL地址会发生变化，请求对象无法共享。
+964,在 Servlet中，用于存储 Web应用全局共享数据的对象是以下哪一项？,HttpSession,ServletRequest,ServletContext,Cookie,,,,C,无,单选题,JavaWeb,ServletContext是 Web应用的全局对象，所有 Servlet共享同一个 ServletContext实例，可用于存储全局共享数据；ServletRequest仅封装单次请求的信息，HttpSession用于存储单个用户的会话数据，Cookie用于在客户端存储数据，均不符合全局共享的要求。
+965,在 Servlet中，用于获取客户端提交的表单参数的方法是以下哪一项？,getAttribute(),getMethod(),getParameter(),getHeader(),,,,C,无,单选题,JavaWeb,ServletRequest接口的 getParameter()方法用于获取客户端提交的请求参数，包括表单参数；getAttribute()用于获取请求域的属性值，getHeader()用于获取请求头信息，getMethod()用于获取请求的 HTTP方法类型。
+966,若要在 Servlet中使用注解配置 Servlet，需要使用以下哪个注解？,@WebInitParam,@WebFilter,@WebListener,@WebServlet,,,,D,无,单选题,JavaWeb,从 Servlet3.0开始，提供了 @WebServlet注解用于替代 Web.xml配置 Servlet，实现 Servlet 的注解配置；@WebInitParam用于配置 Servlet 的初始化参数，@WebListener用于配置监听器，@WebFilter用于配置过滤器，均不符合 Servlet核心配置的要求。
+967,ServletConfig对象用于存储Servlet的初始化参数，这些参数是在web.xml或注解中配置的，仅对当前Servlet有效。,,,,,,,,正确,无,判断题,JavaWeb,每个Servlet都有对应的ServletConfig对象，可通过该对象获取配置的初始化参数，这些参数仅作用于当前Servlet实例，不会共享给其他Servlet。
+968,doGet()和doPost()是Servlet中用于处理HTTP请求的核心方法，它们的功能完全相同，可以互相替代使用。,,,,,,,,错误,无,判断题,JavaWeb,doGet()用于处理HTTP GET请求，参数会附加在URL后，适合获取数据；doPost()用于处理HTTP POST请求，参数在请求体中，适合提交修改数据，二者功能和使用场景不同，不可完全替代。
+969,在Servlet中，HttpServletRequest的getParameter()方法只能获取URL地址中附带的请求参数，无法获取POST请求体中的参数。,,,,,,,,错误,无,判断题,JavaWeb,HttpServletRequest的getParameter()方法可以自动获取GET请求的URL参数和POST请求体中的参数，无需区分请求方法类型，两种方式的参数都能通过该方法获取。
+970,在Servlet中，HttpServletResponse的sendRedirect()方法可以实现请求转发，地址栏不会发生变化。,,,,,,,,错误,无,判断题,JavaWeb,sendRedirect()方法是重定向，会向客户端返回新的URL，地址栏会改变，且是两次请求；而请求转发的forward()方法地址栏不变，是一次请求。
+971,Servlet的service()方法是处理所有客户端请求的入口，每次收到请求时都会被调用。,,,,,,,,正确,无,判断题,JavaWeb,当客户端发送请求到Servlet时，服务器会调用service()方法，该方法会根据请求的HTTP方法类型（GET、POST等）转发到对应的doXxx()方法，每次请求都会触发service()方法执行。
+972,注解@WebServlet是Servlet3.0及之后版本提供的，用于替代web.xml中Servlet的配置，简化开发。,,,,,,,,正确,无,判断题,JavaWeb,Servlet3.0引入了注解驱动开发，@WebServlet注解可以直接标注在Servlet类上，指定Servlet的名称、访问路径等，无需在web.xml中做XML配置，降低了开发复杂度。
+973,ServletContext对象是所有Servlet共享的全局对象，用于获取Web应用的全局配置参数和资源。,,,,,,,,正确,无,判断题,JavaWeb,ServletContext由服务器在Web应用启动时创建，所有Servlet实例都可以访问同一个ServletContext对象，通过它可以获取全局初始化参数、资源文件等，实现不同Servlet间的数据共享。
+974,Servlet是运行在客户端的Java程序，用于处理用户请求并生成响应。,,,,,,,,错误,无,判断题,JavaWeb,Servlet是运行在服务器端的Java Web组件，主要功能是接收客户端的HTTP请求、处理业务逻辑并返回HTTP响应，并非运行在客户端。
+975,在Servlet的生命周期中，init()方法只会在Servlet首次被请求时调用一次。,,,,,,,,正确,无,判断题,JavaWeb,Servlet的生命周期包含加载、实例化、初始化、处理请求、销毁等阶段，其中init()方法仅在Servlet首次被创建时执行一次，后续请求不会重复调用。
+976,当Servlet容器调用destroy()方法销毁Servlet时，会先执行Servlet的资源释放操作，之后再销毁Servlet实例。,,,,,,,,正确,无,判断题,JavaWeb,destroy()方法是Servlet生命周期的销毁阶段方法，在Servlet被卸载或容器关闭前调用，用于释放Servlet占用的资源（如数据库连接、网络资源等），执行完成后Servlet实例才会被销毁。
