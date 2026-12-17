@@ -24,7 +24,7 @@ import json
 from datetime import datetime, timedelta
 
 from db import query, unpack
-from library import extra_filters
+from library import base_clauses, extra_filters
 
 WEEKDAY_LABELS = ('周一', '周二', '周三', '周四', '周五', '周六', '周日')
 SCOPE_LABELS = (('category', '分类'), ('difficulty', '难度'), ('type', '题型'), ('search', '关键词'))
@@ -128,23 +128,6 @@ def _valid_questions():
     return valid
 
 
-def _scope_ids(valid, scope):
-    """Ids matching a saved sequential scope, mirroring app.filters()."""
-    search = str(scope.get('search') or '').strip().lower()
-    ids = []
-    for item in valid:
-        if search and search not in (item['stem'] or '').lower() and search not in str(item['id']).lower():
-            continue
-        if scope.get('type') not in (None, '', 'all') and item['qtype'] != scope['type']:
-            continue
-        if scope.get('category') not in (None, '', 'all') and item['category'] != scope['category']:
-            continue
-        if scope.get('difficulty') not in (None, '', 'all') and item['difficulty'] != scope['difficulty']:
-            continue
-        ids.append(item['id'])
-    return ids
-
-
 def _progress(uid):
     """Saved sequential progress as ``[(scope dict, question_id), ...]`` oldest first."""
     rows = query('SELECT scope, question_id FROM sequential_progress WHERE user_id=? ORDER BY rowid', (uid,))
@@ -167,8 +150,11 @@ def _resume(uid, valid, progress):
         row = query('SELECT current_seq_qid FROM users WHERE id=?', (uid,), one=True)
         if row and row['current_seq_qid']:
             qid = row['current_seq_qid']  # progress saved before per-scope tracking
-    ids = _scope_ids(valid, scope)
-    _, clauses, params = extra_filters('sequential', uid, scope)
+    ids = [item['id'] for item in valid]
+    clauses, params = base_clauses(scope)
+    _, extra, args = extra_filters('sequential', uid, scope)
+    clauses.extend(extra)
+    params.extend(args)
     if clauses:
         allowed = {row['id'] for row in query('SELECT q.id FROM questions q WHERE ' + ' AND '.join(clauses), params)}
         ids = [item for item in ids if item in allowed]

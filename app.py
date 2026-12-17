@@ -78,23 +78,16 @@ def logout():
 
 
 def filters(scope='all'):
+    from library import base_clauses, extra_filters
     values = {key: request.values.get(key, '').strip() for key in ('search', 'type', 'category', 'difficulty')}
     values['search'] = values['search'] or request.values.get('query', '').strip()
-    clauses, params = [], []
-    if values['search']:
-        clauses.append('(q.stem LIKE ? OR q.id LIKE ?)')
-        params += ['%' + values['search'] + '%'] * 2
-    for key, column in [('type', 'qtype'), ('category', 'category'), ('difficulty', 'difficulty')]:
-        if values[key] and values[key] != 'all':
-            clauses.append(f'q.{column}=?')
-            params.append(values[key])
+    clauses, params = base_clauses(values)
     if scope == 'wrong':
         clauses.append('q.id IN (SELECT question_id FROM review_status WHERE user_id=? AND streak<2)')
         params.append(g.user['id'])
     elif scope == 'favorites':
         clauses.append('EXISTS (SELECT 1 FROM favorites h WHERE h.question_id=q.id AND h.user_id=?)')
         params.append(g.user['id'])
-    from library import extra_filters
     extra, conditions, arguments = extra_filters(scope, g.user['id'])
     values.update(extra)
     clauses.extend(conditions)

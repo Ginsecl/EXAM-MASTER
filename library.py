@@ -106,15 +106,20 @@ def _base_values():
     return values
 
 
-def _base_clauses():
-    """Base WHERE clauses/params (same semantics as app.filters) for chip counts."""
+def base_clauses(values):
+    """Shared by the library, filter counts, practice and saved progress."""
     clauses, params = [], []
-    values = _base_values()
     if values.get('search'):
-        clauses.append('(q.stem LIKE ? OR q.id LIKE ?)')
-        params.extend(['%' + values['search'] + '%'] * 2)
+        # Search option values, never the option labels or choice answer keys.
+        clauses.append('''(instr(lower(q.stem), lower(?)) OR instr(lower(q.id), lower(?))
+                         OR (q.qtype = '填空题' AND instr(lower(q.answer), lower(?)))
+                         OR (q.qtype IN ('单选题','多选题') AND EXISTS (
+                             SELECT 1 FROM json_each(q.options) AS opt
+                             WHERE instr(lower(opt.value), lower(?))
+                         )))''')
+        params.extend([values['search']] * 4)
     for key, column in (('type', 'qtype'), ('category', 'category'), ('difficulty', 'difficulty')):
-        if values.get(key):
+        if values.get(key) and values[key] != 'all':
             clauses.append(f'q.{column}=?')
             params.append(values[key])
     return clauses, params
@@ -241,10 +246,10 @@ def library_context(scope, uid, questions):
     wrong_quick = []
     favorite_tags, favorite_total, favorite_quick = [], 0, []
 
-    base_clauses, base_params = _base_clauses()
+    conditions, base_params = base_clauses(_base_values())
 
     if scope == 'wrong':
-        wrong_stats = _wrong_stats(uid, base_clauses, base_params)
+        wrong_stats = _wrong_stats(uid, conditions, base_params)
         wrong_meta = _wrong_meta(uid, questions)
         status = extra.get('status', '')
         freq = extra.get('freq', '')
@@ -260,7 +265,7 @@ def library_context(scope, uid, questions):
              'url': _url(endpoint, _without(active, 'freq') if freq == 'high' else dict(active, freq='high'))},
         ]
     elif scope == 'favorites':
-        favorite_tags, favorite_total = _favorite_data(uid, base_clauses, base_params)
+        favorite_tags, favorite_total = _favorite_data(uid, conditions, base_params)
         tag = extra.get('tag', '')
         base = _without(active, 'tag')
         favorite_quick = [{'label': '全部', 'count': favorite_total,

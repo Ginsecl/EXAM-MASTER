@@ -99,6 +99,30 @@ class WebTest(unittest.TestCase):
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(self.rows('SELECT id FROM questions WHERE id IN ("8","9")'), [])
 
+    def test_search_answers_and_all_option_text(self):
+        for term, stem in [('北', '文字填空'), ('判断', '判断示例'), ('一', '单选示例'),
+                           ('二', '单选示例'), ('乙', '多选示例'), ('丙', '多选示例'), ('4', '判断示例')]:
+            with self.subTest(term=term):
+                page = self.client.get('/questions', query_string={'search': term})
+                self.assertIn(stem, page.get_data(as_text=True))
+        for term in ('正确', '错误'):
+            page = self.client.get('/questions', query_string={'search': term})
+            self.assertNotIn('判断示例', page.get_data(as_text=True))
+        for term in ('A', 'ab', 'C', '%', '_'):
+            page = self.client.get('/questions', query_string={'search': term})
+            self.assertNotIn('多选示例', page.get_data(as_text=True))
+            self.assertNotIn('单选示例', page.get_data(as_text=True))
+
+    def test_answer_search_practice_and_lists(self):
+        self.client.post('/favorite/2', data={'tag': '复习'})
+        self.client.post('/question/2', data={'answer': 'C'})
+        for path in ('/favorites', '/wrong', '/questions/export'):
+            self.assertIn('多选示例', self.client.get(path + '?search=丙').get_data(as_text=True))
+        for mode in ('sequential', 'random'):
+            response = self.client.get('/practice/' + mode + '?search=丙&category=基础', follow_redirects=True)
+            self.assertIn('多选示例', response.get_data(as_text=True))
+        self.assertIn('继续顺序练习', self.client.get('/').get_data(as_text=True))
+
     def test_search_combines_filters_and_handles_out_of_range_page(self):
         response = self.client.get('/questions?search=示例&category=基础&type=多选题&page=999')
         self.assertEqual(response.status_code, 200)
