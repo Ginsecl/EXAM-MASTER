@@ -1728,25 +1728,25 @@ public class MultiCatch
 759,HTML表格的`<th>`标签用于定义表头单元格，默认会以加粗居中的样式显示内容。,,,,,,,,正确,无,判断题,JavaWeb-学习通,`<th>`是表格表头单元格标签，浏览器默认样式为加粗且水平居中，是表格基础样式的知识点，难度为易。
 760,HTML表格中，`<tr>`标签用于定义表格的单元格，`<td>`标签用于定义表格的行。,,,,,,,,错误,无,判断题,JavaWeb-学习通,HTML表格中，`<tr>`是行标签，`<td>`是单元格标签，该表述将两者功能混淆，属于表格基础结构题，难度为易。
 761,HTML表单的method属性常用值为'get'和'post'，其中'get'方法会将表单数据拼接在URL后提交。,,,,,,,,正确,无,判断题,JavaWeb-学习通,表单method属性的两种常用提交方式中，'get'方式的特点是数据附加在URL后，适合非敏感数据提交，是表单提交方式的基础知识点，难度为易。
-762,解决请求过程中的中文乱码问题，应该使用request对象的（ ）方法。,getContentType(),getCharacterEncoding(),setCharacterEncoding(),setContentType(),,,,C,无,单选题,JavaWeb-学习通,"POST 提交的中文乱码需在读取参数前调用 request.setCharacterEncoding(""UTF-8"") 设置请求体编码；getCharacterEncoding() 只是读取当前编码，getContentType() 取请求体的 MIME 类型，setContentType() 是 response 对象的方法，故选 C。"
-763,jsp:include动作元素与include指令的最根本的区别是（ ）,语法格式不同,包含的时间不同,包含的内容不同,包含的方式不同,,,,B,无,单选题,JavaWeb-学习通,include 指令是静态包含，在翻译（编译）阶段把被包含文件的内容合并进当前页面；jsp:include 是动态包含，在请求处理时才执行并包含结果。两者最根本的区别在于包含发生的时机不同（编译时 vs 运行时），故选 B。
+762,解决请求过程中的中文乱码问题，应该使用request对象的（ ）方法。,getContentType(),getCharacterEncoding(),setCharacterEncoding(),setContentType(),,,,C,无,单选题,JavaWeb-PTA,"POST 提交的中文乱码需在读取参数前调用 request.setCharacterEncoding(""UTF-8"") 设置请求体编码；getCharacterEncoding() 只是读取当前编码，getContentType() 取请求体的 MIME 类型，setContentType() 是 response 对象的方法，故选 C。"
+763,jsp:include动作元素与include指令的最根本的区别是（ ）,语法格式不同,包含的时间不同,包含的内容不同,包含的方式不同,,,,B,无,单选题,JavaWeb-PTA,include 指令是静态包含，在翻译（编译）阶段把被包含文件的内容合并进当前页面；jsp:include 是动态包含，在请求处理时才执行并包含结果。两者最根本的区别在于包含发生的时机不同（编译时 vs 运行时），故选 B。
 764,在JSP的内置对象中，用于向客户端输出内容的对象是下列哪一个？,out,response,session,request,,,,A,无,单选题,JavaWeb-学习通,out是JSP的输出内置对象，主要功能是向客户端的响应输出流中写入内容；request是请求对象，用于获取客户端的请求信息，session是会话对象，用于存储用户会话数据，response是响应对象，用于设置响应信息，因此正确答案为A。
-765,include指令的file属性的作用是（ ）。,标签库路径,插入文件的资源,错误页面,页面编码,,,,B,无,单选题,JavaWeb-学习通,"include 指令的语法为 <%@ include file=""相对路径"" %>，file 属性指定要静态包含进来的文件（插入文件的资源）。import 属于 page 指令，标签库路径是 taglib 的 uri，错误页面是 page 指令的 errorPage，页面编码是 pageEncoding，故选 B。"
+765,include指令的file属性的作用是（ ）。,标签库路径,插入文件的资源,错误页面,页面编码,,,,B,无,单选题,JavaWeb-PTA,"include 指令的语法为 <%@ include file=""相对路径"" %>，file 属性指定要静态包含进来的文件（插入文件的资源）。import 属于 page 指令，标签库路径是 taglib 的 uri，错误页面是 page 指令的 errorPage，页面编码是 pageEncoding，故选 B。"
 766,out对象的（ ）方法用于输出各种类型数据并换行。,println(),print(),newLine(),close(),,,,A,无,单选题,JavaWeb-学习通,out.println() 输出数据后自动换行；print() 只输出不换行；newLine() 仅输出换行符、不输出数据；close() 用于关闭输出流，故选 A。
-767,在JSP中，用于页面输出的内置对象是（ ）。,response,request,session,out,,,,D,无,单选题,JavaWeb-学习通,out 是 JSP 的内置输出对象（类型为 JspWriter），负责向客户端响应输出流写入内容。request 是请求对象，response 是响应对象，session 是会话对象，均不用于页面输出，故选 D。
-768,有关JSP文件的后缀名正确的是（ ）。,.java,.jsp,.servlet,.html,,,,B,无,单选题,JavaWeb-学习通,JSP 页面文件以 .jsp 为后缀，由容器翻译成 Servlet 后编译执行。.java 是 Java 源文件后缀，.html 是静态页面后缀，故选 B。
-769,有关JSP预编译描述正确的是（ ）。,只在服务器启动时编译,不需要编译,用户第一次访问时编译，之后直接执行编译好的代码,每次访问都重新编译,,,,C,无,单选题,JavaWeb-学习通,JSP 在第一次被访问时由容器翻译成 Servlet 源文件并编译成 class 文件，之后再访问直接执行已编译好的代码；若 JSP 源文件被修改，才会重新翻译编译，故选 C。
+767,在JSP中，用于页面输出的内置对象是（ ）。,response,request,session,out,,,,D,无,单选题,JavaWeb-PTA,out 是 JSP 的内置输出对象（类型为 JspWriter），负责向客户端响应输出流写入内容。request 是请求对象，response 是响应对象，session 是会话对象，均不用于页面输出，故选 D。
+768,有关JSP文件的后缀名正确的是（ ）。,.java,.jsp,.servlet,.html,,,,B,无,单选题,JavaWeb-PTA,JSP 页面文件以 .jsp 为后缀，由容器翻译成 Servlet 后编译执行。.java 是 Java 源文件后缀，.html 是静态页面后缀，故选 B。
+769,有关JSP预编译描述正确的是（ ）。,只在服务器启动时编译,不需要编译,用户第一次访问时编译，之后直接执行编译好的代码,每次访问都重新编译,,,,C,无,单选题,JavaWeb-PTA,JSP 在第一次被访问时由容器翻译成 Servlet 源文件并编译成 class 文件，之后再访问直接执行已编译好的代码；若 JSP 源文件被修改，才会重新翻译编译，故选 C。
 770,关于JSP动作元素的基本结构书写正确的是（ ）。,"<jsp:action_name attribute="""">","<jsp action_name attribute=""""></jsp>","<jsp action_name attribute=""""/>","<jsp:action_name attribute=""""></jsp:action_name>",,,,D,无,单选题,JavaWeb-学习通,"JSP 动作元素采用 XML 风格，格式为 <jsp:动作名 属性=""值"">...</jsp:动作名>（或自闭合 <jsp:动作名 属性=""值""/>）。前缀 jsp 后必须有冒号，标签必须闭合，A、B、C 均缺少冒号或未闭合，故选 D。"
-771,在page指令中，（ ）属性可以声明多次。,pageEncoding,language,import,contentType,,,,C,无,单选题,JavaWeb-学习通,page 指令中 import 属性可以出现多次（多个 import 会被累加），其余属性（pageEncoding、language、contentType 等）在同一 page 指令中只能出现一次，故选 C。
+771,在page指令中，（ ）属性可以声明多次。,pageEncoding,language,import,contentType,,,,C,无,单选题,JavaWeb-PTA,page 指令中 import 属性可以出现多次（多个 import 会被累加），其余属性（pageEncoding、language、contentType 等）在同一 page 指令中只能出现一次，故选 C。
 772,关于JSP动作元素jsp:forward的作用描述正确的是（ ）。,包含参数不同,重定向到其他页面,转发请求到其他资源,包含其他文件,,,,C,无,单选题,JavaWeb-学习通,jsp:forward 把当前请求在服务器内部转发给另一个 JSP、HTML 或 Servlet 资源（地址栏不变），等价于 RequestDispatcher.forward()。重定向是 response.sendRedirect()，故选 C。
-773,关于JSP的全称正确的是（ ）。,JavaScript Pages,Java System Program,Java Service Provider,Java Server Pages,,,,D,无,单选题,JavaWeb-学习通,JSP 全称为 Java Server Pages（Java 服务器页面），是 Sun 公司推出的动态网页技术标准，故选 D。
+773,关于JSP的全称正确的是（ ）。,JavaScript Pages,Java System Program,Java Service Provider,Java Server Pages,,,,D,无,单选题,JavaWeb-PTA,JSP 全称为 Java Server Pages（Java 服务器页面），是 Sun 公司推出的动态网页技术标准，故选 D。
 774,在JSP技术中，用于定义页面的全局属性、脚本语言及错误页面等信息的指令元素是下列哪一项？,page指令,taglib指令,forward指令,include指令,,,,A,无,单选题,JavaWeb-学习通,page指令是JSP的核心指令之一，主要用于定义整个JSP页面的全局属性，如脚本语言、字符编码、错误页面等；include指令用于静态包含文件，taglib指令用于引入自定义标签库，forward属于JSP动作元素，用于页面跳转，因此正确答案为A。
-775,request对象的（ ）方法用于获取单一表单控件的值。,getParameter(),getRemoteAddr(),getServerName(),getParameterValues(),,,,A,无,单选题,JavaWeb-学习通,request.getParameter(String name) 用于获取单个请求参数（单个表单控件）的值；getParameterValues() 返回同名参数的多个值（数组）；getRemoteAddr() 获取客户端 IP，getServerName() 获取服务器名，故选 A。
+775,request对象的（ ）方法用于获取单一表单控件的值。,getParameter(),getRemoteAddr(),getServerName(),getParameterValues(),,,,A,无,单选题,JavaWeb-PTA,request.getParameter(String name) 用于获取单个请求参数（单个表单控件）的值；getParameterValues() 返回同名参数的多个值（数组）；getRemoteAddr() 获取客户端 IP，getServerName() 获取服务器名，故选 A。
 776,JSP动作元素中，用于将请求从一个JSP页面转发到另一个资源（可以是JSP、HTML或Servlet）的动作是？,jsp:forward,jsp:setProperty,jsp:useBean,jsp:include,,,,A,无,单选题,JavaWeb-学习通,jsp:forward动作的作用是将当前请求转发到指定的资源，实现页面的跳转；jsp:include用于动态包含其他资源，jsp:useBean用于实例化JavaBean组件，jsp:setProperty用于设置JavaBean的属性值，因此正确答案为A。
-777,Tomcat默认的端口号是（ ）。,8080,80,21,3306,,,,A,无,单选题,JavaWeb-学习通,Tomcat 默认监听 8080 端口；80 是 HTTP 协议的默认端口，21 是 FTP，3306 是 MySQL 的默认端口，故选 A。
+777,Tomcat默认的端口号是（ ）。,8080,80,21,3306,,,,A,无,单选题,JavaWeb-PTA,Tomcat 默认监听 8080 端口；80 是 HTTP 协议的默认端口，21 是 FTP，3306 是 MySQL 的默认端口，故选 A。
 778,以下哪个不是JSP的特征?‌,跨平台,自动优化,预编译,业务代码相分离,,,,B,无,单选题,JavaWeb-学习通,JSP 的主要特征有：跨平台（一次编写、到处运行）、预编译（先翻译成 Servlet 再编译执行）、业务代码与页面相分离（配合 JavaBean）等。自动优化不是 JSP 的特征，故选 B。
 779,在JSP的内置对象中，用于获取客户端发送的请求参数、请求头信息等数据的对象是？,pageContext,request,application,config,,,,B,无,单选题,JavaWeb-学习通,request是JSP的请求内置对象，能够获取客户端提交的请求参数、请求头、请求方法等信息；application是应用上下文对象，用于获取应用级的全局配置，pageContext是页面上下文对象，用于管理当前页面的各种对象，config是Servlet配置对象，用于获取Servlet的初始参数，因此正确答案为B。
-780,JSP指令的基本语法结构书写正确的是（ ）。,"<% directive attribute=""value"" %>","<%= directive attribute=""value"" %>","<%@ directive attribute=""value"" %>","<%! directive attribute=""value"" %>",,,,C,无,单选题,JavaWeb-学习通,"JSP 指令的语法是 <%@ 指令名 属性=""值"" %>。其中 <% ... %> 是脚本片段（Scriptlet），<%= ... %> 是表达式，<%! ... %> 是声明，<%@ ... %> 才是指令，故选 C。"
+780,JSP指令的基本语法结构书写正确的是（ ）。,"<% directive attribute=""value"" %>","<%= directive attribute=""value"" %>","<%@ directive attribute=""value"" %>","<%! directive attribute=""value"" %>",,,,C,无,单选题,JavaWeb-PTA,"JSP 指令的语法是 <%@ 指令名 属性=""值"" %>。其中 <% ... %> 是脚本片段（Scriptlet），<%= ... %> 是表达式，<%! ... %> 是声明，<%@ ... %> 才是指令，故选 C。"
 781,以下（ ）不是JSP的脚本元素?‌,JSP表达式,JSP指令,JSP Scriptlet,JSP声明语句,,,,B,无,单选题,JavaWeb-学习通,JSP 的脚本元素包括脚本片段 Scriptlet（<% %>）、表达式（<%= %>）和声明（<%! %>）；JSP 指令（<%@ %>）属于指令元素，不属于脚本元素，故选 B。
 782,下列属于JSP内置对象的有哪些？,session对象,jsp:forward动作标记,request对象,out对象,pageContext对象,,,ACDE,无,多选题,JavaWeb-学习通,JSP内置对象是Web容器为JSP页面提供的可直接使用的对象，常见的有out、request、response、session、application、pageContext、config、page、exception；jsp:forward属于JSP动作元素，不属于内置对象，因此本题正确选项为A、C、D、E。
 783,out内置对象的常用方法包括哪些？,println(),newLine(),close(),print(),flush(),,,ABCDE,无,多选题,JavaWeb-学习通,out内置对象用于向客户端输出内容，常用方法有print()、println()、flush()、close()、newLine()等，因此本题正确选项为A、B、C、D、E。
@@ -2077,11 +2077,9 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1090,在Web编程技术中，配置Servlet过滤器的核心元素是（   ）,<servlet>,<filter>,<listener>,<context-param>,,,,B,无,单选题,JavaWeb-PTA,配置过滤器使用 <filter> 元素（<servlet> 配 Servlet，<listener> 配监听器，<context-param> 配全局参数）。
 1091,Statement 接口的 executeQuery(String sql) 方法返回的对象类型是（　）。,ResultSet,int,boolean,Statement,,,,A,无,单选题,JavaWeb-PTA,executeQuery() 返回 ResultSet 结果集。
 1092,在JSP与JavaBean的交互中，下列属于JSP动作标签（JSP Standard Action）中用于为值JavaBean中的属性赋值的是（   ）。,<jsp:useBean>,<jsp:setProperty>,<jsp:include>,<jsp:getProperty>,,,,B,无,单选题,JavaWeb-PTA,<jsp:setProperty> 用于为 JavaBean 的属性赋值。
-1093,jsp:include动作元素与include指令的最根本的区别是（ ）,语法格式不同,包含的时间不同,包含的内容不同,包含的方式不同,,,,B,无,单选题,JavaWeb-PTA,include 指令是编译时静态包含，jsp:include 是请求时动态包含，根本区别在于包含的时机。
 1094,在HTML中，用于定义段落的标签是(  )。,<br>,<p>,<hr>,<h1>,,,,B,无,单选题,JavaWeb-PTA,<p> 定义段落（<br> 换行，<hr> 水平线，<h1> 标题）。
 1095,HTML中，用来设置超链接跳转目标地址的属性是(  )。,src,href,alt,target,,,,B,无,单选题,JavaWeb-PTA,href 属性指定超链接的跳转地址。
 1096,在Web编程技术中，Servlet过滤器的核心方法不包括（    ）。,init(),doFilter(),destroy(),service(),,,,D,无,单选题,JavaWeb-PTA,过滤器的核心方法只有 init()、doFilter()、destroy()，service() 属于 Servlet。
-1097,解决请求过程中的中文乱码问题，应该使用request对象的（ ）方法。,setCharacterEncoding(),getCharacterEncoding(),setContentType(),getContentType(),,,,A,无,单选题,JavaWeb-PTA,request.setCharacterEncoding() 设置请求编码，用于解决中文乱码。
 1098,在Servlet过滤器中，实现请求和响应的链式处理依赖的类是（   ）。,Filter,FilterChain,FilterConfig,ServletContext,,,,B,无,单选题,JavaWeb-PTA,FilterChain 用于把请求/响应链式传递给下一个过滤器或目标资源。
 1099,在Web编程技术中，配置Servlet过滤器映射时，用于指定拦截路径的元素是（   ）。,<filter-name>,<url-pattern>,<listener-class>,<param-value>,,,,B,无,单选题,JavaWeb-PTA,<url-pattern> 指定过滤器拦截的路径。
 1100,在JSP技术中，用于定义页面的全局属性、配置信息及页面间共享数据的指令元素是(  )。,page指令,include指令,taglib指令,forward指令,,,,A,无,单选题,JavaWeb-PTA,page 指令用于定义页面的全局属性与配置。
@@ -2089,10 +2087,8 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1102,Statement 接口的 executeUpdate(String sql) 方法返回的 int 值表示（　）。,查询结果的列数,SQL 语句的行号,数据库连接的状态码,数据库中受影响的记录总数,,,,D,无,单选题,JavaWeb-PTA,executeUpdate() 返回受影响的记录行数。
 1103,在JSTL的核心标签中，<c:set>标签的scope属性用于指定什么范围（  ）。,属性的存储范围,标签的作用范围,请求的作用范围,页面的生命周期范围,,,,A,无,单选题,JavaWeb-PTA,scope 属性指定属性保存的范围（page/request/session/application）。
 1104,下列选项，可用于存储结果集的对象是（  ）。,ResultSet,Connection,Statement,PreparedStatement,,,,A,无,单选题,JavaWeb-PTA,ResultSet 用于存放查询结果集。
-1105,关于JSP的全称正确的是（  ）。,Java Service Provider,Java Server Pages,JavaScript Pages,Java System Program,,,,B,无,单选题,JavaWeb-PTA,JSP 的全称是 Java Server Pages。
 1106,ResultSet 结果集指针默认指向的位置是（　）。,第一条记录,最后一条记录,第一条记录的前面,最后一条记录的后面,,,,C,无,单选题,JavaWeb-PTA,结果集指针默认位于第一条记录之前。
 1107,JSP动作元素中，用于将请求转发到另一个页面或资源，且不会改变浏览器地址栏URL的是（  ）。,jsp:include,jsp:forward,jsp:param,jsp:useBean,,,,B,无,单选题,JavaWeb-PTA,jsp:forward 在服务器端转发，地址栏 URL 不变。
-1108,在JSP中，用于页面输出的内置对象是（  ）。,request,response,out,session,,,,C,无,单选题,JavaWeb-PTA,out 是 JSP 的输出内置对象。
 1109,HTML表格中，合并横向单元格的属性是(  )。,rowspan,colspan,cellspacing,cellpadding,,,,B,无,单选题,JavaWeb-PTA,colspan 用于合并横向单元格（rowspan 合并纵向）。
 1110,在Web编程技术的DBUtils工具中，关闭数据库连接资源的正确方式是（   ）。,手动关闭Connection、Statement和ResultSet,使用DBUtils的close()方法统一关闭资源,直接退出应用即可自动释放,仅关闭Connection即可,,,,B,无,单选题,JavaWeb-PTA,DBUtils 提供 close() 统一关闭 Connection、Statement、ResultSet 等资源。
 1111,在HTML表格中，用于合并单元格的属性是(  )。,class,colspan/rowspan,style,id,,,,B,无,单选题,JavaWeb-PTA,合并单元格用 colspan（横向）/rowspan（纵向）。
@@ -2116,7 +2112,6 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1129,以下（  ）场景下，数据库连接池的“最大等待时间”参数会生效（   ）。,应用需要的连接数超过最大连接数，等待可用连接的时间,连接在空闲状态下的等待时间,SQL语句执行的最长等待时间,数据库连接创建的最长时间,,,,A,无,单选题,JavaWeb-PTA,所需连接超过最大连接数时，等待可用连接的时间由最大等待时间决定。
 1130,在Java Web应用中，若使用JDBC进行数据库操作，处理资源关闭的正确顺序是（  ）。,Connection -> Statement -> ResultSet,ResultSet -> Statement -> Connection,Statement -> ResultSet -> Connection,Connection -> ResultSet -> Statement,,,,B,无,单选题,JavaWeb-PTA,资源关闭顺序应为 ResultSet → Statement → Connection。
 1131,DBUtils工具中，ScalarHandler的主要作用是（   ）。,将结果集映射为单个对象,将结果集映射为单个值（如统计结果）,将结果集映射为对象数组,将结果集映射为List集合,,,,B,无,单选题,JavaWeb-PTA,ScalarHandler 将结果集映射为单个值（如 count 统计结果）。
-1132,有关JSP文件的后缀名正确的是（  ）。,.java,.html,.jsp,.servlet,,,,C,无,单选题,JavaWeb-PTA,JSP 文件的后缀名是 .jsp。
 1133,在JavaBean技术中，关于JavaBean作用域（scope）的描述，下列说法错误的是（  ）。,page作用域的JavaBean仅能在当前JSP页面中访问，页面跳转后失效,request作用域的JavaBean仅能在同一个HTTP请求的多个页面间共享,session作用域的JavaBean在整个用户会话期间有效，不同用户共享同一个实例,application作用域的JavaBean在Web应用启动后全程有效，所有用户共享同一个实例,,,,C,无,单选题,JavaWeb-PTA,错误说法：session 作用域每个用户各自一份，不同用户不共享同一实例。
 1134,在HTML表格标签中，用于定义表格行的标签是(  )。,<table>,<tr>,<td>,<th>,,,,B,无,单选题,JavaWeb-PTA,<tr> 定义表格行。
 1135,在Web编程技术中，Servlet过滤器的doFilter()方法的参数不包括以下（   ）。,ServletRequest,ServletResponse,FilterChain,ServletConfig,,,,D,无,单选题,JavaWeb-PTA,doFilter() 的三个参数是 ServletRequest、ServletResponse、FilterChain，不含 ServletConfig。
@@ -2124,7 +2119,6 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1137,在JDBC操作数据库的流程中，用于执行预编译SQL语句、防止SQL注入的对象是（  ）。,Statement,PreparedStatement,CallableStatement,ResultSet,,,,B,无,单选题,JavaWeb-PTA,PreparedStatement 预编译 SQL，可防止 SQL 注入。
 1138,下列关于JDBC中PreparedStatement与Statement的区别，说法正确的是（  ）。,PreparedStatement可以防止SQL注入，Statement无法防止,Statement支持预编译SQL语句，PreparedStatement不支持,PreparedStatement每次执行相同SQL语句都需要重新编译，效率更低,Statement是预编译的，更适合批量执行SQL,,,,A,无,单选题,JavaWeb-PTA,PreparedStatement 使用 ? 占位符并预编译，可防止 SQL 注入；Statement 拼接 SQL 存在注入风险。
 1139,在Web应用开发中，使用JavaBean实现数据封装时，下列关于JavaBean属性的说法错误的是（   ）,JavaBean的属性可以是基本数据类型，也可以是引用数据类型,JavaBean的属性名必须与对应的get/set方法名中的Xxx部分完全一致,如果JavaBean仅提供get方法，则该属性为只读属性,JavaBean的属性必须对应一个public类型的成员变量,,,,D,无,单选题,JavaWeb-PTA,错误说法：JavaBean 属性通过 getter/setter 访问，不要求对应 public 成员变量（通常为 private）。
-1140,include指令的file属性的作用是（ ）。,页面编码,错误页面,插入文件的资源,标签库路径,,,,C,无,单选题,JavaWeb-PTA,include 指令的 file 属性指定被包含的文件。
 1141,JSTL核心标签库中，用于将一个字符串按照指定的分隔符拆分成数组的标签是（  ）。,<c:forTokens>,<c:split>,<c:forEach>,<c:import>,,,,A,无,单选题,JavaWeb-PTA,<c:forTokens> 按指定分隔符将字符串拆分为数组。
 1142,JSP技术的运行过程中，JSP文件最终会被容器转换为（  ）文件后执行。,HTML文件,Servlet文件（Java类）,CSS文件,JavaScript文件,,,,B,无,单选题,JavaWeb-PTA,JSP 文件最终被容器翻译成 Servlet（Java 类）后编译执行。
 1143,HTML表单中，用于创建重置按钮的input标签类型是(  )。,submit,button,reset,radio,,,,C,无,单选题,JavaWeb-PTA,"type=""reset"" 创建重置按钮。"
@@ -2176,7 +2170,6 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1189,要创建一个 PreparedStatement 对象来发送参数化的 SQL 语句，应调用 Connection 接口的（　）方法。,createStatement(),prepareStatement(String sql),prepareCall(String sql),createPreparedStatement(),,,,B,无,单选题,JavaWeb-PTA,prepareStatement(String sql) 创建 PreparedStatement 对象。
 1190,下列Servlet监听器中，用于统计在线用户数量的是（    ）。,ServletContextAttributeListener,HttpSessionBindingListener,HttpSessionListener,ServletRequestAttributeListener,,,,C,无,单选题,JavaWeb-PTA,HttpSessionListener 可用于统计在线用户数量。
 1191,数据库连接池的“空闲连接超时时间”参数的作用是（   ）。,设置连接在空闲状态下的最大存活时间，超时后释放,限制连接的最大使用次数,设置连接的最小存活数量,控制连接的创建速度,,,,A,无,单选题,JavaWeb-PTA,空闲连接超时时间指空闲连接的最大存活时间，超时后释放。
-1192,在page指令中，（ ）属性可以声明多次。,language,import,contentType,pageEncoding,,,,B,无,单选题,JavaWeb-PTA,page 指令中 import 属性可以声明多次。
 1193,以下关于数据库连接池的“最小空闲连接数”参数的描述，正确的是（   ）。,连接池中始终保持的最少空闲连接数量，避免频繁创建连接,连接池允许的最大空闲连接数量,连接池中可同时使用的最大连接数量,连接池的连接超时时间阈值,,,,A,无,单选题,JavaWeb-PTA,最小空闲连接数是连接池中始终保持的最少空闲连接数量。
 1194,在Web应用的数据库事务管理中，JDBC的事务默认提交方式是（  ）。,自动提交，每执行一条SQL语句就自动提交事务,手动提交，需要调用commit()方法才会提交事务,根据SQL语句类型自动判断提交方式,不支持事务，需依赖外部框架管理,,,,A,无,单选题,JavaWeb-PTA,JDBC 默认自动提交，每执行一条 SQL 就提交事务。
 1195,下列input类型中，用于创建提交按钮的是(  )。,"type=""reset""","type=""button""","type=""submit""","type=""file""",,,,C,无,单选题,JavaWeb-PTA,"type=""submit"" 创建提交按钮。"
@@ -2184,7 +2177,6 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1197,在Web编程技术中，数据库连接池的核心作用是（   ）。,直接处理用户的HTTP请求,管理数据库连接的创建、复用与释放,负责前端页面的渲染逻辑,编译后端的Java代码文件,,,,B,无,单选题,JavaWeb-PTA,连接池的核心作用是管理数据库连接的创建、复用与释放。
 1198,执行 SELECT 语句后关闭对象，正确的顺序是（　）。,Connection → PreparedStatement → ResultSet,ResultSet → PreparedStatement → Connection,PreparedStatement → ResultSet → Connection,ResultSet → Connection → PreparedStatement,,,,B,无,单选题,JavaWeb-PTA,关闭顺序应为 ResultSet → PreparedStatement → Connection。
 1199,"在JSTL的核心标签库中，\<c:forEach>标签的""items""属性和""var""属性分别用于（  ）。","""items""属性指定要遍历的集合对象，""var""属性指定代表当前遍历元素的变量名","""items""属性指定遍历的起始索引，""var""属性指定遍历的步长","""items""属性指定条件判断的表达式，""var""属性指定判断的结果变量","""items""属性指定要设置的属性名称，""var""属性指定属性的值",,,,A,无,单选题,JavaWeb-PTA,items 指定要遍历的集合，var 指定代表当前元素的变量名。
-1200,JSP指令的基本语法结构书写正确的是（ ）。,"<% directive attribute=""value"" %>","<%@ directive attribute=""value"" %>","<%= directive attribute=""value"" %>","<%! directive attribute=""value"" %>",,,,B,无,单选题,JavaWeb-PTA,"JSP 指令的语法为 <%@ directive attribute=""value"" %>。"
 1201,下列关于Servlet的说法，错误的是（  ）。,Servlet是运行在客户端浏览器中的Java程序,Servlet可以接收并响应来自Web客户端的请求,Servlet本质上是一个符合特定规范的Java类,Servlet运行需要依托支持Servlet规范的Web容器（如Tomcat）,,,,A,无,单选题,JavaWeb-PTA,错误说法：Servlet 运行在服务器端容器中，不是客户端浏览器。
 1202,下列关于EL表达式运算符的描述，正确的是（   ）。,"使用""==""判断相等时，仅支持基本数据类型的比较，不支持对象的比较","使用""&&""表示逻辑或运算，""||""表示逻辑与运算","使用""empty""运算符可判断集合是否为null或空集合、字符串是否为空串","算术运算符""+""可用于字符串的拼接，例如""12""+""34""的结果为""1234""",,,,C,无,单选题,JavaWeb-PTA,empty 可判断集合是否为 null 或空集合、字符串是否为空串。
 1203,在JSP页面中，使用动作标签获取JavaBean实例时，若指定的id值与页面中已存在的JavaBean实例id重复，会出现什么情况（  ）。,自动覆盖原有实例，使用新实例,抛出编译期异常，无法正常运行,返回原有实例，不会创建新实例,使用默认值创建新实例,,,,C,无,单选题,JavaWeb-PTA,id 重复时返回页面中已存在的实例，不会新建。
@@ -2193,7 +2185,6 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1206,"DriverManager 类的 getConnection(String url, String user, String pwd) 方法返回的对象类型是（　）。",Statement,ResultSet,PreparedStatement,Connection,,,,D,无,单选题,JavaWeb-PTA,getConnection() 返回 Connection 对象。
 1207,下列关于out内置对象与request内置对象的功能差异，描述错误的是（  ）。,out对象负责向客户端发送响应内容，request对象负责接收客户端请求,out对象的缓冲区大小可通过配置修改，request对象的参数获取方法支持中文乱码处理,out对象可用于存储跨页面的用户会话数据，request对象仅用于处理单次请求,out对象的clearBuffer()方法可清空未输出的缓冲区内容，request对象的getMethod()方法可获取请求方式,,,,C,无,单选题,JavaWeb-PTA,错误说法：out 不能存储跨页面会话数据（那是 session 的作用）。
 1208,PreparedStatement 与 Statement 的关系是（　）。,PreparedStatement 是 Statement 的父接口,两者彼此独立，没有继承关系,PreparedStatement 是 Statement 的子接口,PreparedStatement 是 DriverManager 的子接口,,,,C,无,单选题,JavaWeb-PTA,PreparedStatement 是 Statement 的子接口。
-1209,有关JSP预编译描述正确的是（  ）。,每次访问都重新编译,用户第一次访问时编译，之后直接执行编译好的代码,只在服务器启动时编译,不需要编译,,,,B,无,单选题,JavaWeb-PTA,JSP 第一次访问时编译，之后直接执行编译好的代码。
 1210,在Servlet技术基础中，以下关于Servlet生命周期的描述，正确的是（  ）。,Servlet实例被创建后，立即执行service()方法完成初始化,当Servlet容器关闭时，会调用Servlet的destroy()方法释放资源,每次请求到达时，容器都会创建一个新的Servlet实例处理请求,Servlet的init()方法可以被多次调用以处理多线程请求,,,,B,无,单选题,JavaWeb-PTA,容器关闭时调用 destroy() 释放 Servlet 资源。
 1211,HTML表单中，用于创建文件上传框的input标签类型是(  )。,text,file,password,hidden,,,,B,无,单选题,JavaWeb-PTA,"type=""file"" 创建文件上传框。"
 1212,在Servlet技术中，用于处理客户端HTTP请求并生成响应的核心接口是（  ）。,ServletConfig,ServletContext,Servlet,ServletRequest,,,,C,无,单选题,JavaWeb-PTA,Servlet 接口是处理 HTTP 请求并生成响应的核心接口。
@@ -2202,11 +2193,9 @@ DBUtils是用于操作数据库的重量级框架。",,,,,,,,错误,无,判断�
 1215,ResultSet 接口中，用于判断指针是否位于结果集第一行之前的方法是（　）。,isBeforeFirst(),isFirst(),isAfterLast(),beforeFirst(),,,,A,无,单选题,JavaWeb-PTA,isBeforeFirst() 判断游标是否位于第一行之前。
 1216,下列标签中，不属于HTML表单相关标签的是(  )。,<form>,<input>,<select>,<table>,,,,D,无,单选题,JavaWeb-PTA,<table> 不是 HTML 表单相关标签。
 1217,以下关于Servlet的doGet()和doPost()方法的区别，描述正确的是（  ）。,doGet()用于处理POST请求，doPost()用于处理GET请求,doGet()的请求参数在请求体中，doPost()的请求参数在URL后,doGet()请求会被浏览器缓存，doPost()请求默认不会被缓存,doGet()支持的参数长度无限制，doPost()有长度限制,,,,C,无,单选题,JavaWeb-PTA,doGet() 请求会被浏览器缓存，doPost() 默认不会被缓存。
-1218,Tomcat默认的端口号是（  ）。,80,8080,3306,21,,,,B,无,单选题,JavaWeb-PTA,Tomcat 默认端口是 8080。
 1219,"在EL表达式中，用于获取请求参数中名为""username""的值的正确写法是（   ）。",${param.username},${param.username.value},${requestScope.username},${header.username},,,,A,无,单选题,JavaWeb-PTA,${param.username} 获取请求参数 username 的值。
 1220,在DBUtils中，使用QueryRunner的update()方法无法执行（   ）。,INSERT语句,SELECT语句,UPDATE语句,DELETE语句,,,,B,无,单选题,JavaWeb-PTA,QueryRunner.update() 用于执行增删改，不能执行 SELECT。
 1221,"下列EL表达式中，用于获取会话范围内名为""user""的属性值的是（  ）。",${user},${pageScope.user},${sessionScope.user},${applicationScope.user},,,,C,无,单选题,JavaWeb-PTA,${sessionScope.user} 获取会话范围内的 user 属性。
-1222,request对象的（  ）方法用于获取单一表单控件的值。,getServerName(),getRemoteAddr(),getParameter(),getParameterValues(),,,,C,无,单选题,JavaWeb-PTA,getParameter() 获取单一表单控件的值。
 1223,下面 Statement 接口的方法中，用于执行各种 SQL 语句的是（  ）。,executeUpdate(String sql),executeQuery (String sql),execute(String sql),executeDelete(String sql),,,,C,无,单选题,JavaWeb-PTA,execute(String sql) 可执行各种 SQL 语句。
 1224,在web.xml中配置Servlet过滤器的顺序，会影响（   ）的执行。,过滤器的初始化参数加载顺序,过滤器对请求拦截的先后顺序,Servlet容器启动的顺序,Servlet的实例化顺序,,,,B,无,单选题,JavaWeb-PTA,过滤器的执行顺序由 filter-mapping 在 web.xml 中的配置顺序决定。
 1225,"以下代码旨在实现一个 HttpSession 监听器，用于统计网站当前的在线用户数量。当有新的会话创建时，调用计数器增加方法；当会话销毁时，调用计数器减少方法。请根据上下文逻辑和 Java Servlet 规范，在横线处填入正确的代码。
