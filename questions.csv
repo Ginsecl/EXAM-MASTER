@@ -1728,26 +1728,26 @@ public class MultiCatch
 759,HTML表格的`<th>`标签用于定义表头单元格，默认会以加粗居中的样式显示内容。,,,,,,,,正确,无,判断题,JavaWeb,`<th>`是表格表头单元格标签，浏览器默认样式为加粗且水平居中，是表格基础样式的知识点，难度为易。
 760,HTML表格中，`<tr>`标签用于定义表格的单元格，`<td>`标签用于定义表格的行。,,,,,,,,错误,无,判断题,JavaWeb,HTML表格中，`<tr>`是行标签，`<td>`是单元格标签，该表述将两者功能混淆，属于表格基础结构题，难度为易。
 761,HTML表单的method属性常用值为'get'和'post'，其中'get'方法会将表单数据拼接在URL后提交。,,,,,,,,正确,无,判断题,JavaWeb,表单method属性的两种常用提交方式中，'get'方式的特点是数据附加在URL后，适合非敏感数据提交，是表单提交方式的基础知识点，难度为易。
-762,解决请求过程中的中文乱码问题，应该使用request对象的（ ）方法。,getContentType(),getCharacterEncoding(),setCharacterEncoding(),setContentType(),,,,C,无,单选题,JavaWeb,
-763,jsp:include动作元素与include指令的最根本的区别是（ ）,语法格式不同,包含的时间不同,包含的内容不同,包含的方式不同,,,,B,无,单选题,JavaWeb,
+762,解决请求过程中的中文乱码问题，应该使用request对象的（ ）方法。,getContentType(),getCharacterEncoding(),setCharacterEncoding(),setContentType(),,,,C,无,单选题,JavaWeb,"POST 提交的中文乱码需在读取参数前调用 request.setCharacterEncoding(""UTF-8"") 设置请求体编码；getCharacterEncoding() 只是读取当前编码，getContentType() 取请求体的 MIME 类型，setContentType() 是 response 对象的方法，故选 C。"
+763,jsp:include动作元素与include指令的最根本的区别是（ ）,语法格式不同,包含的时间不同,包含的内容不同,包含的方式不同,,,,B,无,单选题,JavaWeb,include 指令是静态包含，在翻译（编译）阶段把被包含文件的内容合并进当前页面；jsp:include 是动态包含，在请求处理时才执行并包含结果。两者最根本的区别在于包含发生的时机不同（编译时 vs 运行时），故选 B。
 764,在JSP的内置对象中，用于向客户端输出内容的对象是下列哪一个？,out,response,session,request,,,,A,无,单选题,JavaWeb,out是JSP的输出内置对象，主要功能是向客户端的响应输出流中写入内容；request是请求对象，用于获取客户端的请求信息，session是会话对象，用于存储用户会话数据，response是响应对象，用于设置响应信息，因此正确答案为A。
-765,include指令的file属性的作用是（ ）。,标签库路径,插入文件的资源,错误页面,页面编码,,,,B,无,单选题,JavaWeb,
-766,out对象的（ ）方法用于输出各种类型数据并换行。,println(),print(),newLine(),close(),,,,A,无,单选题,JavaWeb,
-767,在JSP中，用于页面输出的内置对象是（ ）。,response,request,session,out,,,,D,无,单选题,JavaWeb,
-768,有关JSP文件的后缀名正确的是（ ）。,.java,.jsp,.servlet,.html,,,,B,无,单选题,JavaWeb,
-769,有关JSP预编译描述正确的是（ ）。,只在服务器启动时编译,不需要编译,用户第一次访问时编译，之后直接执行编译好的代码,每次访问都重新编译,,,,C,无,单选题,JavaWeb,
-770,关于JSP动作元素的基本结构书写正确的是（ ）。,"<jsp:action_name attribute="""">","<jsp action_name attribute=""""></jsp>","<jsp action_name attribute=""""/>","<jsp:action_name attribute=""""></jsp:action_name>",,,,D,无,单选题,JavaWeb,
-771,在page指令中，（ ）属性可以声明多次。,pageEncoding,language,import,contentType,,,,C,无,单选题,JavaWeb,
-772,关于JSP动作元素jsp:forward的作用描述正确的是（ ）。,包含参数不同,重定向到其他页面,转发请求到其他资源,包含其他文件,,,,C,无,单选题,JavaWeb,
-773,关于JSP的全称正确的是（ ）。,JavaScript Pages,Java System Program,Java Service Provider,Java Server Pages,,,,D,无,单选题,JavaWeb,
+765,include指令的file属性的作用是（ ）。,标签库路径,插入文件的资源,错误页面,页面编码,,,,B,无,单选题,JavaWeb,"include 指令的语法为 <%@ include file=""相对路径"" %>，file 属性指定要静态包含进来的文件（插入文件的资源）。import 属于 page 指令，标签库路径是 taglib 的 uri，错误页面是 page 指令的 errorPage，页面编码是 pageEncoding，故选 B。"
+766,out对象的（ ）方法用于输出各种类型数据并换行。,println(),print(),newLine(),close(),,,,A,无,单选题,JavaWeb,out.println() 输出数据后自动换行；print() 只输出不换行；newLine() 仅输出换行符、不输出数据；close() 用于关闭输出流，故选 A。
+767,在JSP中，用于页面输出的内置对象是（ ）。,response,request,session,out,,,,D,无,单选题,JavaWeb,out 是 JSP 的内置输出对象（类型为 JspWriter），负责向客户端响应输出流写入内容。request 是请求对象，response 是响应对象，session 是会话对象，均不用于页面输出，故选 D。
+768,有关JSP文件的后缀名正确的是（ ）。,.java,.jsp,.servlet,.html,,,,B,无,单选题,JavaWeb,JSP 页面文件以 .jsp 为后缀，由容器翻译成 Servlet 后编译执行。.java 是 Java 源文件后缀，.html 是静态页面后缀，故选 B。
+769,有关JSP预编译描述正确的是（ ）。,只在服务器启动时编译,不需要编译,用户第一次访问时编译，之后直接执行编译好的代码,每次访问都重新编译,,,,C,无,单选题,JavaWeb,JSP 在第一次被访问时由容器翻译成 Servlet 源文件并编译成 class 文件，之后再访问直接执行已编译好的代码；若 JSP 源文件被修改，才会重新翻译编译，故选 C。
+770,关于JSP动作元素的基本结构书写正确的是（ ）。,"<jsp:action_name attribute="""">","<jsp action_name attribute=""""></jsp>","<jsp action_name attribute=""""/>","<jsp:action_name attribute=""""></jsp:action_name>",,,,D,无,单选题,JavaWeb,"JSP 动作元素采用 XML 风格，格式为 <jsp:动作名 属性=""值"">...</jsp:动作名>（或自闭合 <jsp:动作名 属性=""值""/>）。前缀 jsp 后必须有冒号，标签必须闭合，A、B、C 均缺少冒号或未闭合，故选 D。"
+771,在page指令中，（ ）属性可以声明多次。,pageEncoding,language,import,contentType,,,,C,无,单选题,JavaWeb,page 指令中 import 属性可以出现多次（多个 import 会被累加），其余属性（pageEncoding、language、contentType 等）在同一 page 指令中只能出现一次，故选 C。
+772,关于JSP动作元素jsp:forward的作用描述正确的是（ ）。,包含参数不同,重定向到其他页面,转发请求到其他资源,包含其他文件,,,,C,无,单选题,JavaWeb,jsp:forward 把当前请求在服务器内部转发给另一个 JSP、HTML 或 Servlet 资源（地址栏不变），等价于 RequestDispatcher.forward()。重定向是 response.sendRedirect()，故选 C。
+773,关于JSP的全称正确的是（ ）。,JavaScript Pages,Java System Program,Java Service Provider,Java Server Pages,,,,D,无,单选题,JavaWeb,JSP 全称为 Java Server Pages（Java 服务器页面），是 Sun 公司推出的动态网页技术标准，故选 D。
 774,在JSP技术中，用于定义页面的全局属性、脚本语言及错误页面等信息的指令元素是下列哪一项？,page指令,taglib指令,forward指令,include指令,,,,A,无,单选题,JavaWeb,page指令是JSP的核心指令之一，主要用于定义整个JSP页面的全局属性，如脚本语言、字符编码、错误页面等；include指令用于静态包含文件，taglib指令用于引入自定义标签库，forward属于JSP动作元素，用于页面跳转，因此正确答案为A。
-775,request对象的（ ）方法用于获取单一表单控件的值。,getParameter(),getRemoteAddr(),getServerName(),getParameterValues(),,,,A,无,单选题,JavaWeb,
+775,request对象的（ ）方法用于获取单一表单控件的值。,getParameter(),getRemoteAddr(),getServerName(),getParameterValues(),,,,A,无,单选题,JavaWeb,request.getParameter(String name) 用于获取单个请求参数（单个表单控件）的值；getParameterValues() 返回同名参数的多个值（数组）；getRemoteAddr() 获取客户端 IP，getServerName() 获取服务器名，故选 A。
 776,JSP动作元素中，用于将请求从一个JSP页面转发到另一个资源（可以是JSP、HTML或Servlet）的动作是？,jsp:forward,jsp:setProperty,jsp:useBean,jsp:include,,,,A,无,单选题,JavaWeb,jsp:forward动作的作用是将当前请求转发到指定的资源，实现页面的跳转；jsp:include用于动态包含其他资源，jsp:useBean用于实例化JavaBean组件，jsp:setProperty用于设置JavaBean的属性值，因此正确答案为A。
-777,Tomcat默认的端口号是（ ）。,8080,80,21,3306,,,,A,无,单选题,JavaWeb,
-778,以下哪个不是JSP的特征?‌,跨平台,自动优化,预编译,业务代码相分离,,,,B,无,单选题,JavaWeb,
+777,Tomcat默认的端口号是（ ）。,8080,80,21,3306,,,,A,无,单选题,JavaWeb,Tomcat 默认监听 8080 端口；80 是 HTTP 协议的默认端口，21 是 FTP，3306 是 MySQL 的默认端口，故选 A。
+778,以下哪个不是JSP的特征?‌,跨平台,自动优化,预编译,业务代码相分离,,,,B,无,单选题,JavaWeb,JSP 的主要特征有：跨平台（一次编写、到处运行）、预编译（先翻译成 Servlet 再编译执行）、业务代码与页面相分离（配合 JavaBean）等。自动优化不是 JSP 的特征，故选 B。
 779,在JSP的内置对象中，用于获取客户端发送的请求参数、请求头信息等数据的对象是？,pageContext,request,application,config,,,,B,无,单选题,JavaWeb,request是JSP的请求内置对象，能够获取客户端提交的请求参数、请求头、请求方法等信息；application是应用上下文对象，用于获取应用级的全局配置，pageContext是页面上下文对象，用于管理当前页面的各种对象，config是Servlet配置对象，用于获取Servlet的初始参数，因此正确答案为B。
-780,JSP指令的基本语法结构书写正确的是（ ）。,"<% directive attribute=""value"" %>","<%= directive attribute=""value"" %>","<%@ directive attribute=""value"" %>","<%! directive attribute=""value"" %>",,,,C,无,单选题,JavaWeb,
-781,以下（ ）不是JSP的脚本元素?‌,JSP表达式,JSP指令,JSP Scriptlet,JSP声明语句,,,,B,无,单选题,JavaWeb,
+780,JSP指令的基本语法结构书写正确的是（ ）。,"<% directive attribute=""value"" %>","<%= directive attribute=""value"" %>","<%@ directive attribute=""value"" %>","<%! directive attribute=""value"" %>",,,,C,无,单选题,JavaWeb,"JSP 指令的语法是 <%@ 指令名 属性=""值"" %>。其中 <% ... %> 是脚本片段（Scriptlet），<%= ... %> 是表达式，<%! ... %> 是声明，<%@ ... %> 才是指令，故选 C。"
+781,以下（ ）不是JSP的脚本元素?‌,JSP表达式,JSP指令,JSP Scriptlet,JSP声明语句,,,,B,无,单选题,JavaWeb,JSP 的脚本元素包括脚本片段 Scriptlet（<% %>）、表达式（<%= %>）和声明（<%! %>）；JSP 指令（<%@ %>）属于指令元素，不属于脚本元素，故选 B。
 782,下列属于JSP内置对象的有哪些？,session对象,jsp:forward动作标记,request对象,out对象,pageContext对象,,,ACDE,无,多选题,JavaWeb,JSP内置对象是Web容器为JSP页面提供的可直接使用的对象，常见的有out、request、response、session、application、pageContext、config、page、exception；jsp:forward属于JSP动作元素，不属于内置对象，因此本题正确选项为A、C、D、E。
 783,out内置对象的常用方法包括哪些？,println(),newLine(),close(),print(),flush(),,,ABCDE,无,多选题,JavaWeb,out内置对象用于向客户端输出内容，常用方法有print()、println()、flush()、close()、newLine()等，因此本题正确选项为A、B、C、D、E。
 784,下列关于JSP动作元素的描述，正确的有哪些？,jsp:scriptlet动作标记用于编写Java代码片段,jsp:useBean动作标记用于在JSP页面中创建JavaBean实例,jsp:forward动作标记用于将请求转发到另一个资源,jsp:setProperty动作标记用于设置JavaBean的属性值,jsp:include动作标记在请求处理时动态引入文件,,,BCDE,无,多选题,JavaWeb,jsp:useBean、jsp:forward、jsp:setProperty、jsp:include均为JSP动作元素且描述正确；jsp:scriptlet属于脚本元素而非动作元素，故A错误，本题正确选项为B、C、D、E。
@@ -1894,8 +1894,8 @@ public class MultiCatch
 913,在EL表达式中，若要获取请求头的指定值，如User-Agent请求头，应使用哪个隐式对象?,${headerValues},${cookie},${header},${initParam},,,,C,无,单选题,JavaWeb,"EL表达式中，
 
 {headerValues}用于获取请求头的所有值， {initParam}用于获取ServletContext初始化参数；因此获取User-Agent请求头应使用${header.User-Agent}，选项C正确。"
-914,下面关于 EL 表达式$(1==2) ? 3:4}的运算结果，正确的是(),3,4,false,true,,,,B,无,单选题,JavaWeb,
-915,"${empty """"}的结果是",null,false,true,not null,,,,C,无,单选题,JavaWeb,
+914,下面关于 EL 表达式$(1==2) ? 3:4}的运算结果，正确的是(),3,4,false,true,,,,B,无,单选题,JavaWeb,EL 表达式中 1==2 的结果为 false，三元运算符 条件 ? 值1 : 值2 在条件为 false 时取冒号后的值，即 4，故选 B。
+915,"${empty """"}的结果是",null,false,true,not null,,,,C,无,单选题,JavaWeb,"EL 的 empty 运算符用于判断是否为空：null、空字符串 """"、空集合、空数组等都会返回 true。因此 ${empty """"} 的结果是 true，故选 C。"
 916,在JSTL核心标签库中， c:redirect标签的作用是?,设置请求的重定向参数,转发请求到另一个JSP页面或Servlet,重定向请求到另一个资源,在当前页面包含另一个资源,,,,C,无,单选题,JavaWeb,c:redirect标签用于实现请求的重定向，相当于调用HttpServletResponse的sendRedirect( )方法；选项A（设置重定向参数）、选项B（转发请求）、选项D（在当前页面包含资源）均不是重定向的正确描述，只有选项C（重定向请求到另一个资源）符合，因此选项C正确。
 917,在JSTL核心标签库中， c:forEach标签用于遍历集合时，若需要获取当前遍历元素的索引（从0开始），以下属性使用正确的是?,"使用varStatus属性，通过 <c:forEach items=""${list}"" var=""item"" varStatus=""i"">","使用index属性，写法为 <c:forEach items=""${list}"" var=""item"" index=""i"">","使用count属性，通过 <c:forEach items=""${list}"" var=""item"" count=""i"">","使用current属性，通过 <c:forEach items=""${list}"" var=""item"" current=""i"">",,,,A,无,单选题,JavaWeb,标签的varStatus属性用于指定一个变量，该变量封装了当前遍历的状态信息，其中index属性表示当前元素的索引（从0开始），count属性表示当前元素的计数（从1开始）；选项B的index并非 的属性，选项D的current用于获取当前遍历的元素本身，选项C的count是计数而非索引，因此正确用法为选项A。
 918,在JSTL条件标签中， c:choose标签的test属性需要指定一个什么类型的表达式?,字符串类型表达式,布尔类型表达式,对象类型表达式,整数类型表达式,,,,B,无,单选题,JavaWeb,JSTL的 标签用于实现条件判断，其test属性必须指定一个布尔类型的表达式，表达式的结果为true时执行标签体内容，为false时不执行；若test属性指定的表达式结果非布尔类型，EL会自动将其转换为布尔类型（非空对象、非零数值、非空字符串转换为true，否则为false），因此选项B正确。
