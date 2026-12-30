@@ -48,8 +48,14 @@ document.addEventListener('keydown', event => {
     if (search) { event.preventDefault(); search.focus(); }
   }
 });
-document.querySelectorAll('form[data-confirm]').forEach(form => {
-  form.addEventListener('submit', event => { if (!confirm(form.dataset.confirm)) event.preventDefault(); });
+document.addEventListener('submit', event => {
+  const form = event.target;
+  if (form.matches('form[data-confirm]') && !confirm(form.dataset.confirm)) event.preventDefault();
+  if (form.matches('.comment-form') && !form.elements.body.value.trim()) {
+    event.preventDefault();
+    form.elements.body.focus();
+    notifyPractice('请填写评论内容。');
+  }
 });
 const type = document.querySelector('#question-type');
 function updateType() {
@@ -149,6 +155,7 @@ function bindAnswer() {
         for (const selector of ['.study-head', '.study-rail', '.study-actions', '.mobile-tools', '.focus-dock', '#settings-sheet', '#number-map', '#favorite-form']) {
           document.querySelector(selector)?.replaceWith(page.querySelector(selector));
         }
+        document.querySelector('#comments').replaceWith(page.querySelector('#comments'));
         result.replaceChildren(...graded.childNodes);
         result.dispatchEvent(new Event('practice-result', {bubbles: true}));
         setupPractice();

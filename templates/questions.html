@@ -47,6 +47,7 @@
         {% if scope == 'wrong' %}<a class="button compact primary" href="{{ url_for('practice', mode='wrong', **q_active) }}">{{ icon('history') }}错题练习</a>{% elif scope == 'favorites' %}<a class="button compact primary" href="{{ url_for('practice', mode='favorites', **q_active) }}">{{ icon('star') }}收藏练习</a>{% endif %}
         <a class="button compact" href="{{ url_for('practice', mode='sequential', **seq_q) }}" title="按当前筛选结果顺序练习">{{ icon('arrow') }}顺序练习</a>
         <a class="button compact" href="{{ url_for('practice', mode='random', **rand_q) }}" title="按当前筛选结果随机练习">{{ icon('shuffle') }}随机练习</a>
+        <a class="button compact study-start" href="{{ url_for('practice', mode='study', **seq_q) }}" title="直接查看当前筛选结果的答案与解析">{{ icon('book') }}背题模式</a>
       </div>
     </div>
     {% if scope == 'wrong' and wrong_quick_filters|default([]) %}

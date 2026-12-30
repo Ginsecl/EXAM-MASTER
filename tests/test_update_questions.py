@@ -53,6 +53,9 @@ class UpdateTest(unittest.TestCase):
         return self.conn.execute(sql).fetchall()
 
     def test_swap_and_dry_run(self):
+        with self.conn:
+            self.conn.execute("INSERT INTO comments(user_id,question_id,body) VALUES(1,'1','甲的解析')")
+            self.conn.execute("INSERT INTO study_progress VALUES(1,'{}','2')")
         self.write([('2', '甲'), ('1', '乙')])
         before = self.path.read_bytes()
         self.assertEqual(self.update('--dry-run'), 0)
@@ -62,6 +65,8 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(self.data('SELECT question_id FROM history ORDER BY id'), [('2',), ('1',)])
         self.assertEqual(self.data('SELECT current_seq_qid FROM users'), [('2',)])
         self.assertEqual(self.data('SELECT question_id FROM sequential_progress'), [('1',)])
+        self.assertEqual(self.data('SELECT question_id FROM comments'), [('2',)])
+        self.assertEqual(self.data('SELECT question_id FROM study_progress'), [('1',)])
         self.assertEqual(self.data('SELECT DISTINCT created_at FROM questions'), [('original',)])
         self.assertFalse(list(self.root.glob('*.bak*')))
 

@@ -198,6 +198,66 @@ class WebTest(unittest.TestCase):
         page = self.client.get('/practice/random?category=基础&previous=2')
         self.assertIn('/question/1?', page.location)
 
+    def test_study_shows_solutions_and_resumes_without_grading(self) -> None:
+        self.client.get('/question/2?mode=sequential')
+        self.client.post('/question/1', data={'answer': 'B'})
+        for qid, answer in [('1', 'A'), ('2', 'AB'), ('3', '北京'), ('4', '正确')]:
+            body = self.client.get(f'/question/{qid}?mode=study&attempt=1').get_data(as_text=True)
+            self.assertIn('正确答案：' + answer, body)
+            self.assertNotIn('id="answer-form"', body)
+            self.assertNotIn('name="answer"', body)
+            self.assertNotIn('提交答案', body)
+            self.assertNotIn('你的答案', body)
+        self.assertEqual(self.client.post('/question/1?mode=study', data={'answer': 'A'}).status_code, 405)
+        self.assertIn('/question/4?', self.client.get('/practice/study').location)
+        self.assertIn('/question/2?', self.client.get('/practice/sequential').location)
+        self.assertIn('/question/1?', self.client.get('/practice/study?source=wrong').location)
+        self.client.post('/favorite/3')
+        self.assertIn('/question/3?', self.client.get('/practice/study?source=favorites').location)
+        self.client.get('/practice/study?category=基础&start=2', follow_redirects=True)
+        self.assertIn('/question/2?', self.client.get('/practice/study?category=基础').location)
+        self.assertEqual(self.rows('SELECT question_id,correct FROM history'), [{'question_id': '1', 'correct': 0}])
+
+    def test_question_comments_are_shared_and_only_author_can_delete(self) -> None:
+        with self.client.session_transaction() as session:
+            token = session['comment_token']
+        url = '/comments/add/1?mode=study'
+        self.assertEqual(self.client.post(url, data={'body': 'no token'}).status_code, 403)
+        for invalid in ('  ', '字' * 501):
+            self.assertEqual(self.client.post(url, data={'body': invalid, 'comment_token': token}).status_code, 400)
+        data = {'comment_token': token, 'body': '  <b>第一题</b>  '}
+        self.assertEqual(self.client.post('/comments/add/404', data=data).status_code, 404)
+        response = self.client.post(url, data=data, follow_redirects=True)
+        self.assertIn('&lt;b&gt;第一题&lt;/b&gt;', response.get_data(as_text=True))
+        self.assertNotIn('第一题', self.client.get('/question/2?mode=study').get_data(as_text=True))
+        self.assertNotIn('第一题', self.client.get('/question/1').get_data(as_text=True))
+        self.assertEqual(self.rows('SELECT * FROM history'), [])
+        other = web.app.test_client()
+        self.assertIn('/login', other.post(url, data=data).location)
+        other.post('/register', data=dict(username='second', password='practice123', confirm_password='practice123'))
+        other.post('/login', data=dict(username='second', password='practice123'))
+        graded = other.post('/question/1', data={'answer': 'A'}, follow_redirects=True).get_data(as_text=True)
+        self.assertIn('第一题', graded)
+        self.assertNotIn('删除我的评论', graded)
+        with other.session_transaction() as session:
+            other_token = session['comment_token']
+        delete_url = '/comments/delete/1/1?mode=study'
+        self.assertEqual(other.post(delete_url, data={'comment_token': other_token}).status_code, 404)
+        self.assertEqual(self.rows('SELECT body FROM comments'), [{'body': '<b>第一题</b>'}])
+        self.assertEqual(self.client.post(delete_url, data={'comment_token': token}).status_code, 302)
+        self.assertEqual(self.rows('SELECT * FROM comments'), [])
+
+        for number in range(11):
+            self.client.post(url, data={'comment_token': token, 'body': f'讨论第{number}条'})
+        page = self.client.get('/question/1?mode=study&comments_page=2').get_data(as_text=True)
+        self.assertIn('讨论第0条', page)
+        self.assertNotIn('讨论第10条', page)
+        paper = self.client.post('/start_exam', data={'question_count': 4}, follow_redirects=True)
+        self.assertNotIn('讨论第', paper.get_data(as_text=True))
+        self.client.post('/questions/1/delete')
+        self.assertEqual(self.rows('SELECT * FROM comments'), [])
+        self.assertEqual(self.rows('SELECT * FROM study_progress'), [])
+
     def test_map_and_skip(self):
         page = self.client.get('/question/3?mode=sequential&category=地理')
         self.assertIn('题目导航', page.get_data(as_text=True))

@@ -2,8 +2,11 @@
 import json
 import os
 import random
+import secrets
 from datetime import datetime, timedelta
 from pathlib import Path
+from sqlite3 import Row
+from typing import TypedDict
 
 from flask import Flask, Response, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -12,6 +15,8 @@ from db import (FIELDS, LETTERS, TYPES, UPSERT, close_db, export_csv, get_db, gr
                 import_csv, init_db, parse_question, query, question, unpack)
 
 ROOT = Path(__file__).resolve().parent
+COMMENT_LIMIT = 500
+COMMENTS_PER_PAGE = 10
 app = Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get('SECRET_KEY', 'exam-master-local'),
                   DATABASE=os.environ.get('EXAM_DATABASE', str(ROOT / 'database.db')),
@@ -64,6 +69,7 @@ def auth():
                 return redirect(url_for('login'))
         elif user and check_password_hash(user['password_hash'], password):
             session['user_id'] = user['id']
+            session['comment_token'] = secrets.token_urlsafe(32)
             session.permanent = True
             return redirect(url_for('index'))
         else:
@@ -165,6 +171,8 @@ def delete_question(qid):
     with get_db() as conn:
         conn.execute('DELETE FROM questions WHERE id=?', (qid,))
         conn.execute('DELETE FROM favorites WHERE question_id=?', (qid,))
+        conn.execute('DELETE FROM comments WHERE question_id=?', (qid,))
+        conn.execute('DELETE FROM study_progress WHERE question_id=?', (qid,))
         conn.execute('UPDATE users SET current_seq_qid=NULL WHERE current_seq_qid=?', (qid,))
     flash('题目已删除，已有答题记录仍保留。', 'success')
     return redirect(url_for('questions'))
@@ -281,7 +289,7 @@ def save_progress(conn, uid, scope, qid):
 
 @app.get('/practice/<mode>')
 def practice(mode):
-    if mode not in ('random', 'sequential', 'wrong', 'favorites'):
+    if mode not in ('random', 'sequential', 'study', 'wrong', 'favorites'):
         abort(404)
     ids = practice_ids(mode)
     scope = active_filters(mode)
@@ -290,7 +298,7 @@ def practice(mode):
         ids = round_remaining(ids, scope, uid)
     if not ids:
         return render_template('question.html', question=None, mode=mode, choices=choices(), practice_filters=scope)
-    if mode == 'sequential' and request.args.get('start'):
+    if mode in ('sequential', 'study') and request.args.get('start'):
         start = request.args.get('start', type=int)
         if not start or not 1 <= start <= len(ids):
             flash(f'起始序号无效，请输入 1 到 {len(ids)} 之间的整数。', 'error')
@@ -298,6 +306,10 @@ def practice(mode):
         qid = ids[start - 1]
     elif scope.get('unanswered'):
         qid = ids[0]
+    elif mode == 'study':
+        saved = query('SELECT question_id FROM study_progress WHERE user_id=? AND scope=?',
+                      (uid, json.dumps(scope, sort_keys=True)), one=True)
+        qid = saved['question_id'] if saved and saved['question_id'] in ids else ids[0]
     elif mode == 'sequential':
         saved = query('SELECT question_id FROM sequential_progress WHERE user_id=? AND scope=?',
                       (uid, json.dumps(scope, sort_keys=True)), one=True)
@@ -319,16 +331,26 @@ def practice(mode):
 @app.route('/question/<path:qid>', methods=['GET', 'POST'])
 def show_question(qid, mode=None):
     mode = mode or request.args.get('mode', 'single')
+    if mode == 'study' and request.method == 'POST':
+        abort(405, valid_methods=['GET', 'HEAD'])
     row = question(qid)
     if row is None:
         abort(404)
     uid = g.user['id']
     ids = practice_ids(mode)
     practice_filters = active_filters(mode)
+    if mode == 'study':
+        if qid not in ids:
+            return redirect(url_for('practice', mode=mode, **practice_filters))
+        with get_db() as conn:
+            conn.execute('INSERT OR REPLACE INTO study_progress (user_id,scope,question_id) VALUES (?,?,?)',
+                         (uid, json.dumps(practice_filters, sort_keys=True), qid))
     latest = latest_answers(uid, ids)
     remaining = round_remaining(ids, practice_filters, uid) if mode == 'favorites' else [i for i in ids if i not in latest]
-    result = query('SELECT * FROM history WHERE id=? AND user_id=? AND question_id=?',
-                   (request.args.get('attempt'), uid, qid), one=True)
+    result = None
+    if mode != 'study' and request.args.get('attempt'):
+        result = query('SELECT * FROM history WHERE id=? AND user_id=? AND question_id=?',
+                       (request.args['attempt'], uid, qid), one=True)
     start = ids.index(qid) + 1 if qid in ids else 0
     next_id = ids[start % len(ids)] if start else None
     scope = {k: v for k, v in practice_filters.items() if k not in ('since', 'unanswered')}
@@ -359,11 +381,13 @@ def show_question(qid, mode=None):
             if start:
                 save_progress(conn, uid, scope, qid)
     favorite = query('SELECT * FROM favorites WHERE user_id=? AND question_id=?', (uid, qid), one=True)
-    if mode == 'sequential' and next_id:
+    if mode in ('sequential', 'study') and next_id:
         next_url = url_for('show_question', qid=next_id, mode=mode, **practice_filters)
     else:
         next_url = url_for('practice', mode=mode if mode != 'single' else 'random', previous=qid, **practice_filters)
-    review = query('SELECT * FROM review_status WHERE user_id=? AND question_id=?', (uid, qid), one=True)
+    review = None
+    if result or mode == 'wrong':
+        review = query('SELECT * FROM review_status WHERE user_id=? AND question_id=?', (uid, qid), one=True)
     if mode == 'wrong' and not ids:
         next_url = url_for('wrong', **practice_filters)
     finished = bool(result) and (
@@ -375,12 +399,70 @@ def show_question(qid, mode=None):
                            finished=finished, right=sum(latest.values()),
                            next_url=next_url, position=start or 1, review=review,
                            total=len(ids), answered=len(latest), practice_filters=practice_filters,
-                           choices=choices() if mode in ('sequential', 'random') else {})
+                           discussion=discussion_for(qid) if result or mode == 'study' else None,
+                           choices=choices() if mode in ('sequential', 'study', 'random') else {})
 
 
 @app.route('/sequential/<path:qid>', methods=['GET', 'POST'])
 def sequential_question(qid):
     return show_question(qid, 'sequential')
+
+
+class Discussion(TypedDict):
+    rows: list[Row]
+    total: int
+    page: int
+    pages: int
+    limit: int
+
+
+def discussion_for(qid: str) -> Discussion:
+    """只在背题或查看作答结果时加载本题评论。"""
+    if 'comment_token' not in session:
+        session['comment_token'] = secrets.token_urlsafe(32)
+    total: int = query('SELECT COUNT(*) AS n FROM comments WHERE question_id=?', (qid,), one=True)['n']
+    pages: int = max(1, (total + COMMENTS_PER_PAGE - 1) // COMMENTS_PER_PAGE)
+    page: int = min(pages, max(1, request.args.get('comments_page', 1, type=int)))
+    rows: list[Row] = get_db().execute(
+        "SELECT c.id,c.user_id,c.body,u.username,datetime(c.created_at,'localtime') AS display_time "
+        "FROM comments c JOIN users u ON u.id=c.user_id WHERE c.question_id=? "
+        "ORDER BY c.id DESC LIMIT ? OFFSET ?", (qid, COMMENTS_PER_PAGE, (page - 1) * COMMENTS_PER_PAGE)
+    ).fetchall()
+    return Discussion(rows=rows, total=total, page=page, pages=pages, limit=COMMENT_LIMIT)
+
+
+def comment_destination(qid: str) -> str:
+    """校验会话并在站内重建原题链接，保留练习范围和本次判分结果。"""
+    token: str = request.form.get('comment_token', '')
+    if not token or not secrets.compare_digest(token.encode(), session.get('comment_token', '').encode()):
+        abort(403, '页面已过期，请刷新后重新评论。')
+    mode: str = request.args.get('mode', 'single')
+    return url_for('show_question', qid=qid, mode=mode, attempt=request.args.get('attempt'),
+                   comments_page=request.args.get('comments_page', type=int), _anchor='comments',
+                   **active_filters(mode))
+
+
+@app.post('/comments/add/<path:qid>')
+def add_comment(qid: str) -> Response:
+    destination: str = comment_destination(qid)
+    body: str = request.form.get('body', '').strip()
+    if not 1 <= len(body) <= COMMENT_LIMIT or '\x00' in body:
+        abort(400, f'评论需填写 1 至 {COMMENT_LIMIT} 个有效字符。')
+    with get_db() as conn:
+        if not conn.execute('INSERT INTO comments (question_id,user_id,body) '
+                            'SELECT id,?,? FROM questions WHERE id=?', (g.user['id'], body, qid)).rowcount:
+            abort(404)
+    return redirect(destination)
+
+
+@app.post('/comments/delete/<int:comment_id>/<path:qid>')
+def delete_comment(comment_id: int, qid: str) -> Response:
+    destination: str = comment_destination(qid)
+    with get_db() as conn:
+        if not conn.execute('DELETE FROM comments WHERE id=? AND question_id=? AND user_id=?',
+                            (str(comment_id), qid, g.user['id'])).rowcount:
+            abort(404)
+    return redirect(destination)
 
 
 @app.post('/favorite/<path:qid>', endpoint='favorite')

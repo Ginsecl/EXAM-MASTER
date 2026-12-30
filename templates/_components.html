@@ -8,13 +8,20 @@
   </select></label>
   {% if mode != 'random' %}<label>分类内起始序号<input type="number" inputmode="numeric" name="start" min="1" placeholder="留空续练"></label>{% endif %}
   <button class="button primary">{{ '顺序练习' if not mode else '开始练习' }}</button>
-  {% if not mode %}<button class="button" formaction="{{ url_for('practice', mode='random') }}" formnovalidate>随机练习</button>{% endif %}
+  {% if not mode %}
+  <button class="button" formaction="{{ url_for('practice', mode='random') }}" formnovalidate>随机练习</button>
+  <button class="button study-start" formaction="{{ url_for('practice', mode='study') }}">{{ icon('book') }}背题模式 · 直接看答案</button>
+  {% endif %}
 </form>
 {% endmacro %}
 
 {% macro pagination(page, pages, total, filters={}) %}
 <footer class="pagination"><span>{{ total }} 条 · 每页 20 条</span><div class="actions">{% if page > 1 %}<a class="icon-button" href="{{ url_for(request.endpoint, page=page-1, **filters) }}" aria-label="上一页">‹</a>{% endif %}<span class="page-number">{{ page }} / {{ pages }}</span>{% if page < pages %}<a class="icon-button" href="{{ url_for(request.endpoint, page=page+1, **filters) }}" aria-label="下一页">›</a>{% endif %}</div></footer>
 {% endmacro %}
+
+{% macro option_text(q, key, value) -%}
+{% if q.qtype != '判断题' %}<span class="option-letter">{{ key }}</span>{% endif %}<span class="option-content">{{ value }}</span>
+{%- endmacro %}
 
 {% macro answers(q, name, selected='', locked=false) %}
 <fieldset class="answer-options">
@@ -23,11 +30,29 @@
   {% else %}{% for key, value in q.options.items() %}
     {% set checked = key in selected if q.qtype == '多选题' else key == selected %}
     {% set correct = key in q.answer if q.qtype == '多选题' else key == q.answer %}
-    <label class="answer-option {{ 'correct' if locked and correct else 'incorrect' if locked and checked else '' }}"><input type="{{ 'checkbox' if q.qtype == '多选题' else 'radio' }}" name="{{ name }}" value="{{ key }}" {% if checked %}checked{% endif %} {% if locked %}disabled{% endif %}>{% if q.qtype != '判断题' %}<span class="option-letter">{{ key }}</span>{% endif %}<span class="option-content">{{ value }}</span></label>
+    <label class="answer-option {{ 'correct' if locked and correct else 'incorrect' if locked and checked else '' }}"><input type="{{ 'checkbox' if q.qtype == '多选题' else 'radio' }}" name="{{ name }}" value="{{ key }}" {% if checked %}checked{% endif %} {% if locked %}disabled{% endif %}>{{ option_text(q, key, value) }}</label>
   {% endfor %}{% endif %}
 </fieldset>
 {% endmacro %}
 
+{% macro explanation(q) %}
+{% if q.explanation %}<div class="explanation"><span class="label">答案解析</span><p>{{ q.explanation }}</p></div>{% endif %}
+{% endmacro %}
+
 {% macro feedback(q, result) %}
-<div class="feedback {{ 'wrong' if not result.correct }}" role="status"><h3>{{ '回答正确' if result.correct else '再巩固一下' }}</h3><p>你的答案：{{ result.user_answer or '未作答' }} · 正确答案：{{ q.answer }}</p>{% if q.explanation %}<div class="explanation"><span class="label">答案解析</span><p>{{ q.explanation }}</p></div>{% endif %}</div>
+<div class="feedback {{ 'wrong' if not result.correct }}" role="status"><h3>{{ '回答正确' if result.correct else '再巩固一下' }}</h3><p>你的答案：{{ result.user_answer or '未作答' }} · 正确答案：{{ q.answer }}</p>{{ explanation(q) }}</div>
+{% endmacro %}
+
+{% macro study_answer(q) %}
+{% if q.options %}
+<div class="answer-options study-options">
+  {% for key, value in q.options.items() %}
+    <div class="answer-option {{ 'correct' if key in q.answer }}">{{ option_text(q, key, value) }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+<div class="feedback study-solution">
+  <h3>正确答案：{{ q.answer }}</h3>
+  {{ explanation(q) }}
+</div>
 {% endmacro %}

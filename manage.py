@@ -65,6 +65,8 @@ def delete(username):
         if changed:
             conn.execute('DELETE FROM history WHERE user_id NOT IN (SELECT id FROM users)')
             conn.execute('DELETE FROM favorites WHERE user_id NOT IN (SELECT id FROM users)')
+            conn.execute('DELETE FROM comments WHERE user_id NOT IN (SELECT id FROM users)')
+            conn.execute('DELETE FROM study_progress WHERE user_id NOT IN (SELECT id FROM users)')
     if not changed:
         print(f'没有找到用户 {username}。')
         return 1
