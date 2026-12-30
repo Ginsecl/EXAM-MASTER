@@ -417,7 +417,7 @@ class Discussion(TypedDict):
 
 
 def discussion_for(qid: str) -> Discussion:
-    """只在背题或查看作答结果时加载本题评论。"""
+    """按题号分页读取共享评论。"""
     if 'comment_token' not in session:
         session['comment_token'] = secrets.token_urlsafe(32)
     total: int = query('SELECT COUNT(*) AS n FROM comments WHERE question_id=?', (qid,), one=True)['n']
@@ -431,11 +431,21 @@ def discussion_for(qid: str) -> Discussion:
     return Discussion(rows=rows, total=total, page=page, pages=pages, limit=COMMENT_LIMIT)
 
 
+@app.get('/comments/view/<path:qid>')
+def question_comments(qid: str) -> str:
+    """只返回评论区，查看或发布时保留页面上的答案和考试计时。"""
+    if not query('SELECT 1 FROM questions WHERE id=?', (qid,), one=True):
+        abort(404)
+    return render_template('_comments.html', discussion=discussion_for(qid), view={'qid': qid})
+
+
 def comment_destination(qid: str) -> str:
     """校验会话并在站内重建原题链接，保留练习范围和本次判分结果。"""
     token: str = request.form.get('comment_token', '')
     if not token or not secrets.compare_digest(token.encode(), session.get('comment_token', '').encode()):
         abort(403, '页面已过期，请刷新后重新评论。')
+    if request.headers.get('X-Comment-Panel') == '1':
+        return url_for('question_comments', qid=qid, comments_page=request.args.get('comments_page', type=int))
     mode: str = request.args.get('mode', 'single')
     return url_for('show_question', qid=qid, mode=mode, attempt=request.args.get('attempt'),
                    comments_page=request.args.get('comments_page', type=int), _anchor='comments',
@@ -535,7 +545,11 @@ def exam(exam_id):
             session.pop('current_exam_id', None)
         return redirect(url_for('exam', exam_id=exam_id))
     deadline = (datetime.fromisoformat(record['start_time']) + timedelta(seconds=record['duration'])).timestamp() * 1000 if record['duration'] else 0
-    return render_template('exam.html', exam=record, questions=paper, deadline=deadline, legacy=legacy)
+    # 旧试卷保留题目快照，题号已被其他题目占用时不能串到新题的评论。
+    current_stems = {row['id']: row['stem'] for row in query(
+        'SELECT id,stem FROM questions WHERE id IN (SELECT value FROM json_each(?))', (record['question_ids'],))}
+    return render_template('exam.html', exam=record, questions=paper, deadline=deadline, legacy=legacy,
+                           current_stems=current_stems)
 
 
 @app.route('/exam', methods=['GET'])

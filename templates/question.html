@@ -36,9 +36,8 @@
   {% endif %}
 </form>
 {% endif %}
-{% if not question.issue %}
-{% set switch_scope = dict(scope, source=mode) if mode in ('wrong','favorites') and question.id in ids else scope %}
-<a href="{{ url_for('show_question', qid=question.id, mode='single' if studying else 'study', **switch_scope) }}">{{ '自己练这道题' if studying else '背题模式 · 看答案和评论' }}</a>
+{% if studying %}
+<a href="{{ url_for('show_question', qid=question.id, mode='single', **scope) }}">自己练这道题</a>
 {% endif %}
 <a href="{{ url_for('modes') }}">全部练习模式</a>
 <a href="{{ url_for('edit_question',qid=question.id) }}">编辑题目</a>
@@ -56,6 +55,7 @@
   {% endif %}
   <form id="favorite-form" method="post" data-add="{{ url_for('favorite',qid=question.id) }}" data-remove="{{ url_for('unfavorite',qid=question.id) }}" action="{{ url_for('unfavorite' if favorite else 'favorite',qid=question.id) }}"><input type="hidden" name="next" value="{{ request.full_path }}"></form>
   <div class="study-layout" data-mode="{{ mode }}">
+    <div class="study-main">
     <section class="panel question-card">
       <header class="study-head">
         {% if ordered and total %}<progress class="compact-progress" aria-label="{{ '背题位置' if studying else '已练题数' }}" value="{{ count }}" max="{{ total }}"></progress>{% endif %}
@@ -72,7 +72,7 @@
           {% else %}
           {% if mode == 'wrong' and review and not result %}<p class="quiet small review-before">累计答错 {{ review.mistakes }} 次 · 连续答对 {{ review.streak }}/2</p>{% endif %}
           <form method="post" id="answer-form" {% if not result %}data-draft="practice-{{ g.user.id }}-{{ question.id }}"{% endif %}>
-            {{ answers(question,'answer',result.user_answer if result else '',result is not none) }}
+            {{ answers(question,'answer',result.user_answer if result else '',result is not none,'answer-form') }}
           </form>
           <div id="answer-result">
             {% if result %}<div data-clear-draft="practice-{{ g.user.id }}-{{ question.id }}">{{ feedback(question,result) }}</div>
@@ -95,6 +95,8 @@
       </div>
       <footer class="study-actions">{{ bookmark() }}{{ navigation() }}{{ primary() }}</footer>
     </section>
+    <div id="comments" {% if not discussion and not question.issue %}data-comments="{{ url_for('question_comments',qid=question.id) }}" hidden{% endif %}>{% if discussion %}{% include '_comments.html' %}{% endif %}</div>
+    </div>
     <aside class="panel study-rail">
       <div class="rail-title"><strong>{{ title }}</strong>{{ bookmark() }}</div>
       {% if mode != 'single' %}<div class="rail-stat">
@@ -106,7 +108,6 @@
       <div id="study-settings">{{ settings() }}</div>
       <details><summary>键盘操作</summary>{% if studying %}← 上一题 · → 下一题{% else %}A–G 选择 · Enter 提交或下一题 · ← 上一题 · → 判分后下一题{% endif %} · Shift+F 收藏</details>
     </aside>
-    <div id="comments">{% if discussion %}{% include '_comments.html' %}{% endif %}</div>
   </div>
   <dialog id="settings-sheet" aria-label="练习设置"><div class="rail-title"><strong>{{ title }} · 练习设置</strong><button class="icon-button" data-close aria-label="关闭">{{ icon('close') }}</button></div>
     <p class="quiet">{{ progress }}{% if answered and mode in ('sequential','random') %} · 已练 {{ answered }} · 正确率 {{ (100*right/answered)|round|int }}%{% endif %}</p><div id="settings-slot"></div>

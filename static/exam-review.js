@@ -8,18 +8,15 @@
   if (result) initReview(result);
 
   function guardSubmit(form) {
-    const cards = [...form.querySelectorAll('.question-card')];
+    const cards = [...document.querySelectorAll('#exam-paper .question-card')];
     const dialog = document.querySelector('#exam-confirm');
     let allowSubmit = false;
-
-    const answered = card => [...card.querySelectorAll('input:checked, textarea')]
-      .some(input => input.value.trim());
 
     function status() {
       let done = 0;
       let firstUnanswered = -1;
       cards.forEach((card, index) => {
-        if (answered(card)) done += 1;
+        if (hasAnswer(card)) done += 1;
         else if (firstUnanswered < 0) firstUnanswered = index;
       });
       return {

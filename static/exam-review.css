@@ -8,6 +8,7 @@
 .exam-page .question-nav { margin: 12px 0; }
 .exam-page [id^="exam-question-"] { margin-bottom: 14px; scroll-margin-top: 80px; }
 .exam-page .feedback { margin-top: 18px; }
+.exam-page .discussion { margin-top: 18px; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 16px 0 0; box-shadow: none; }
 .exam-page .session-bar { padding: 10px 14px; margin-bottom: 12px; }
 .question-index { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .question-meta { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }

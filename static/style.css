@@ -374,10 +374,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
   .focus-screen .page-heading > .button { display: none; }
   .focus-progress { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; }
   .focus-page .question-card { padding: 18px 16px; }
-  .session-layout .question-card:not(:has(.feedback)), .paged-exam > .question-card { display: flex; flex-direction: column; min-height: calc(100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .session-layout .question-card:not(:has(.feedback)), .paged-exam .exam-content { display: flex; flex-direction: column; min-height: calc(100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   #answer-form[data-draft] { display: flex; flex-direction: column; flex: 1; }
-  #answer-form[data-draft] .answer-options, .paged-exam > .question-card > .answer-options { margin-top: auto; }
-  .paged-exam > .question-card { min-height: calc(100dvh - 236px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  #answer-form[data-draft] .answer-options, .paged-exam .exam-content > .answer-options { margin-top: auto; }
+  .paged-exam .exam-content { min-height: calc(100dvh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .question-card-top { margin-bottom: 14px; gap: 8px; }
   .question-card-top .eyebrow { margin-bottom: 0; font-size: 10px; }
   .question-card-top .quiet { display: none; }
@@ -512,8 +512,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
   [data-mode="study"] .study-head .subject { order: 1; flex-basis: 100%; }
   [data-mode="study"] .study-head .pill { margin-right: auto; }
 }
-#comments { grid-column: 1; min-width: 0; scroll-margin-top: 18px; }
-#comments:empty { display: none; }
+.study-main { min-width: 0; }
+#comments { margin-top: 18px; scroll-margin-top: 18px; }
+#comments:empty:not([data-comments]) { display: none; }
+[data-comments]:empty:not([hidden]) { min-height: 44px; }
+[data-comments]:empty:not([hidden])::before { content: '正在加载本题评论…'; color: var(--muted); }
 .discussion { padding: clamp(16px,2vw,32px); display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
 .discussion h2 { font-size: 17px; }
 .comment-form { display: grid; gap: 8px; }

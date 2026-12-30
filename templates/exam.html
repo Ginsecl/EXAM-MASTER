@@ -35,36 +35,44 @@
     </div>
     {% endif %}
   {% endif %}
-  <form method="post" action="{{ url_for('exam', exam_id=exam.id) }}" id="exam-form" {% if not exam.completed %}data-exam="exam-{{ exam.id }}" data-draft="exam-{{ exam.id }}" data-deadline="{{ deadline }}"{% endif %}>
+  <div id="exam-paper">
     {% if not exam.completed %}
+    <form method="post" action="{{ url_for('exam', exam_id=exam.id) }}" id="exam-form" data-exam="exam-{{ exam.id }}" data-draft="exam-{{ exam.id }}" data-deadline="{{ deadline }}"></form>
     <div class="session-bar panel">
       <span class="exam-meta">共 {{ total }} 题<span class="desktop-only"> · 草稿自动保存</span><span class="mobile-only"> · 自动存草稿</span></span>
       <div class="actions">
         {% if deadline %}<span class="timer" id="countdown" aria-label="剩余时间">计算中…</span>{% else %}<span class="quiet small">不限时</span>{% endif %}
-        <button class="button primary compact desktop-only" type="submit">提交试卷</button>
+        <button class="button primary compact desktop-only" type="submit" form="exam-form">提交试卷</button>
       </div>
     </div>
-    <noscript><div class="notice">请启用 JavaScript 以使用倒计时和草稿恢复。你仍可手动交卷。</div></noscript>
+    <noscript><div class="notice">请启用 JavaScript 以使用倒计时、草稿恢复和本题评论。你仍可手动交卷。</div></noscript>
     {% endif %}
     <nav class="question-nav {{ 'desktop-only' if not exam.completed }}" aria-label="答题卡">{% for row in questions %}<a href="#exam-question-{{ loop.index }}" class="{{ 'success' if row.correct else 'error' if exam.completed else '' }}"{% if exam.completed %} data-result="{{ 'correct' if row.correct else 'wrong' }}"{% endif %}>{{ loop.index }}</a>{% endfor %}</nav>
     {% for row in questions %}
     <section class="panel question-card" id="exam-question-{{ loop.index }}"{% if exam.completed %} data-result="{{ 'correct' if row.correct else 'wrong' }}"{% endif %}>
+      <div class="exam-content">
       <div class="question-card-top">
         <span class="question-index">第 {{ loop.index }} 题</span>
         <span class="question-meta">{% if exam.completed %}<span class="pill {{ 'success' if row.correct else 'error' }}">{{ '答对' if row.correct else '答错' }}</span>{% endif %}<span class="pill">{{ row.qtype }}</span></span>
       </div>
       <h2 class="question-stem">{{ row.stem }}</h2>
-      {{ answers(row, 'answer_' ~ row.id, row.user_answer|default(''), exam.completed) }}
+      {{ answers(row, 'answer_' ~ row.id, row.user_answer|default(''), exam.completed, 'exam-form') }}
       {% if exam.completed %}{{ feedback(row, row) }}{% endif %}
+      </div>
+      {% if current_stems.get(row.id) == row.stem %}
+      <div data-comments="{{ url_for('question_comments', qid=row.id) }}" {% if not exam.completed %}hidden{% endif %}></div>
+      {% else %}
+      <p class="quiet">原题已变更或删除，无法查看本题评论。</p>
+      {% endif %}
     </section>
     {% endfor %}
     {% if not exam.completed %}
     <div class="form-bottom exam-submit">
       <span class="muted small">未作答的题目按错误计分。</span>
-      <button class="button primary" type="submit">提交试卷 {{ icon('check') }}</button>
+      <button class="button primary" type="submit" form="exam-form">提交试卷 {{ icon('check') }}</button>
     </div>
     {% endif %}
-  </form>
+  </div>
   {% if not exam.completed %}
   <dialog class="bottom-sheet" id="exam-sheet" aria-labelledby="exam-sheet-title">
     <div class="section-heading"><h2 id="exam-sheet-title">检查答题卡</h2><button class="button" type="button" data-close-exam>继续答题</button></div>
