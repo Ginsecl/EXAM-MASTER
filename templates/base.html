@@ -16,6 +16,7 @@
   <script src="{{ url_for('static', filename='code-ui.js') }}" defer></script>
   {% endif %}
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  {% if question is defined or exam is defined %}<script src="{{ url_for('static', filename='comments.js') }}" defer></script>{% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
   {% include '_icons.html' %}

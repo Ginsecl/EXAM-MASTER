@@ -374,7 +374,8 @@
     padding: 8px 10px;
     font-size: 13px;
   }
-  .library-page .library-practice .primary {
+  .library-page .library-practice .primary,
+  .library-page .library-practice .study-start:nth-child(even) {
     grid-column: 1 / -1;
   }
   .library-page .active-filters {

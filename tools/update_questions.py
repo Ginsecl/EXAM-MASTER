@@ -30,6 +30,14 @@ from db import FIELDS, UPSERT, parse_csv  # noqa: E402
 
 LINKS = (('history', 'question_id'), ('favorites', 'question_id'),
          ('sequential_progress', 'question_id'), ('users', 'current_seq_qid'))
+
+
+def question_links(conn: sqlite3.Connection) -> tuple[tuple[str, str], ...]:
+    """兼容尚未启动新版服务的旧库，预览时不建表。"""
+    tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    return LINKS + tuple((name, 'question_id') for name in ('comments', 'study_progress') if name in tables)
+
+
 FENCE = re.compile(r'^ {0,3}```[ \t]*[\w+#.-]*[ \t]*\n(.*?)^ {0,3}```[ \t]*$', re.M | re.S)
 INLINE = re.compile(r'(?<!`)`([^`\n]+)`(?!`)')
 # 保留字符串字面量、标识符边界及操作符，不能把 "a b" 与 "ab" 合并。
@@ -134,7 +142,7 @@ def build_plan(old, new, args):
 
 
 def check_links(conn, plan, old, new, prune):
-    for table, column in LINKS:
+    for table, column in question_links(conn):
         rows = conn.execute(f'SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL '
                             f'AND {column} NOT IN (SELECT id FROM questions)')
         plan.orphans.update(row[0] for row in rows)
@@ -165,7 +173,7 @@ def show_plan(conn, plan, remove, total):
                 values = values[:20] + [f'…共 {len(items)} 题']
             print(label + '：' + '，'.join(values))
     if remove:
-        for table, column in LINKS:
+        for table, column in question_links(conn):
             count = sum(n for qid, n in conn.execute(f'SELECT {column},COUNT(*) FROM {table} GROUP BY {column}')
                         if qid in remove)
             print(f'将清理 {table}：{count} 条')
@@ -176,12 +184,13 @@ def show_plan(conn, plan, remove, total):
 def apply_plan(conn, plan, new, remove):
     # 先删除旧所有者，再经临时 ID 交换；保留原记录主键、收藏标签、进度 rowid 和创建时间。
     conn.executemany('DELETE FROM questions WHERE id=?', [(i,) for i in plan.deleted])
-    for table, column in LINKS:
+    links = question_links(conn)
+    for table, column in links:
         action = 'UPDATE users SET current_seq_qid=NULL' if table == 'users' else f'DELETE FROM {table}'
         conn.executemany(f'{action} WHERE {column}=?', [(i,) for i in remove])
     if plan.moves:
         prefix = uuid4().hex + ':'
-        for table, column in (*LINKS, ('questions', 'id')):
+        for table, column in (*links, ('questions', 'id')):
             sql = f'UPDATE {table} SET {column}=? WHERE {column}=?'
             conn.executemany(sql, [(prefix + dst, src) for src, dst in plan.moves.items()])
             conn.executemany(sql, [(dst, prefix + dst) for dst in plan.moves.values()])
@@ -190,7 +199,7 @@ def apply_plan(conn, plan, new, remove):
     actual = load_bank(conn)
     if actual.keys() != new.keys() or any(actual[i][k] != row[k] for i, row in new.items() for k in FIELDS):
         raise ValueError('更新后题库与 CSV 不一致')
-    for table, column in LINKS:
+    for table, column in links:
         dangling = {r[0] for r in conn.execute(f'SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL '
                                                f'AND {column} NOT IN (SELECT id FROM questions)')}
         if dangling - (plan.orphans - remove):

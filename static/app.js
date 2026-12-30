@@ -48,8 +48,14 @@ document.addEventListener('keydown', event => {
     if (search) { event.preventDefault(); search.focus(); }
   }
 });
-document.querySelectorAll('form[data-confirm]').forEach(form => {
-  form.addEventListener('submit', event => { if (!confirm(form.dataset.confirm)) event.preventDefault(); });
+document.addEventListener('submit', event => {
+  const form = event.target;
+  if (form.matches('form[data-confirm]') && !confirm(form.dataset.confirm)) event.preventDefault();
+  if (form.matches('.comment-form') && !form.elements.body.value.trim()) {
+    event.preventDefault();
+    form.elements.body.focus();
+    notifyPractice('请填写评论内容。');
+  }
 });
 const type = document.querySelector('#question-type');
 function updateType() {
@@ -76,12 +82,15 @@ function restoreDraft() {
     const key = draftForm.dataset.draft;
     let draft = {};
     try { draft = JSON.parse(localStorage.getItem(key) || '{}'); } catch { /* Start with an empty draft. */ }
-    for (const input of draftForm.querySelectorAll('[name^="answer"]')) {
+    for (const input of draftForm.elements) {
+      if (!input.name.startsWith('answer')) continue;
       if (!draft?.[input.name]) continue;
       if (['checkbox', 'radio'].includes(input.type)) input.checked = draft[input.name].includes(input.value);
       else input.value = draft[input.name][0];
     }
-    draftForm.addEventListener('input', () => {
+    const root = draftForm.closest('#exam-paper') || draftForm;
+    root.addEventListener('input', event => {
+      if (event.target.form !== draftForm) return;
       const answers = {};
       for (const [name, value] of new FormData(draftForm)) (answers[name] ??= []).push(value);
       try { localStorage.setItem(key, JSON.stringify(answers)); } catch { /* Answer submission still works. */ }
@@ -149,6 +158,8 @@ function bindAnswer() {
         for (const selector of ['.study-head', '.study-rail', '.study-actions', '.mobile-tools', '.focus-dock', '#settings-sheet', '#number-map', '#favorite-form']) {
           document.querySelector(selector)?.replaceWith(page.querySelector(selector));
         }
+        const comments = document.querySelector('#comments');
+        if (!comments.querySelector('.discussion')) comments.replaceWith(page.querySelector('#comments'));
         result.replaceChildren(...graded.childNodes);
         result.dispatchEvent(new Event('practice-result', {bubbles: true}));
         setupPractice();
@@ -252,8 +263,8 @@ async function openQuestion(url) {
       document.querySelector(selector).replaceWith(next.querySelector(selector));
     }
     main.replaceChildren(...next.querySelector('#main').childNodes);
-    main.dispatchEvent(new Event('practice-result', {bubbles: true}));
     restoreDraft();
+    main.dispatchEvent(new Event('practice-result', {bubbles: true}));
     setupPractice();
     main.focus({preventScroll: true});
     scrollTo(0, 0);
@@ -316,9 +327,15 @@ if (document.querySelector('.study-layout') && window.fetch) {
   });
 }
 
+function hasAnswer(card) {
+  return [...card.querySelectorAll('.answer-options input:checked, .answer-options textarea')]
+    .some(input => input.value.trim());
+}
+
 const exam = document.querySelector('form[data-exam]');
 if (exam) {
-  const cards = [...exam.querySelectorAll('.question-card')];
+  const paper = document.querySelector('#exam-paper');
+  const cards = [...paper.querySelectorAll('.question-card')];
   const sheet = document.querySelector('#exam-sheet');
   const previous = document.querySelector('[data-exam-step="-1"]');
   const next = document.querySelector('[data-exam-step="1"]');
@@ -326,7 +343,7 @@ if (exam) {
   let current = hashIndex();
   function showQuestion(index, navigate = false) {
     current = Math.max(0, Math.min(index, cards.length - 1));
-    exam.classList.toggle('paged-exam', mobile.matches);
+    paper.classList.toggle('paged-exam', mobile.matches);
     cards.forEach((card, i) => { card.hidden = mobile.matches && i !== current; });
     previous.disabled = current === 0;
     next.textContent = current === cards.length - 1 ? '检查交卷' : '下一题';
@@ -339,7 +356,7 @@ if (exam) {
   function openSheet() {
     let answered = 0;
     cards.forEach((card, i) => {
-      const done = [...card.querySelectorAll('input:checked,textarea')].some(input => input.value.trim());
+      const done = hasAnswer(card);
       answered += Number(done);
       const link = sheet.querySelectorAll('.question-nav a')[i];
       link.classList.toggle('answered', done);

@@ -43,6 +43,13 @@ def init_db():
         CREATE TABLE IF NOT EXISTS sequential_progress (
             user_id INTEGER NOT NULL, scope TEXT NOT NULL, question_id TEXT NOT NULL,
             PRIMARY KEY (user_id, scope));
+        CREATE TABLE IF NOT EXISTS study_progress (
+            user_id INTEGER NOT NULL, scope TEXT NOT NULL, question_id TEXT NOT NULL,
+            PRIMARY KEY (user_id, scope));
+        CREATE TABLE IF NOT EXISTS comments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, question_id TEXT NOT NULL, user_id INTEGER NOT NULL,
+            body TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+        CREATE INDEX IF NOT EXISTS comments_by_question ON comments(question_id, id);
         CREATE TABLE IF NOT EXISTS questions (
             id TEXT PRIMARY KEY, stem TEXT NOT NULL, answer TEXT NOT NULL, difficulty TEXT,
             qtype TEXT, category TEXT, options TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);

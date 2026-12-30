@@ -1,0 +1,38 @@
+{% if view is not defined %}
+  {% set view = dict(practice_filters, mode=mode, attempt=result.id if result else none, qid=question.id) %}
+{% endif %}
+{% set page_endpoint = 'show_question' if view.mode is defined else 'question_comments' %}
+{% macro token() %}<input type="hidden" name="comment_token" value="{{ session.comment_token }}">{% endmacro %}
+<section class="panel discussion" aria-label="本题评论">
+  <header class="rail-title">
+    <h2>本题评论 <span class="pill">{{ discussion.total }}</span></h2>
+    <span class="quiet">所有登录用户可见</span>
+  </header>
+  <form method="post" action="{{ url_for('add_comment', **view) }}" class="comment-form">
+    {{ token() }}
+    <textarea name="body" maxlength="{{ discussion.limit }}" required rows="2" aria-label="评论内容" placeholder="分享解题思路，或说说你的疑问…"></textarea>
+    <div class="rail-title"><small class="quiet">最多 {{ discussion.limit }} 字</small><button class="button compact primary">发表评论</button></div>
+  </form>
+  {% for comment in discussion.rows %}
+  <article class="comment">
+    <header>
+      <strong>{{ comment.username }}</strong><time class="quiet">{{ comment.display_time }}</time>
+      {% if comment.user_id == g.user.id %}
+      <form method="post" action="{{ url_for('delete_comment', comment_id=comment.id, comments_page=discussion.page, **view) }}" data-confirm="确定删除这条评论吗？">
+        {{ token() }}<button class="text-button" aria-label="删除我的评论">删除</button>
+      </form>
+      {% endif %}
+    </header>
+    <p>{{ comment.body }}</p>
+  </article>
+  {% else %}
+  <p class="quiet">还没有评论，来分享第一条解题思路吧。</p>
+  {% endfor %}
+  {% if discussion.pages > 1 %}
+  <nav class="actions" aria-label="评论翻页">
+    {% if discussion.page > 1 %}<a class="button compact" href="{{ url_for(page_endpoint, comments_page=discussion.page-1, _anchor='comments', **view) }}">上一页</a>{% endif %}
+    <span class="quiet">{{ discussion.page }} / {{ discussion.pages }}</span>
+    {% if discussion.page < discussion.pages %}<a class="button compact" href="{{ url_for(page_endpoint, comments_page=discussion.page+1, _anchor='comments', **view) }}">下一页</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
